@@ -104,7 +104,7 @@
                                     <td>၃။</td>
                                     <td>အတည်ပြုအမိန့်</td>
                                     <td class="ps-4"><span
-                                              class="pe-3">-</span> {{ $application_head->profile->PermitNo }}</td>
+                                              class="pe-3">-</span> {{ en2mm($application_head->profile->PermitNo) }}</td>
                                 </tr>
 
                                 <tr class="lh-lg">
@@ -115,11 +115,11 @@
                                 </tr>
                                 <tr class="lh-lg">
                                     <td>၅။</td>
-                                    <td>စုစုပေါင်းရင်းနှီးမြုပ်နှံမှု</td>
+                                    <td>စုစုပေါင်းရင်းနှီးမြုပ်နှံမှုပမာဏ</td>
                                     <td class="ps-4">
                                         <span
-                                              class="pe-3">-</span> {{ $application_head->profile->capital->TotalInvestmentAmount }}
-                                        {{ $application_head->profile->capital->total_currency_id == 2 ? 'MMK' : 'USD' }}
+                                              class="pe-3">-</span> {{ $application_head->profile->capital->TotalProposalInvestmentAmount }}
+                                        {{-- {{ $application_head->profile->capital->total_currency_id == 2 ? 'MMK' : 'USD' }} --}}
                                     </td>
                                 </tr>
                                 <tr class="lh-lg">
@@ -131,17 +131,17 @@
                                             မရှိသေးပါ။
                                         @else
                                             @if ($finalMonths != 0)
-                                                {{ $finalYears }}နှစ်၊
+                                                {{ en2mm($finalYears) }}နှစ်၊
                                             @else
-                                                {{ $finalYears }}နှစ်
+                                                {{ en2mm($finalYears) }}နှစ်
                                             @endif
                                             @if ($finalMonths != 0)
-                                                {{ $finalMonths }}လ၊
+                                                {{ en2mm($finalMonths) }}လ၊
                                             @endif
                                             @if ($totalDays != 0)
-                                                {{ $totalDays }}ရက်
+                                                {{ en2mm($totalDays) }}ရက်
                                             @endif
-                                            ({{ $formattedConstructionDate }} အထိ)
+                                            ({{ formatPeriodMM($formattedConstructionDate) }} အထိ)
                                         @endif
                                     </td>
                                 </tr>
@@ -150,7 +150,7 @@
                                     <td>စီးပွားဖြစ်စတင်သောနေ့</td>
                                     <td class="ps-4">
                                         <span class="pe-3">-</span>
-                                         {{ $application_head->user->profile->CommercialDate ? $application_head->user->profile->CommercialDate : 'စီးပွားဖြစ်စတင်ခြင်းမရှိသေးပါ။' }}
+                                         {{ $application_head->user->profile->CommercialDate ? formatPeriodMM(DateTime::createFromFormat('Y-m-d', $application_head->user->profile->CommercialDate)->format('d-m-Y')) : 'စီးပွားဖြစ်စတင်ခြင်းမရှိသေးပါ။' }}
                                     </td>
                                 </tr>
                                 <tr class="lh-lg">
@@ -162,17 +162,17 @@
                                             မရှိသေးပါ။
                                         @else
                                             @if ($finalInvMonths != 0)
-                                                {{ $finalInvYears }}နှစ်၊
+                                                {{ en2mm($finalInvYears) }}နှစ်၊
                                             @else
-                                                {{ $finalInvYears }}နှစ်
+                                                {{ en2mm($finalInvYears) }}နှစ်
                                             @endif
                                             @if ($finalInvMonths != 0)
-                                                {{ $finalInvMonths }}လ၊
+                                                {{ en2mm($finalInvMonths) }}လ၊
                                             @endif
                                             @if ($invDays != 0)
-                                                {{ $invDays }}ရက်
+                                                {{ en2mm($invDays) }}ရက်
                                             @endif
-                                            ({{ $formattedInvestmentDate }} အထိ)
+                                            ({{ formatPeriodMM($formattedInvestmentDate) }} အထိ)
                                         @endif
                                     </td>
                                 </tr>
@@ -183,7 +183,7 @@
                                               class="pe-3">-</span> ရှိပါသည်။</td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၁၀။</td>applicationHead
+                                    <td>၁၀။</td>
                                     <td>ယာယီရပ်/ အပြီးရပ် တင်ပြထားခြင်း (ရှိ/မရှိ)</td>
                                     @if (!$labourDetail)
                                         <td class="ps-4">
@@ -1121,7 +1121,11 @@
                             နှင့် ရက်စွဲ</p>
                     </div>
                     <div class="col-md-9">
-                        <p> {{ $application_head->profile->PermitNo }}/{{ today()->format('Y') }}({{ today()->format('d-m-Y') }})
+                        <p>
+                            {{ en2mm($application_head->profile->PermitNo) }}
+                            <span>
+                                {{$application_head->profile->PermitDate ? '( '.formatPeriodMM(DateTime::createFromFormat('Y-m-d',  $application_head->profile->PermitDate)->format('d-m-Y')).')' : ''}}
+                            </span>
                         </p>
                     </div>
 

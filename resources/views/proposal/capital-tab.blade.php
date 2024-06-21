@@ -18,7 +18,7 @@
                             <span class="mm">ခွင့်ပြုမိန့်အတည်ပြုမိန့်ပါ စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ (သန်း) </span>
                             <span class="en">Proposal Total Investment Amount (In Million)</span>
                         </label>
-                        <input step="0.001" type="number" min="0" class="form-control mt-2" id="TotalProposalInvestmentAmount"
+                        <input type="text" class="form-control mt-2" id="TotalProposalInvestmentAmount"
                             name="TotalProposalInvestmentAmount" value="{{ $profile->capital->TotalProposalInvestmentAmount }}"
                             {{ $profile->status == 2 ? 'disabled' : '' }}>
                     </fieldset>

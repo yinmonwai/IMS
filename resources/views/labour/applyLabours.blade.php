@@ -82,7 +82,7 @@
                     <span class="mm">ရင်းနှီးမြှုပ်နှံမှုခွင့်ပြုသည့်သက်တမ်း ကုန်ဆုံးမည့်နေ့</span>
                 </p>
                 <input type="date" id="permit_expire_date" class="form-control" style="width: 12%"/>
-                <p style="color: red;" class="mt-1 mb-2" id="permit_exp_error">ခွင့်ပြုမိန့်သက်တမ်းကုန်ဆုံးရက်သည် အနည်းဆုံး၇လရှိရပါမည်။</p>
+                <p style="color: red;" class="mt-1 mb-2" id="permit_exp_error">ခွင့်ပြုမိန့်၊အတည်ပြုမိန့်သက်တမ်းအနည်းဆုံး၇လရှိရပါမည်။</p>
             </div>
             {{-- <div class="mt-2 mb-4">
                 <p class="mb-1 fw-bold text-secondary">

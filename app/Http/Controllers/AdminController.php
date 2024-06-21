@@ -4995,6 +4995,9 @@ class AdminController extends Controller
     public function sendback(Request $request, $id)
     {
         // dd($request->all());
+        $request->validate([
+            'Comment' => 'required',
+        ]);
         $app_head = ApplicationHead::find($id);
 
         $apply_times = $app_head->InvestorApplyTimes;
