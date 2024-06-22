@@ -1077,6 +1077,7 @@ class LabourApplicationController extends Controller
                 'receiptFileSize' => $detail->receiptFileSize,
                 'CurrentAppointedLabourLocal' => $att3,
                 'CurrentAppointedLabourLocalFileSize' => $LocalLabourFileSize,
+                'blacklist' => 0,
             ]);
 
             $educations = EducationDraft::where('labourDetailDraft_id', $detail->id)->get();

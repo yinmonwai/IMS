@@ -76,12 +76,27 @@
                     No
                 </label>
             </div>
+            <div class="mt-2 mb-4">
+                <p class="mb-1 fw-bold text-secondary">
+                    <span class="en">Blacklist?</span>
+                    <span class="mm">အမည်မည်းစာရင်းတွင်ပါဝင်ခြင်း ရှိ/မရှိ။</span>
+                </p>
+
+                <input type="radio" id="blacklistYes" name="blacklist" value="1">
+                <label for="blacklistYes" style="margin-right: 20px;">
+                    Yes
+                </label>
+                <input checked type="radio" id="blacklistNo" name="blacklist" value="0">
+                <label for="blacklistNo">
+                    No
+                </label>
+            </div>
             <div class="mb-4">
                 <p class="mb-1 fw-bold text-secondary">
                     <span class="en">Permit Expire Date</span>
                     <span class="mm">ရင်းနှီးမြှုပ်နှံမှုခွင့်ပြုသည့်သက်တမ်း ကုန်ဆုံးမည့်နေ့</span>
                 </p>
-                <input type="date" id="permit_expire_date" class="form-control" style="width: 12%"/>
+                <input type="date" id="permit_expire_date" class="form-control" style="width: 12%" name="date"/>
                 <p style="color: red;" class="mt-1 mb-2" id="permit_exp_error">ခွင့်ပြုမိန့်၊အတည်ပြုမိန့်သက်တမ်းအနည်းဆုံး၇လရှိရပါမည်။</p>
             </div>
             {{-- <div class="mt-2 mb-4">
@@ -341,16 +356,42 @@
                 }
             }).click();
 
+            // if (!quarterYesChecked || !(finalNoChecked && blacklistNoChecked)) {
+            //     $(".hideApplyBo16").html("");
+            //     $("#applyFormButton").hide();
+            //     $("#addButton").hide();
+            // } else {
+            //     $(".hideApplyBo16").html(`
+            //         <a href="" id="applyFormButton" class="btn btn-green" data-bs-toggle="modal" data-bs-target="#applyForm">Apply</a>
+            //         <button id="addButton" class="btn btn-green">Add</button>
+            //     `);
+            //     $("#applyFormButton").show();
+            //     $("#addButton").show();
+            // }
+
             // $('#finalNo').click(function(){
             //     $('#hideApplyBo16').removeClass('d-none');
             // });
             // $('#finalYes').click(function(){
             //     $('#hideApplyBo16').addClass('d-none');
             // });
-            const hideApplyBo16 = $('#hideApplyBo16');
-            $('input[name="final"]').click(function() {
-                hideApplyBo16.toggleClass('d-none', this.id === 'finalYes');
-            }).click();
+            // const hideApplyBo16 = $('#hideApplyBo16');
+            // $('input[name="final"]').click(function() {
+            //     hideApplyBo16.toggleClass('d-none', this.id === 'finalYes');
+            // }).click();
+
+            // $('#blacklistNo').click(function(){
+            //     $('#hideApplyBo16').removeClass('d-none');
+            // });
+            // $('#blacklistYes').click(function(){
+            //     $('#hideApplyBo16').addClass('d-none');
+            // });
+
+            // const hideApplyBo16blacklist = $('#hideApplyBo16');
+            // $('input[name="blacklist"]').click(function() {
+            //     hideApplyBo16blacklist.toggleClass('d-none', this.id === 'blacklistYes');
+            // }).click();
+
 
             // $('input[name="emp"]').click(function() {
             //     if ($("#empYes").is(":checked")) {
@@ -382,6 +423,30 @@
                     }
                 }
             });
+
+              // Retrieve data from session storage and set form values
+            $('input[type="radio"]').each(function() {
+                const name = $(this).attr('name');
+                const value = sessionStorage.getItem(name);
+                if (value && $(this).val() === value) {
+                    $(this).prop('checked', true);
+                }
+            });
+
+            const date = sessionStorage.getItem('date');
+            if (date) {
+                $('#permit_expire_date').val(date);
+            }
+
+            // Save data to session storage on change
+            $('input[type="radio"], #permit_expire_date').change(function() {
+                const name = $(this).attr('name');
+                const value = $(this).val();
+                sessionStorage.setItem(name, value);
+            });
+
+           
         });
+        
     </script>
 @endsection

@@ -48,6 +48,7 @@
                 style="opacity: 0.8; border-radius:0;">Note Sheet</button>
             <button class="tablinks replyletter btn btn-primary" onclick="openCity(event, 'ReplyLetter')"
                 style="opacity: 0.8; border-radius:0; margin-left:-6px;">Reply Letter</button>
+            <a href="{{asset('/files/BO16.docx')}}" target="blank" class="btn btn-warning text-white "  style="opacity: 0.8; border-radius:0; margin-left:-6px;">BO16 Template</a>
         </div>
 
         <div id="NoteSheet" class="tabcontent mb-5">
@@ -96,26 +97,32 @@
                                 </tr>
                                 <tr class="lh-lg">
                                     <td>၂။</td>
+                                    <td>ရင်းနှီးမြှုပ်နှံမှုပုံစံ</td>
+                                    <td class="ps-4"><span
+                                              class="pe-3">-</span> {{ $application_head->profile->investment_type->descriptionNameMM }}</td>
+                                </tr>
+                                <tr class="lh-lg">
+                                    <td>၃။</td>
                                     <td>လုပ်ငန်းအမျိုးအစား</td>
                                     <td class="ps-4"><span
                                               class="pe-3">-</span> {{ $application_head->profile->BusinessTypeDes }}</td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၃။</td>
-                                    <td>အတည်ပြုအမိန့်</td>
+                                    <td>၄။</td>
+                                    <td>ခွင့်ပြုမိန့်/အတည်ပြုမိန့်ရက်စွဲ</td>
                                     <td class="ps-4"><span
                                               class="pe-3">-</span> {{ en2mm($application_head->profile->PermitNo) }}</td>
                                 </tr>
 
                                 <tr class="lh-lg">
-                                    <td>၄။</td>
+                                    <td>၅။</td>
                                     <td>ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသ</td>
                                     <td class="ps-4"><span
                                               class="pe-3">-</span> {{ $application_head->permit_land->LandName }}</td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၅။</td>
-                                    <td>စုစုပေါင်းရင်းနှီးမြုပ်နှံမှုပမာဏ</td>
+                                    <td>၆။</td>
+                                    <td>စုစုပေါင်းရင်းနှီးမြုပ်နှံမှု</td>
                                     <td class="ps-4">
                                         <span
                                               class="pe-3">-</span> {{ $application_head->profile->capital->TotalProposalInvestmentAmount }}
@@ -123,7 +130,7 @@
                                     </td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၆။</td>
+                                    <td>၇။</td>
                                     <td>တည်ဆောက်ရေးကာလ</td>
                                     <td class="ps-4">
                                         <span class="pe-3">-</span>
@@ -146,7 +153,7 @@
                                     </td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၇။</td>
+                                    <td>၈။</td>
                                     <td>စီးပွားဖြစ်စတင်သောနေ့</td>
                                     <td class="ps-4">
                                         <span class="pe-3">-</span>
@@ -154,7 +161,7 @@
                                     </td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၈။</td>
+                                    <td>၉။</td>
                                     <td>ရင်းနှီးမြုပ်နှံမှုသက်တမ်း</td>
                                     <td class="ps-4">
                                         <span class="pe-3">-</span>
@@ -177,13 +184,13 @@
                                     </td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၉။</td>
+                                    <td>၁၀။</td>
                                     <td>သုံးလပတ်တင်ပြခြင်း (ရှိ/မရှိ)</td>
                                     <td class="ps-4"><span
                                               class="pe-3">-</span> ရှိပါသည်။</td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၁၀။</td>
+                                    <td>၁၁။</td>
                                     <td>ယာယီရပ်/ အပြီးရပ် တင်ပြထားခြင်း (ရှိ/မရှိ)</td>
                                     @if (!$labourDetail)
                                         <td class="ps-4">
@@ -209,6 +216,25 @@
                                             <span class="pe-3">-</span> ရှိပါသည်။
                                         </td>
                                     @endif --}}
+                                </tr>
+                                <tr class="lh-lg">
+                                    <td>၁၂။</td>
+                                    <td>အမည်မည်းစာရင်းတွင်ပါဝင်ခြင်း (ရှိ/မရှိ)</td>
+                                    @if (!$labourDetail)
+                                        <td class="ps-4">
+                                            <span class="pe-3">-</span> <span class="text-danger"> အချက်အလက်မရှိပါ။</span>
+                                        </td>
+                                    @else
+                                        @if ($labourDetail->blacklist == 0)
+                                            <td class="ps-4">
+                                                <span class="pe-3">-</span> မရှိပါ။
+                                            </td>
+                                        @else
+                                            <td class="ps-4">
+                                                <span class="pe-3">-</span> ရှိပါသည်။
+                                            </td>
+                                        @endif
+                                    @endif
                                 </tr>
                             </tbody>
                         </table>
@@ -262,9 +288,9 @@
                                                 @foreach ($ad->education as $education)
                                                         {{ $education->education_background?->edubackground }},
                                                         {{ $education->degreeName }},
-                                                        {{ $education->certificateNumber }},
+                                                        {{-- {{ $education->certificateNumber }}, --}}
                                                         {{ $education->major }},
-                                                        {{ $education->certificateNo }}
+                                                        {{-- {{ $education->certificateNo }} --}}
                                                         @if ($loop->iteration < count($ad->education))
                                                             <hr>
                                                         @endif
@@ -314,7 +340,7 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td>(က)</td>
+                                            <td>(၁)</td>
                                             <td>ပြည်ပ</td>
                                             <td class="foreignProposal"></td>
                                             <td class="foreignIncrease"></td>
@@ -325,7 +351,7 @@
                                             <td class='foreignRatio'></td>
                                         </tr>
                                         <tr>
-                                            <td>(ခ)</td>
+                                            <td>(၂)</td>
                                             <td>ပြည်တွင်း</td>
                                             <td class="localProposal"></td>
                                             <td class="localIncrease"></td>

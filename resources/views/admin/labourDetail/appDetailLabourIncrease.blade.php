@@ -43,6 +43,7 @@
                 style="opacity: 0.8; border-radius:0;">Note Sheet</button>
             <button class="tablinks replyletter btn btn-primary" onclick="openCity(event, 'ReplyLetter')"
                 style="opacity: 0.8; border-radius:0; margin-left:-6px;">Reply Letter</button>
+                <a href="{{asset('/files/BO17.docx')}}" target="blank" class="btn btn-warning text-white "  style="opacity: 0.8; border-radius:0; margin-left:-6px;">BO17 Template</a>
         </div>
 
         <div id="NoteSheet" class="tabcontent mb-5">
@@ -91,25 +92,31 @@
                                 </tr>
                                 <tr class="lh-lg">
                                     <td>၂။</td>
+                                    <td>ရင်းနှီးမြှုပ်နှံမှုပုံစံ</td>
+                                    <td class="ps-4"><span
+                                              class="pe-3">-</span> {{ $application_head->profile->investment_type->descriptionNameMM }}</td>
+                                </tr>
+                                <tr class="lh-lg">
+                                    <td>၃။</td>
                                     <td>လုပ်ငန်းအမျိုးအစား</td>
                                     <td class="ps-4"><span
                                               class="pe-3">-</span> {{ $application_head->profile->BusinessTypeDes }}</td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၃။</td>
+                                    <td>၄။</td>
                                     <td>အတည်ပြုအမိန့်</td>
                                     <td class="ps-4"><span
                                               class="pe-3">-</span> {{ en2mm($application_head->profile->PermitNo) }}</td>
                                 </tr>
 
                                 <tr class="lh-lg">
-                                    <td>၄။</td>
+                                    <td>၅။</td>
                                     <td>ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသ</td>
                                     <td class="ps-4"><span
                                               class="pe-3">-</span> {{ $application_head->permit_land->LandName }}</td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၅။</td>
+                                    <td>၆။</td>
                                     <td>စုစုပေါင်းရင်းနှီးမြုပ်နှံမှု</td>
                                     <td class="ps-4">
                                         <span
@@ -118,7 +125,7 @@
                                     </td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၆။</td>
+                                    <td>၇။</td>
                                     <td>တည်ဆောက်ရေးကာလ</td>
                                     <td class="ps-4">
                                         <span class="pe-3">-</span>
@@ -141,7 +148,7 @@
                                     </td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၇။</td>
+                                    <td>၈။</td>
                                     <td>စီးပွားဖြစ်စတင်သောနေ့</td>
                                     <td class="ps-4">
                                         <span class="pe-3">-</span>
@@ -149,7 +156,7 @@
                                     </td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၈။</td>
+                                    <td>၉။</td>
                                     <td>ရင်းနှီးမြုပ်နှံမှုသက်တမ်း</td>
                                     <td class="ps-4">
                                         <span class="pe-3">-</span>
@@ -172,13 +179,13 @@
                                     </td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၉။</td>
+                                    <td>၁၀။</td>
                                     <td>သုံးလပတ်တင်ပြခြင်း (ရှိ/မရှိ)</td>
                                     <td class="ps-4"><span
                                               class="pe-3">-</span> ရှိပါသည်။</td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၁၀။</td>
+                                    <td>၁၁။</td>
                                     <td>ယာယီရပ်/ အပြီးရပ် တင်ပြထားခြင်း (ရှိ/မရှိ)</td>
                                     @if ($application_head->increase_attachment->final == 0)
                                         <td class="ps-4">
@@ -191,9 +198,22 @@
                                     @endif
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၁၁။</td>
+                                    <td>၁၂။</td>
                                     <td>ယခင်ဝန်ထမ်းတိုးမြှင့်ထားခြင်း(ရှိ/မရှိ)</td>
                                     @if ($application_head->increase_attachment->IncreasePermitPath==0)
+                                        <td class="ps-4">
+                                            <span class="pe-3">-</span> မရှိပါ။
+                                        </td>
+                                    @else
+                                        <td class="ps-4">
+                                            <span class="pe-3">-</span> ရှိပါသည်။
+                                        </td>
+                                    @endif
+                                </tr>
+                                <tr class="lh-lg">
+                                    <td>၁၃။</td>
+                                    <td>အမည်မည်းစာရင်းတွင်ပါဝင်ခြင်း (ရှိ/မရှိ)</td>
+                                    @if ($application_head->increase_attachment->blacklist==0)
                                         <td class="ps-4">
                                             <span class="pe-3">-</span> မရှိပါ။
                                         </td>

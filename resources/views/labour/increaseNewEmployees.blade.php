@@ -47,7 +47,6 @@
             </label>
             <p style="color: red;" class="mt-1 mb-2" id="quarterlyMsg">သုံးလပတ်အစီရင်ခံစာတင်ပါ။</p>
         </div>
-
         <div class="mt-2">
             <p class="mb-1 fw-bold text-secondary">
                 <span class="en">Government Partner?</span>
@@ -76,6 +75,21 @@
             </label>
             <input checked type="radio" id="Bo17FinalNo" name="final" value="0" type="radio">
             <label for="finalNo">
+                No
+            </label>
+        </div>
+        <div class="mt-2 mb-4">
+            <p class="mb-1 fw-bold text-secondary">
+                <span class="en">Blacklist?</span>
+                <span class="mm">အမည်မည်းစာရင်းတွင်ပါဝင်ခြင်း ရှိ/မရှိ။</span>
+            </p>
+
+            <input type="radio" id="Bo17BlacklistYes" name="blacklist" value="1">
+            <label for="blacklistYes" style="margin-right: 20px;">
+                Yes
+            </label>
+            <input checked type="radio" id="Bo17BlacklistNo" name="blacklist" value="0">
+            <label for="blacklistNo">
                 No
             </label>
         </div>
@@ -616,25 +630,109 @@
             // });
 
             $("#quarterlyMsg").hide();
+            const hideApplyBo17 = $('#BO17');
+            const isFinalYes = $("#Bo17FinalYes").is(":checked");
+            const isBlacklistNo= $("#Bo17BlacklistNo").is(":checked");
+
+            // $("input[name='quarter']").click(function() {
+            //     if ($("#quarterYes").is(":checked")) {
+            //         $("#quarterAlert").addClass('d-none');
+            //         $("#BO17").html(`<a href="" class="btn btn-green {{ $labourIncreaseDraft->count() == 0 ? 'd-none' : '' }} " id="BO17_apply" data-bs-toggle="modal"
+            // data-bs-target="#increaseAtt">Apply</a>`);
+            //         $("#quarterlyMsg").hide();
+            //     } else {
+            //         $("#quarterAlert").removeClass('d-none');
+            //         $("#BO17").html("");
+            //         $("#quarterlyMsg").show();
+            //     }
+            // }).click();
+
+           
+
+            // if ( isFinalYes && isBlacklistNo) {
+            //     $("#BO17").addClass('d-none');
+
+            // } else {
+            //     $('input[name="blacklist"]').click(function() {
+            //     hideApplyBo17.toggleClass('d-none', this.id === 'Bo17BlacklistYes');
+            // });
+                
+                
+            // } 
+
+           
+
+
+            // $('input[name="final"]').click(function() {
+            //         hideApplyBo17.toggleClass('d-none', this.id === 'Bo17FinalYes');
+            //     });
+
+            // $('input[name="blacklist"]').click(function() {
+            //     hideApplyBo17.toggleClass('d-none', this.id === 'Bo17BlacklistYes');
+            // });
+
+
+           
+
+            // // Retrieve data from session storage and set form values
+            // $('input[type="radio"]').each(function() {
+            //     const name = $(this).attr('name');
+            //     const value = sessionStorage.getItem(name);
+            //     if (value && $(this).val() === value) {
+            //         $(this).prop('checked', true);
+            //     }
+            // });
+
+           
+
+            // // Save data to session storage on change
+            // $('input[type="radio"]').change(function() {
+            //     const name = $(this).attr('name');
+            //     const value = $(this).val();
+            //     sessionStorage.setItem(name, value);
+            // });
+
+            // // Form submit event
+            // $('#myForm').submit(function(event) {
+            //     event.preventDefault();
+            //     alert('Form submitted!');
+            //     // Optionally, clear the session storage after submission
+            //     // sessionStorage.clear();
+            // });
+        });
+        $(document).ready(function() {
+            function updateButtons() {
+                const isQuarterYes = $("#quarterYes").is(":checked");
+                const isFinalNo = $("#Bo17FinalNo").is(":checked");
+                const isBlacklistNo = $("#Bo17BlacklistNo").is(":checked");
+
+                if (isQuarterYes && isFinalNo && isBlacklistNo) {
+                    $("#BO17").removeClass('d-none');
+                    $("#BO17").html(`<a href="" class="btn btn-green {{ $labourIncreaseDraft->count() == 0 ? 'd-none' : '' }} " id="BO17_apply" data-bs-toggle="modal"
+                         data-bs-target="#increaseAtt">Apply</a>`);
+                } else {
+                    $("#BO17").addClass('d-none');
+                    $("#BO17").html("");
+                }
+            }
 
             $("input[name='quarter']").click(function() {
                 if ($("#quarterYes").is(":checked")) {
                     $("#quarterAlert").addClass('d-none');
-                    $("#BO17").html(`<a href="" class="btn btn-green {{ $labourIncreaseDraft->count() == 0 ? 'd-none' : '' }} " id="BO17_apply" data-bs-toggle="modal"
-            data-bs-target="#increaseAtt">Apply</a>`);
-
                     $("#quarterlyMsg").hide();
                 } else {
                     $("#quarterAlert").removeClass('d-none');
-                    $("#BO17").html("");
                     $("#quarterlyMsg").show();
                 }
-            }).click();
-
-            const hideApplyBo17 = $('#BO17');
-            $('input[name="final"]').click(function() {
-                hideApplyBo17.toggleClass('d-none', this.id === 'Bo17FinalYes');
+                updateButtons();
             });
+
+            $('input[name="final"]').click(updateButtons);
+            $('input[name="blacklist"]').click(updateButtons);
+            
+            // Initial check on page load
+            updateButtons();
         });
+
     </script>
 @endsection
