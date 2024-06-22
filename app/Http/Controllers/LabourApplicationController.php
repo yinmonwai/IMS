@@ -440,7 +440,12 @@ class LabourApplicationController extends Controller
         foreach ($request->eduBackground as $key => $eduBackground) {
             $request->validate([
                 'courseStartDate.*' => 'required|min:1|date',
-                'courseEndDate.*' => 'required|min:1|date|after_or_equal:StartDate'
+                'courseEndDate.*' => 'required|min:1|date|after_or_equal:StartDate',
+                'certificateNo'=>'unique:education_drafts,certificateNo',
+                'certificateNumber'=>'unique:education_drafts,certificateNumber'
+            ], [
+                'certificateNo.unique' => 'Teacher Training Certificate must be unique',
+                'certificateNumber.unique' => 'Certificate Number must be unique',
             ]);
             // dd($request->certificateNumber[$key]);
             $education = EducationDraft::create([
@@ -507,7 +512,12 @@ class LabourApplicationController extends Controller
         $other_attach_key = ['attachments', 'edit_attachments'];
         fileValidate($allFiles, $other_attach_key);
         $request->validate([
-            'passportNo' => 'required|sometimes|unique:application_detail_labour_drafts,PassportNo,' . $id
+            'passportNo' => 'required|sometimes|unique:application_detail_labour_drafts,PassportNo,' . $id,
+            'certificateNo'=>'unique:education_drafts,certificateNo',
+            'certificateNumber'=>'unique:education_drafts,certificateNumber'
+            ], [
+                'certificateNo.unique' => 'Teacher Training Certificate must be unique',
+                'certificateNumber.unique' => 'Certificate Number must be unique',
         ]);
         $labourDetailDraft = ApplicationDetailLabourDraft::find($id);
 

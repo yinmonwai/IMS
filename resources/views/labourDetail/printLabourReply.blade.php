@@ -218,7 +218,7 @@
                     </tr>
                     <tr>
                         <td style="width: 200px;">(င) လုပ်ငန်းအမျိုးအစား</td>
-                        <td>{{ $application_head->business_activity->nameMM }}</td>
+                        <td>{{ $application_head->status_id == 9 ? $application_head->profile->BusinessTypeDes : '' }}</td>
                     </tr>
                 </table>
             @else
@@ -248,7 +248,7 @@
                     </tr>
                     <tr>
                         <td style="width: 200px;">(င) လုပ်ငန်းအမျိုးအစား</td>
-                        <td>{{ $application_head->profile->businessActivity->nameMM }}</td>
+                        <td>{{ $application_head->profile->BusinessTypeDes }}</td>
                     </tr>
                 </table>
             @endif
