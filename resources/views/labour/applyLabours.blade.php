@@ -378,7 +378,7 @@
             // const hideApplyBo16 = $('#hideApplyBo16');
             // $('input[name="final"]').click(function() {
             //     hideApplyBo16.toggleClass('d-none', this.id === 'finalYes');
-            // }).click();
+            //  }).click();
 
             // $('#blacklistNo').click(function(){
             //     $('#hideApplyBo16').removeClass('d-none');
@@ -446,6 +446,40 @@
             });
 
            
+        });
+
+        $(document).ready(function() {
+            function updateButtons() {
+                const isQuarterYes = $("#quarterYes").is(":checked");
+                const isFinalNo = $("#finalNo").is(":checked");
+                const isBlacklistNo = $("#blacklistNo").is(":checked");
+
+                if (isQuarterYes && isFinalNo && isBlacklistNo) {
+                    $("#hideApplyBo16").removeClass('d-none');
+                    $("#hideApplyBo16").html(`<a href="" id="applyFormButton" class="btn btn-green {{ $details->count() == 0 ? 'd-none' : '' }}" data-bs-toggle="modal"
+                data-bs-target="#applyForm">Apply</a>`);
+                } else {
+                    $("#hideApplyBo16").addClass('d-none');
+                    $("#hideApplyBo16").html("");
+                }
+            }
+
+            $("input[name='quarter']").click(function() {
+                if ($("#quarterYes").is(":checked")) {
+                    $("#quarterAlert").addClass('d-none');
+                    $("#quarterlyMsg").hide();
+                } else {
+                    $("#quarterAlert").removeClass('d-none');
+                    $("#quarterlyMsg").show();
+                }
+                updateButtons();
+            });
+
+            $('input[name="final"]').click(updateButtons);
+            $('input[name="blacklist"]').click(updateButtons);
+            
+            // Initial check on page load
+            updateButtons();
         });
         
     </script>
