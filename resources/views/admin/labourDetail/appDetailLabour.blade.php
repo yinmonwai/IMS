@@ -389,10 +389,25 @@
                                     class="btn btn-outline-green">View</a>
                             </div>
                             <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
+                                <p><span class="en">Company Extract Attachment</span><span class="mm">ကုမ္ပဏီ အချက်အလက် အကျဉ်းချုပ်</span></p>
+                                <a href="{{ route('file', $labourDetail?->CompanyExtractAttach) }}"
+                                    class="btn btn-outline-green">View</a>
+                            </div>
+                            <div class="pb-3 d-flex col align-items-start justify-content-between col-md-6">
+                                <p><span class="en">Permit/Endorsement/Decision(Including Previous Amendments of Permit/Endorsement)</span><span class="mm">ခွင့်ပြုမိန့်၊ အတည်ပြုမိန့် နှင့် ဆုံးဖြတ်ချက်စာရွက်စာတမ်း</span></p>
+                                @if ($file)
+                                    <a class="btn btn-outline-green" href="{{route('file', $file->FilePath) }}" target="_blank">
+                                        View
+                                    </a>
+                                @else
+                                    <span class="text-secondary">No Attachment</span>
+                                @endif
+                            </div>
+                            {{-- <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
                                 <p><span class="en">Current Appointed Labour Local Attachment</span><span class="mm">လက်ရှိခန့်ထားပြီးပြည်တွင်းဝန်ထမ်းစာရင်း</span></p>
                                 <a href="{{ route('file', $labourDetail?->CurrentAppointedLabourLocal) }}"
                                     class="btn btn-outline-green">View</a>
-                            </div>
+                            </div> --}}
                         </div>
                         @foreach ($custom_remarks as $custom_remark)
                         <div class="d-flex">

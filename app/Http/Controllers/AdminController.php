@@ -2414,8 +2414,9 @@ class AdminController extends Controller
         $micInfo = MICInformation::first();
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
-
-        return view('admin.labourDetail.appDetailLabour', compact('application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'proposalForeign', 'proposalLocal', 'labourIncreaseForeign', 'labourIncreaseLocal', 'finishLabour', 'stay_extensions', 'totalForeign', 'totalLocal', 'permitList', 'totalForeignInc', 'totalLocalInc', 'appointedLabourOpening', 'applicationHead', 'proposalLocalAppointed', 'micInfo', 'labourDetail', 'formattedConstructionDate', 'totalDays', 'finalMonths', 'finalYears', 'finalInvMonths', 'finalInvYears', 'invDays', 'formattedInvestmentDate', 'custom_remarks'));
+        $desc = ProfileAttachDescription::where('tag_name', 'permit_attach')->first();
+        $file = ProfileAttatchment::where('profile_attach_description_id', $desc->id)->where('profile_id', $application_head->profile_id)->first();
+        return view('admin.labourDetail.appDetailLabour', compact('file', 'application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'proposalForeign', 'proposalLocal', 'labourIncreaseForeign', 'labourIncreaseLocal', 'finishLabour', 'stay_extensions', 'totalForeign', 'totalLocal', 'permitList', 'totalForeignInc', 'totalLocalInc', 'appointedLabourOpening', 'applicationHead', 'proposalLocalAppointed', 'micInfo', 'labourDetail', 'formattedConstructionDate', 'totalDays', 'finalMonths', 'finalYears', 'finalInvMonths', 'finalInvYears', 'invDays', 'formattedInvestmentDate', 'custom_remarks'));
     }
 
     // detail attach
