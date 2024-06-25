@@ -14,7 +14,7 @@ class AddBlacklistToApplicationDetailLabours extends Migration
     public function up()
     {
         Schema::table('application_detail_labours', function (Blueprint $table) {
-            $table->boolean('blacklist')->default('false');
+            $table->boolean('blacklist')->default(false);
         });
     }
 
