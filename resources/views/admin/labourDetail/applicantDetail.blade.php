@@ -347,15 +347,23 @@
                             ခန့်အပ်စာ</span></label>
                 </div>
                 <div class="col-md-3">
-                    <a href="{{ route('file', $applicant->MICPermitAttach) }}" class="btn btn-sm btn-info">View</a>
+                    @if ($applicant->MICPermitAttach)
+                        <a href="{{ route('file', $applicant->MICPermitAttach) }}" class="btn btn-sm btn-info">View</a>
+                    @else
+                        <div class="text-danger">No Attachment</div>
+                    @endif
                 </div>
                 <div class="col-md-3">
                     <label for=""><span class="en">Resign Letter</span><span
                             class="mm">နှုတ်ထွက်စာ</span></label>
                 </div>
                 <div class="col-md-3">
-                    <a href="{{ route('file', $applicant->CompanyResignAttach) }}"
-                        class="btn btn-sm btn-info">View</a>
+                    @if ($applicant->CompanyResignAttach)
+                        <a href="{{ route('file', $applicant->CompanyResignAttach) }}"
+                            class="btn btn-sm btn-info">View</a>
+                    @else
+                        <div class="text-danger">No Attachment</div>
+                    @endif
                 </div>
             </div>
         </div>
@@ -451,9 +459,15 @@
                         <label for=""><span class="en">Passport Copy</span><span class="mm">နိုင်ငံကူးလက်မှတ်
                         မိတ္တူ</span></label>
                     </div>
-                    <div class="col-4">
-                        <a href="{{ route('file', $applicant->PassportCopyAttach) }}" class="btn btn-sm btn-info">View</a>
-                    </div>
+                    @if($applicant->PassportCopyAttach)
+                        <div class="col-4">
+                            <a href="{{ route('file', $applicant->PassportCopyAttach) }}" class="btn btn-sm btn-info">View</a>
+                        </div>
+                    @else
+                        <div class="text-danger">
+                            No Attachment
+                        </div>
+                    @endif
                 </div>
             </div>
 
@@ -463,9 +477,15 @@
                         <label for=""><span class="en">Degree or Certificate</span><span class="mm">ဘွဲ့
                         သို့မဟုတ် လက်မှတ်</span></label>
                     </div>
-                    <div class="col-4">
-                        <a href="{{ route('file', $applicant->CertificateAttach) }}" class="btn btn-sm btn-info">View</a>
-                    </div>
+                    @if($applicant->CertificateAttach)
+                        <div class="col-4">
+                            <a href="{{ route('file', $applicant->CertificateAttach) }}" class="btn btn-sm btn-info">View</a>
+                        </div>
+                    @else
+                        <div class="text-danger">
+                            No Attachment
+                        </div>
+                    @endif
                 </div>
             </div>
 
@@ -475,9 +495,15 @@
                         <label for=""><span class="en">Notry of Degree or Certificate</span><span
                         class="mm">နိုတြီ (ဘွဲ့ သို့မဟုတ် လက်မှတ်)</span></label>
                     </div>
-                    <div class="col-4">
-                        <a href="{{ route('file', $applicant->NotryAttach) }} " class="btn btn-sm btn-info">View</a>
-                    </div>
+                    @if($applicant->NotryAttach)
+                        <div class="col-4">
+                            <a href="{{ route('file', $applicant->NotryAttach) }} " class="btn btn-sm btn-info">View</a>
+                        </div>
+                    @else
+                        <div class="text-danger">
+                            No Attachment
+                        </div>
+                    @endif
                 </div>
             </div>
 
@@ -487,9 +513,15 @@
                         <label for=""><span class="en">Labour's Photo</span><span
                         class="mm">ဝန်ထမ်းဓာတ်ပုံ</span></label>
                     </div>
-                    <div class="col-4">
-                        <a href="{{ route('file', $applicant->LabourPhotoAttach) }}" class="btn btn-sm btn-info">View</a>
-                    </div>
+                    @if($applicant->LabourPhotoAttach)
+                        <div class="col-4">
+                            <a href="{{ route('file', $applicant->LabourPhotoAttach) }}" class="btn btn-sm btn-info">View</a>
+                        </div>
+                    @else
+                        <div class="text-danger">
+                            No Attachment
+                        </div>
+                    @endif
                 </div>
             </div>
 
@@ -499,9 +531,15 @@
                         <label for=""><span class="en">Employee Contract</span><span
                         class="mm">အလုပ်ခန့်ထားမှုဆိုင်ရာသဘောတူစာချုပ်(EC စာချုပ်)</span></label>
                     </div>
-                    <div class="col-4">
-                        <a href="{{ route('file', $applicant->CompanyAgreementAttach) }} " class="btn btn-sm btn-info">View</a>
-                    </div>
+                    @if($applicant->CompanyAgreementAttach)
+                        <div class="col-4">
+                            <a href="{{ route('file', $applicant->CompanyAgreementAttach) }} " class="btn btn-sm btn-info">View</a>
+                        </div>
+                    @else
+                        <div class="text-danger">
+                            No Attachment
+                        </div>
+                    @endif
                 </div>
             </div>
 
@@ -511,9 +549,15 @@
                         <label for=""><span class="en">Pledge of Allegiance</span><span
                         class="mm">ကတိဝန်ခံချက် (အမည်မည်းစာရင်းနှင့်နိုင်ငံရေးကင်းရှင်းကြောင်း)</span></label>
                     </div>
-                    <div class="col-4">
-                        <a href="{{ route('file', $applicant->PledgeAllegianceAttach) }}" class="btn btn-sm btn-info">View</a>
-                    </div>
+                    @if($applicant->PledgeAllegianceAttach)
+                        <div class="col-4">
+                            <a href="{{ route('file', $applicant->PledgeAllegianceAttach) }}" class="btn btn-sm btn-info">View</a>
+                        </div>
+                    @else
+                        <div class="text-danger">
+                            No Attachment
+                        </div>
+                    @endif
                 </div>
             </div>
 
@@ -523,9 +567,15 @@
                         <label for=""><span class="en">Tax returns (or) Audit reports (or) Proof of prior income tax payment </span><span
                         class="mm">အခွန်ကင်းရှင်းကြောင်းအထောက်အထား (သို့) စာရင်းစစ်အစီရင်ခံစာ (သို့) ကြိုတင်ဝင်‌‌ငွေခွန် ထမ်းဆောင်ထားသည့် အထောက်အထား </span></label>
                     </div>
-                    <div class="col-4">
-                        <a href="{{ route('file', $applicant->TaxReturnsAttach) }} " class="btn btn-sm btn-info">View</a>
-                    </div>
+                    @if($applicant->TaxReturnsAttach)
+                        <div class="col-4">
+                            <a href="{{ route('file', $applicant->TaxReturnsAttach) }} " class="btn btn-sm btn-info">View</a>
+                        </div>
+                    @else
+                        <div class="text-danger">
+                            No Attachment
+                        </div>
+                    @endif
                 </div>
             </div>
 
@@ -535,9 +585,15 @@
                         <label for=""><span class="en">Last Quarterly Report</span><span
                         class="mm">နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်အစီရင်ခံစာ</span></label>
                     </div>
-                    <div class="col-4">
-                        <a href="{{ route('file', $applicant->LastQuarterlyReportAttach) }}" class="btn btn-sm btn-info">View</a>
-                    </div>
+                    @if($applicant->LastQuarterlyReportAttach)
+                        <div class="col-4">
+                            <a href="{{ route('file', $applicant->LastQuarterlyReportAttach) }}" class="btn btn-sm btn-info">View</a>
+                        </div>
+                    @else
+                        <div class="text-danger">
+                            No Attachment
+                        </div>
+                    @endif
                 </div>
             </div>
 
@@ -547,9 +603,15 @@
                         <label for=""><span class="en">CV Form </span><span
                         class="mm">ကိုယ်ရေးအချက်အလက်အကျဉ်း</span></label>
                     </div>
-                    <div class="col-4">
-                        <a href="{{ route('file', $applicant->cvFormAtt) }} " class="btn btn-sm btn-info">View</a>
-                    </div>
+                    @if($applicant->cvFormAtt)
+                        <div class="col-4">
+                            <a href="{{ route('file', $applicant->cvFormAtt) }} " class="btn btn-sm btn-info">View</a>
+                        </div>
+                    @else
+                        <div class="text-danger">
+                            No Attachment
+                        </div>
+                    @endif
                 </div>
             </div>
 
@@ -559,9 +621,15 @@
                          <label for=""><span class="en">Company Extract Attachment</span><span
                         class="mm">ကုမ္ပဏီ အချက်အလက် အကျဉ်းချုပ်</span></label>
                     </div>
-                    <div class="col-4">
-                        <a href="{{ route('file', $applicant->CompanyExtractAttach) }}" class="btn btn-sm btn-info">View</a>
-                    </div>
+                    @if($applicant->CompanyExtractAttach)
+                        <div class="col-4">
+                            <a href="{{ route('file', $applicant->CompanyExtractAttach) }}" class="btn btn-sm btn-info">View</a>
+                        </div>
+                    @else
+                        <div class="text-danger">
+                            No Attachment
+                        </div>
+                    @endif
                 </div>
             </div>
 
@@ -571,9 +639,15 @@
                         <label for=""><span class="en">Receipt </span><span
                         class="mm">ငွေသွင်းချလန်</span></label>
                     </div>
-                    <div class="col-4">
-                       <a href="{{ route('file', $applicant->receipt) }} " class="btn btn-sm btn-info">View</a>
-                    </div>
+                    @if($applicant->receipt)
+                        <div class="col-4">
+                        <a href="{{ route('file', $applicant->receipt) }} " class="btn btn-sm btn-info">View</a>
+                        </div>
+                    @else
+                        <div class="text-danger">
+                            No Attachment
+                        </div>
+                    @endif
                 </div>
             </div>
 
