@@ -69,6 +69,10 @@
                         <i class='bx bxs-user-rectangle'></i>
                         <span class="nav_name">Admin Section</span>
                     </a>
+                    <a href="{{ route('formRankManagement') }}" class="nav_link">
+                        <i class='bx bxs-user-rectangle'></i>
+                        <span class="nav_name">Form Rank Management</span>
+                    </a>
                 @elseif (Auth::user()->rank_id == 9)
                     <a href="{{ route('checkLabourCase') }}" class="nav_link">
                         <i class='bx bxs-inbox nav_icon'></i>

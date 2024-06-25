@@ -10,4 +10,8 @@ class Rank extends Model
     use HasFactory;
 
     protected $fillable = ['name', 'IsCaseAssignmentOfficer', 'IsCaseOfficer'];
+
+    public function formRankManagement(){
+        return $this->hasMany(FormRankManagement::class, 'rank_id', 'id');
+    }
 }

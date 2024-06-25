@@ -163,6 +163,7 @@ use App\Models\CustomRemark;
 use App\Models\Education;
 use App\Models\OtherInvestmentPlanChangeHistory;
 use App\Models\ForeignCapitalBroughtExtendHistory;
+use App\Models\FormRankManagement;
 use App\Models\IncomeTaxFreePeriod;
 use App\Models\ProfileAttatchment;
 use App\Models\ProfileConditionRemark;
@@ -496,7 +497,7 @@ class AdminController extends Controller
 
             // AD, DD, SO, DSO with section
             if (! Auth::user()->sections->isEmpty()) {
-                $heads->whereIn('application_heads.section_id', $section->pluck('id')->all());
+                $section->pluck('id')[0] != 1 ? $heads->whereIn('application_heads.section_id', $section->pluck('id')->all()) : $heads->get();
             }
 
             $app_head_inprocess = $heads->orderBy('created_at', 'desc')
@@ -546,7 +547,7 @@ class AdminController extends Controller
 
             // AD, DD, SO, DSO with section
             if (! Auth::user()->sections->isEmpty()) {
-                $heads->whereIn('application_heads.section_id', $section->pluck('id')->all());
+                $section->pluck('id')[0] != 1 ? $heads->whereIn('application_heads.section_id', $section->pluck('id')->all()) : $heads->get();
             }
 
             $application_heads = $heads->distinct()
@@ -2630,7 +2631,16 @@ class AdminController extends Controller
         ->with('position')
         ->groupBy('position_id')
         ->get();
-        return view('admin.labourDetail.appDetailLabourIncrease', compact('application_head', 'admins', 'remarks', 'formId', 'checklists', 'selectedLists', 'letter_head', 'totalForeignInc', 'totalLocalInc', 'foreignIncreaseNow', 'localIncreaseNow', 'finishLabour', 'labourIncreaseForeign', 'labourIncreaseLocal', 'totalForeign', 'totalLocal', 'proposalLocal', 'proposalForeign', 'permitList', 'appointedLabourOpening', 'applicationHead', 'proposalLocalAppointed', 'receiver', 'micInfo', 'notesheet', 'adminPerson', 'finalYears', 'finalMonths', 'totalDays', 'formattedConstructionDate', 'finalInvYears', 'finalInvMonths', 'invDays', 'formattedInvestmentDate', 'labourDetail', 'custom_remarks', 'local_foreign_quantities'));
+
+        $adminRank = Auth::user()->rank;
+        $current_admin = auth()->user();
+        $true_admin = FormRankManagement::where('permit_endorsement_type_id', $current_admin->permitType_id)
+                    ->where('rank_id', $current_admin->rank_id)
+                    ->where('application_type_id', $application_head->applicationType_id)
+                    ->where(function($query) use($application_head) {
+                        $query->where('section_id', 1)->orWhere('section_id', $application_head->section_id);
+                    })->first();
+        return view('admin.labourDetail.appDetailLabourIncrease', compact('true_admin','application_head', 'admins', 'remarks', 'formId', 'checklists', 'selectedLists', 'letter_head', 'totalForeignInc', 'totalLocalInc', 'foreignIncreaseNow', 'localIncreaseNow', 'finishLabour', 'labourIncreaseForeign', 'labourIncreaseLocal', 'totalForeign', 'totalLocal', 'proposalLocal', 'proposalForeign', 'permitList', 'appointedLabourOpening', 'applicationHead', 'proposalLocalAppointed', 'receiver', 'micInfo', 'notesheet', 'adminPerson', 'finalYears', 'finalMonths', 'totalDays', 'formattedConstructionDate', 'finalInvYears', 'finalInvMonths', 'invDays', 'formattedInvestmentDate', 'labourDetail', 'custom_remarks', 'local_foreign_quantities'));
     }
 
     // applicaton detail machine form 6

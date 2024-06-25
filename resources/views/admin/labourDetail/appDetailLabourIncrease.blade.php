@@ -655,8 +655,7 @@
 
                     {{-- ----------------------- BUTTONS ------------------- --}}
                     <div id="buttons-section" class="my-4">
-                        @if (($application_head->status_id == 1 || $application_head->status_id == 5) &&
-                            Auth::user()->rank->IsCaseAssignmentOfficer == 1)
+                        @if (($application_head->status_id == 1 || $application_head->status_id == 5) && $true_admin->is_assign == true)
                             <button type="submit" class="btn btn-primary"
                                 style="font-weight: lighter; font-size: 16px; width: 120px;" name="assign"
                                 value="assign">Assign ချမည်</button>
@@ -671,26 +670,26 @@
                             style="font-weight: lighter; font-size: 16px; width: 160px;" data-bs-toggle="modal"
                             data-bs-target="#returnModal">Return Instruction</a>
 
-                        @if ($formId == 1 || ($formId == 2 && $application_head->caseOfficer_id == Auth::user()->id ))
+                        @if ($formId == 1 || ($formId == 2 && $true_admin->is_submit == true ))
                             <button type="submit"
                                 class="btn btn-primary {{ $application_head->status_id == 1 || $application_head->status_id == 5 ? 'd-none' : '' }}"
                                 style="font-weight: lighter; font-size: 15px; width: 80px;" name="submit"
                                 value="submit">Submit </button>
 
-                            @if (Auth::user()->rank_id >= 4)
+                            @if ($true_admin->is_approve == true)
                                 <a data-bs-toggle="modal" data-bs-target="#approveModal"
                                     class="btn btn-success ml-3 my-4 {{ $application_head->status_id == 1 || $application_head->status_id == 5 ? 'd-none' : '' }}"
                                     style="font-weight: lighter; font-size: 15px;">Approve</a>
                             @endif
 
-                            @if (Auth::user()->rank_id >= 2)
+                            @if ($true_admin->is_sendback == true)
                                 <a href=""
                                     class="btn btn-warning ml-3 my-4 {{ $application_head->status_id == 1 || $application_head->status_id == 5 ? 'd-none' : '' }}"
                                     data-bs-toggle="modal" data-bs-target="#sendBackModal"
                                     style="font-weight: lighter; font-size: 15px;">Send Back</a>
                             @endif
 
-                            @if (Auth::user()->rank_id >= 4)
+                            @if ($true_admin->is_reject == true)
                                 <a href=""
                                     class="btn btn-danger ml-3 my-4 {{ $application_head->status_id == 1 || $application_head->status_id == 5 ? 'd-none' : '' }}"
                                     data-bs-toggle="modal" data-bs-target="#rejectModal"

@@ -1042,6 +1042,11 @@ Route::controller(SuperAdminController::class)->group(function () {
     Route::post('/superAdmin/formCreateEdit', 'formCreateEdit')->name('formCreateEdit');
     Route::get('/superAdmin/formManagementDelete/{id}', 'formManagementDelete')->name('formManagementDelete');
 
+    Route::get('/superAdmin/formRankManagement', 'formRankManagement')->name('formRankManagement');
+    Route::get('/superAdmin/formRankManagementCreate/{id}', 'formRankManagementCreate')->name('formRankManagementCreate');
+    Route::post('/superAdmin/formRankCreateEdit', 'formRankCreateEdit')->name('formRankCreateEdit');
+    Route::get('/superAdmin/formRankManagementDelete/{id}', 'formRankManagementDelete')->name('formRankManagementDelete');
+
     Route::get('/superAdmin/adminSection', 'adminSection')->name('adminSection');
     Route::get('/superAdmin/adminSectionEdit/{id}', 'adminSectionEdit')->name('adminSectionEdit');
     Route::post('/superAdmin/adminSectionStore', 'adminSectionStore')->name('adminSectionStore');

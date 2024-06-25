@@ -6,6 +6,7 @@ use App\Models\Admin;
 use App\Models\ApplicationType;
 use App\Models\ApproveLetterNo;
 use App\Models\Category;
+use App\Models\FormRankManagement;
 use App\Models\PermitEndorsementType;
 use App\Models\Rank;
 use App\Models\Section;
@@ -251,5 +252,70 @@ class SuperAdminController extends Controller
         }
 
         return redirect()->route('adminSection');
+    }
+
+    public function formRankManagement() {
+        $formRankManagement = FormRankManagement::get();
+
+        return view('superAdmin.formRankManagement.index', compact('formRankManagement'));
+    }
+
+    public function formRankManagementCreate($id) {
+        $form_rank_management = FormRankManagement::find($id);
+        $ranks = Rank::whereNotIn('id', [1, 9])->get();
+        $application_types = ApplicationType::whereNotNull('formNo')->get();
+        $sections = Section::get();
+        $permit_endorsement_types = PermitEndorsementType::get();
+        return view('superAdmin.formRankManagement.createEditForm', compact('id', 'application_types', 'sections', 'permit_endorsement_types', 'ranks', 'form_rank_management'));
+    }
+
+    public function formRankCreateEdit(Request $request)
+    {
+        $id = $request->form_rank_id;
+        $form = FormRankManagement::find($id);
+
+        if ($id == 0) {
+            $request->validate([
+                'rank_id' => ['required'],
+                'section_id' => ['required'],
+                'application_type_id' => ['required'],
+                'permit_endorsement_type_id' => ['required'],
+            ]);
+
+            FormRankManagement::create([
+                'rank_id' => $request->rank_id,
+                'section_id' => $request->section_id,
+                'application_type_id' => $request->application_type_id,
+                'permit_endorsement_type_id' => $request->permit_endorsement_type_id,
+                'is_approve' => $request->is_approve ? true : false,
+                'is_reject' => $request->is_reject ? true : false,
+                'is_sendback' => $request->is_sendback ? true : false,
+                'is_turndown' => $request->is_turndown ? true : false,
+                'is_submit' => $request->is_submit ? true : false,
+                'is_assign' => $request->is_assign ? true : false,
+            ]);
+        } else {
+            $form->update([
+                'rank_id' => $request->rank_id,
+                'section_id' => $request->section_id,
+                'application_type_id' => $request->application_type_id,
+                'permit_endorsement_type_id' => $request->permit_endorsement_type_id,
+                'is_approve' => $request->is_approve ? true : false,
+                'is_reject' => $request->is_reject ? true : false,
+                'is_sendback' => $request->is_sendback ? true : false,
+                'is_turndown' => $request->is_turndown ? true : false,
+                'is_submit' => $request->is_submit ? true : false,
+                'is_assign' => $request->is_assign ? true : false,
+            ]);
+        }
+
+        return redirect()->route('formRankManagement')->with('success', 'Action Successfully Done!');
+    }
+    public function formRankManagementDelete($id) {
+        $form = FormRankManagement::find($id);
+
+        $form->delete();
+
+        return redirect()->back();
     }
 }
