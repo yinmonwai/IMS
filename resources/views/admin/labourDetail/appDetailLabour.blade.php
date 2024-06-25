@@ -286,10 +286,11 @@
                                             <td class="col">
                                                 {{-- <span>{{ $ad->education->education_background }}</span> --}}
                                                 @foreach ($ad->education as $education)
-                                                        {{ $education->education_background?->edubackground }},
+                                                        {{ $education->education_background?->edubackground }} of
                                                         {{ $education->degreeName }},
                                                         {{-- {{ $education->certificateNumber }}, --}}
                                                         {{ $education->major }},
+                                                        {{$education->InstitutionName}},
                                                         {{-- {{ $education->certificateNo }} --}}
                                                         @if ($loop->iteration < count($ad->education))
                                                             <hr>
