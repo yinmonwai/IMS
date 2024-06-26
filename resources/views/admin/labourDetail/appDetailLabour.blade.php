@@ -109,7 +109,7 @@
                                 </tr>
                                 <tr class="lh-lg">
                                     <td>၄။</td>
-                                    <td>ခွင့်ပြုမိန့်/အတည်ပြုမိန့်ရက်စွဲ</td>
+                                    <td>ခွင့်ပြုမိန့်/အတည်ပြုမိန့်အမှတ်နှင့်ရက်စွဲ</td>
                                     <td class="ps-4"><span
                                               class="pe-3">-</span> {{ en2mm($application_head->profile->PermitNo) }}</td>
                                 </tr>
@@ -157,7 +157,7 @@
                                     <td>စီးပွားဖြစ်စတင်သောနေ့</td>
                                     <td class="ps-4">
                                         <span class="pe-3">-</span>
-                                         {{ $application_head->user->profile->CommercialDate ? formatPeriodMM(DateTime::createFromFormat('Y-m-d', $application_head->user->profile->CommercialDate)->format('d-m-Y')) : 'စီးပွားဖြစ်စတင်ခြင်းမရှိသေးပါ။' }}
+                                         {{ $application_head->user->profile->CommercialDate ? en2mm(DateTime::createFromFormat('Y-m-d', $application_head->user->profile->CommercialDate)->format('d-m-Y')) : 'စီးပွားဖြစ်စတင်ခြင်းမရှိသေးပါ။' }}
                                     </td>
                                 </tr>
                                 <tr class="lh-lg">
