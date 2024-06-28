@@ -110,8 +110,13 @@
                                 <tr class="lh-lg">
                                     <td>၄။</td>
                                     <td>ခွင့်ပြုမိန့်/အတည်ပြုမိန့်အမှတ်နှင့်ရက်စွဲ</td>
-                                    <td class="ps-4"><span
-                                              class="pe-3">-</span> {{ en2mm($application_head->profile->PermitNo) }}</td>
+                                    <td class="ps-4">
+                                        <span class="pe-3">-</span>
+                                        {{ en2mm($application_head->profile->PermitNo) }}
+                                        <span>
+                                            {{$application_head->profile->PermitDate ? '( '.en2mm(DateTime::createFromFormat('Y-m-d',  $application_head->profile->PermitDate)->format('d-m-Y')).')' : ''}}
+                                        </span>
+                                    </td>
                                 </tr>
 
                                 <tr class="lh-lg">
@@ -124,8 +129,7 @@
                                     <td>၆။</td>
                                     <td>စုစုပေါင်းရင်းနှီးမြုပ်နှံမှု</td>
                                     <td class="ps-4">
-                                        <span
-                                              class="pe-3">-</span> {{ $application_head->profile->capital->TotalProposalInvestmentAmount }}
+                                        <span class="pe-3">-</span> {{ $application_head->profile->capital->TotalProposalInvestmentAmount ? $application_head->profile->capital->TotalProposalInvestmentAmount : 'မရှိပါ။' }}
                                         {{-- {{ $application_head->profile->capital->total_currency_id == 2 ? 'MMK' : 'USD' }} --}}
                                     </td>
                                 </tr>
@@ -148,7 +152,7 @@
                                             @if ($totalDays != 0)
                                                 {{ en2mm($totalDays) }}ရက်
                                             @endif
-                                            ({{ formatPeriodMM($formattedConstructionDate) }} အထိ)
+                                            ({{ en2mm($formattedConstructionDate) }} အထိ)
                                         @endif
                                     </td>
                                 </tr>
@@ -179,7 +183,7 @@
                                             @if ($invDays != 0)
                                                 {{ en2mm($invDays) }}ရက်
                                             @endif
-                                            ({{ formatPeriodMM($formattedInvestmentDate) }} အထိ)
+                                            ({{ en2mm($formattedInvestmentDate) }} အထိ)
                                         @endif
                                     </td>
                                 </tr>
@@ -1166,7 +1170,7 @@
                         <p>
                             {{ en2mm($application_head->profile->PermitNo) }}
                             <span>
-                                {{$application_head->profile->PermitDate ? '( '.formatPeriodMM(DateTime::createFromFormat('Y-m-d',  $application_head->profile->PermitDate)->format('d-m-Y')).')' : ''}}
+                                {{$application_head->profile->PermitDate ? '( '.en2mm(DateTime::createFromFormat('Y-m-d',  $application_head->profile->PermitDate)->format('d-m-Y')).')' : ''}}
                             </span>
                         </p>
                     </div>
