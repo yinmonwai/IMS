@@ -92,6 +92,7 @@ Route::middleware(['auth', 'approve'])->prefix('profile')->name('proposal.')->gr
     Route::resource('production', Proposal\ProductionController::class)->only(['index', 'store']);
     Route::resource('attachment', Proposal\AttachmentController::class)->only(['index', 'store']);
     Route::delete('invest_plan_del/{id}', [Proposal\CapitalController::class, 'delete_attach'])->name('invest_plan_del');
+    Route::delete('production_attach_del', [Proposal\ProductionController::class, 'delete_attach'])->name('production_attach_del');
 });
 
 Route::controller(ProfileController::class)->group(function () {

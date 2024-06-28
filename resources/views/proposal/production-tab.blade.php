@@ -1086,14 +1086,30 @@
                 <span class="en">Have you ever amended Service?</span>
                 <span class="mm">ဝန်ဆောင်မှုအမျိုးအစား ပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
             </x-yes-no-file>
-
-            <div class="row mt-2">
+            <div class="container mt-3" hidden id="prod_alert_div">
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                  <strong id="del_prod_msg"></strong>
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                  </button>
+                </div>
+            </div>
+            @php
+                $prod_list_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 6)->first();
+                $serv_list_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 8)->first();
+            @endphp
+            <div class="row mt-2" id="production_list_attach">
                 <x-file class="col" :item="$files->pull('production_list_attach')" />
             </div>
+            @if ($prod_list_att)
+                <button class="btn btn-danger mt-2" id="production_list_attach_del" type="button" onclick="delete_prod_serv_attach({{auth()->user()->profile->id}}, 'production_list_attach', 'production_list_attach_del')">Delete</button>
+            @endif
 
-            <div class="row mt-2">
+            <div class="row mt-2" id="service_list_attach">
                 <x-file class="col" :item="$files->pull('service_list_attach')" />
             </div>
+            @if ($serv_list_att)
+                <button class="btn btn-danger mt-2" id="service_list_attach_del" type="button" onclick="delete_prod_serv_attach({{auth()->user()->profile->id}}, 'service_list_attach', 'service_list_attach_del')" >Delete</button>
+            @endif
         </div>
     </div>
 
@@ -1176,5 +1192,22 @@
             }
             restore(serviceCountries, status.value)
         };
+
+        function delete_prod_serv_attach(id, attach, ele){
+            $.ajax({
+                method: 'DELETE',
+                url: 'production_attach_del/',
+                data: {profile_id : id, tag_name: attach},
+                success: function (res){
+                    $('#prod_alert_div').removeAttr('hidden');
+                    $('#del_prod_msg').html(res.message);
+                    $(`#${ele}`).attr('hidden', true);
+                    $(`#${attach}`).find('a').attr('hidden', true);
+                },
+                error: function(error){
+                    console.log(error);
+                }
+            });
+        }
     </script>
 @endpush
