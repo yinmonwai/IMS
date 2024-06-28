@@ -31,6 +31,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;
+use App\Http\Controllers\Carbon;
 
 class LabourApplicationController extends Controller
 {
@@ -40,6 +41,8 @@ class LabourApplicationController extends Controller
     {
         $user_id = Auth::user()->id;
         $profile = Profile::where('user_id', $user_id)->first();
+        $check_currentDate= now()->subDays(30)->format('Y-m-d');
+        $check_date='true';
 
         $positions = Position::profile()
         ->has('employee_local')
@@ -115,7 +118,7 @@ class LabourApplicationController extends Controller
 
         $application_type = 1;
 
-        return view('labour.applyLabours', compact('profile', 'local', '_positions', 'positions', 'details', 'application_type', 'totalProposal', 'totalNow'));
+        return view('labour.applyLabours', compact('profile', 'local', '_positions', 'positions', 'details', 'application_type', 'totalProposal', 'totalNow','check_currentDate','check_date'));
     }
 
     public function form_emp_create(Request $request){
@@ -513,12 +516,9 @@ class LabourApplicationController extends Controller
         fileValidate($allFiles, $other_attach_key);
         $request->validate([
             'passportNo' => 'required|sometimes|unique:application_detail_labour_drafts,PassportNo,' . $id,
-            'certificateNo'=>'unique:education_drafts,certificateNo',
-            'certificateNumber'=>'unique:education_drafts,certificateNumber'
-            ], [
-                'certificateNo.unique' => 'Teacher Training Certificate must be unique',
-                'certificateNumber.unique' => 'Certificate Number must be unique',
-        ]);
+            // 'certificateNo'=>'unique:education_drafts,certificateNo',
+            // 'certificateNumber'=>'unique:education_drafts,certificateNumber'
+            ]);
         $labourDetailDraft = ApplicationDetailLabourDraft::find($id);
 
         $appointed_letter = null;

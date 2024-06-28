@@ -127,10 +127,20 @@
             class="text-danger">မူလအဆိုပြုချက်တွင်ဖော်ပြထားသောလူအရေအတွက်ကျော်လွန်၍မရပါ။ထက်မံလျှောက်ထားလိုပါကလူအရေအတွက်တိုးမြှင့်ပြီးမှသာပြန်လည်လျှောက်ထားပါရန်။</label>
     </div>
     <div id="buttons-section" class="mt-5 d-flex mx-auto justify-content-end" style="width: 80%; max-width:1200px;">
-        <div class="me-3 d-inline hideApplyBo16" id="hideApplyBo16">
-            <a href="" id="applyFormButton" class="btn btn-green {{ $details->count() == 0 ? 'd-none' : '' }}" data-bs-toggle="modal"
-                data-bs-target="#applyForm">Apply</a>
-        </div>
+        @foreach ($details as $detail)
+            @if ($detail->ArrivalDate < $check_currentDate)
+                @php
+                    $check_date='false';
+                @endphp
+            @endif
+        @endforeach
+        @if ($check_date =='true')
+            <div class="me-3 d-inline hideApplyBo16" id="hideApplyBo16">
+                <a href="" id="applyFormButton" class="btn btn-green {{ $details->count() == 0 ? 'd-none' : '' }}" data-bs-toggle="modal"
+                    data-bs-target="#applyForm"  >Apply</a>
+            </div>
+        @endif
+       
         {{-- Backend Modify - * Add url to to employee form --}}
         <a href="{{ route('applyNewLabours') }}"
             class="btn btn-outline-green {{ $totalProposal == $totalNow ? 'd-none' : '' }}">Create New Form</a>
@@ -158,6 +168,7 @@
                             class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</span></th>
                     <th scope="col" style="width: 20%;"><span class="en">Nationality</span><span
                             class="mm">နိုင်ငံသား</span></th>
+                    <th scope="col" style="width: 20%;"><span class="mm">ရောက်ရှိသည့်နေ့ </span> <span class="en">Arrival Date</span></th>
                     <th scope="col" style="width: 20%;"><span class="mm">လုပ်ဆောင်ချက်</span> <span class="en">Action</span></th>
                 </tr>
             </thead>
@@ -171,6 +182,12 @@
                         <td>{{ $detail->LabourName }}</td>
                         <td>{{ $detail->PassportNo }}</td>
                         <td>{{ $detail->nationality->NationalityName }}</td>
+                        
+                        @if ($detail->ArrivalDate < $check_currentDate )
+                            <td class='text-danger'>Need to be 30 days more than current date.</td>
+                        @else
+                            <td>{{$detail->ArrivalDate}}</td>
+                        @endif
                         <td>
                             <button class="btn btn-green rounded-pill action-button d-inline-flex align-items-center justify-content-center" type="button" id="btn_"
                                 data-bs-toggle="dropdown" aria-expanded="false">
@@ -481,6 +498,6 @@
             // Initial check on page load
             updateButtons();
         });
-        
+
     </script>
 @endsection

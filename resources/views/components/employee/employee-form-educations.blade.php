@@ -38,7 +38,7 @@
         </div>
         <div class="col-md-6 mt-4">
             <label class="required" for="institutionName"><span class="en">Institution Name </span><span
-                      class="mm">ကျောင်း/အစိုးရအဖွဲ့အစည်းအမည် </span></label>
+                      class="mm">တက္ကသိုလ်/အစိုးရအဖွဲ့အစည်းအမည် </span></label>
             <input class="mt-3 form-control" name="institutionName[]" type="text" value="{{ $institutionName }}"
                    required>
         </div>

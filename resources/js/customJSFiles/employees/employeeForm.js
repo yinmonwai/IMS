@@ -103,7 +103,7 @@ $(document).ready(function () {
                             </div>
                             <div class="col-md-6 mt-4">
                                 <label class="required" for="institutionName"><span class="en">Institution Name </span><span
-                                        class="mm">ကျောင်း/အစိုးရအဖွဲ့အစည်းအမည် </span></label>
+                                        class="mm">တက္ကသိုလ်/အစိုးရအဖွဲ့အစည်းအမည် </span></label>
                                 <input required type="text" name="institutionName[]" class="mt-3 form-control"
                                     value="" id="institutionName${i}">
                             </div>
@@ -131,7 +131,7 @@ $(document).ready(function () {
                             <input type="number" class="mt-1 form-control" name="impeduMonth" id="month${i}">
                         </div>
                         <div class="col-md-4 mt-3">
-                            <label><span class="mm"></span><span class="en">Day</span><span>ရက်</span></label>
+                            <label><span class="mm">ရက်</span><span class="en">Day</span></label>
                             <input type="number" class="mt-1 form-control" name="impeduDay" id="day${i}">
                         </div>
                     </div>

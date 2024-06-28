@@ -123,7 +123,8 @@
                                     <td>၅။</td>
                                     <td>ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသ</td>
                                     <td class="ps-4"><span
-                                              class="pe-3">-</span> {{ $application_head->permit_land->LandName }}</td>
+                                              class="pe-3">-</span> {{ $application_head->permit_land->LandName }}</td>      
+                                              
                                 </tr>
                                 <tr class="lh-lg">
                                     <td>၆။</td>
@@ -267,6 +268,7 @@
                                         <th>ပညာအရည်အချင်း</th>
                                         <th>မြန်မာနိုင်ငံသို့<br>ရောက်ရှိသည့်နေ့</th>
                                         <th>တင်ပြသည့်နေ့</th>
+                                        <th>ခန့်ထားမည့်ကာလ</th>
                                         <th>ဖိုင်တွဲများ</th>
                                     </tr>
                                 </thead>
@@ -284,9 +286,9 @@
                                             </td>
                                             <td class="col">{{ $ad->PassportNo }}</td>
                                             <td class="col">
-                                                {{ \Carbon\Carbon::parse($ad->PassportExpireDate)->format('d-m-Y') }}</td>
+                                                {{ en2mm(\Carbon\Carbon::parse($ad->PassportExpireDate)->format('d-m-Y')) }}</td>
                                             <td class="col">
-                                                {{ \Carbon\Carbon::parse($ad->StayExpireDate)->format('d-m-Y') }}</td>
+                                                {{ en2mm(\Carbon\Carbon::parse($ad->StayExpireDate)->format('d-m-Y')) }}</td>
                                             <td class="col">
                                                 {{-- <span>{{ $ad->education->education_background }}</span> --}}
                                                 @foreach ($ad->education as $education)
@@ -307,11 +309,14 @@
 
                                             @endphp
 
-                                            <td>{{ \Carbon\Carbon::parse($ad->ArrivalDate)->format('d-m-Y') }}
+                                            <td>{{ en2mm(\Carbon\Carbon::parse($ad->ArrivalDate)->format('d-m-Y')) }}
                                             </td>
 
                                             <td class="{{ $arrivalAddOneMonth < $applyDate ? 'text-danger' : '' }}">
-                                                {{ \Carbon\Carbon::parse($application_head->FirstApplyDate)->format('d-m-Y') }}
+                                                {{ en2mm(\Carbon\Carbon::parse($application_head->FirstApplyDate)->format('d-m-Y')) }}
+                                            </td>
+                                            <td class="{{ $arrivalAddOneMonth < $applyDate ? 'text-danger' : '' }}">
+                                                {{en2mm($ad->working_year)}}နှစ် {{$ad->working_month?'၊'.en2mm($ad->working_month).'လ':''}}
                                             </td>
                                             <td>
                                                 <a data-toggle="modal" id="attachBtn" data-target="#attachModal"
@@ -385,11 +390,6 @@
                             <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
                                 <p><span class="en">Last Quarterly Report</span><span class="mm">နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်အစီရင်ခံစာ</span></p>
                                 <a href="{{ route('file', $labourDetail?->LastQuarterlyReportAttach) }}"
-                                    class="btn btn-outline-green">View</a>
-                            </div>
-                            <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
-                                <p><span class="en">Company Extract Attachment</span><span class="mm">ကုမ္ပဏီ အချက်အလက် အကျဉ်းချုပ်</span></p>
-                                <a href="{{ route('file', $labourDetail?->CompanyExtractAttach) }}"
                                     class="btn btn-outline-green">View</a>
                             </div>
                             <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
@@ -1171,7 +1171,7 @@
                             {{ en2mm($application_head->profile->PermitNo) }}
                             <span>
                                 {{$application_head->profile->PermitDate ? '( '.en2mm(DateTime::createFromFormat('Y-m-d',  $application_head->profile->PermitDate)->format('d-m-Y')).')' : ''}}
-                            </span>
+                             </span>
                         </p>
                     </div>
 

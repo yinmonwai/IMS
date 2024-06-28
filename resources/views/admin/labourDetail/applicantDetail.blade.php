@@ -425,7 +425,7 @@
 
                 <div class="col-md-6 my-2">
                     <label for="institutionName"><span class="en">Institution Name</span><span
-                            class="mm">အဖွဲ့အစည်းအမည်</span></label>
+                            class="mm">တက္ကသိုလ်/အဖွဲ့အစည်းအမည်</span></label>
                     <input type="text" name="institutionName{{ $i }}" id="institutionName_0"
                         class="form-control mt-2" value="{{ $edu->InstitutionName }}" disabled>
                 </div>
@@ -439,7 +439,7 @@
 
                 <div class="col-md-6 my-2">
                     <label for="courseEndDate"><span class="en">End Date</span><span
-                            class="mm">ကုန်ဆုံးရက်</span></label>
+                            class="mm">ပြီးဆုံးရက် </span></label>
                     <input type="text" class="form-control mt-2" name="courseEndDate{{ $i }}"
                         id="courseEndDate_0" value="{{ $edu->EndDate }}" disabled>
                 </div>

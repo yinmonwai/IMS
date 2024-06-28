@@ -2,7 +2,7 @@
     $isEdit = Request::route()->getName() === 'applyLabour.edit' || Request::route()->getName() === 'applyOpeningLabour.edit' || Request::route()->getName() === 'labourSendBack.edit';
     $isOpening = Request::route()->getName() === 'applyNewOpeningLabours' || Request::route()->getName() === 'applyOpeningLabour.edit';
     $isSendBack = Request::route()->getName() === 'labourSendBack.edit';
-
+    
     $postURL = route('applyNewLabours.storeDraft');
     if ($isEdit && !$isOpening) {
         $postURL = route('applyLabour.update', $detail->id);
@@ -132,7 +132,7 @@
                     </ul>
                 </div>
             @endif
-
+            <div id="error-messages" class="text-danger mt-3"></div>
 
             {{-- Name and Phone Input Fields --}}
             <x-employee.employee-form-input-fields-layout>
@@ -722,8 +722,8 @@
                 {{-- </x-employee.employee-form-input-fields-layout> --}}
                 <x-employee.employee-form-input-fields-layout>
                     <x-employee.employee-form-input-field
-                        labelEng="CV Form"
-                        labelMM="ကိုယ်ရေးအချက်အလက်အကျဉ်း"
+                        labelEng="CV Form(Standard Form)"
+                        labelMM="ကိုယ်ရေးအချက်အလက်အကျဉ်း(သတ်မှတ်ပုံစံဖြစ်စေရန်)"
                         type="file" accept="application/pdf" id="cv_form" name="cv_form" :required="$isEdit ? false : true" />
 
                     {{-- <x-employee.employee-form-input-field
@@ -930,7 +930,7 @@
             var edubgjson = JSON.parse(edubgs);
     </script>
     <script src="{{ mix('js/customJSFiles/employees/employeeForm.js') }}"></script>
-    <script>
+    {{-- <script>
         @if (!$isOpening)
             $(document).ready(function() {
                 $('#stayExpireDate').change(function(event) {
@@ -966,7 +966,7 @@
                 });
             });
         @endif
-    </script>
+    </script> --}}
 
     <script>
         $(document).ready(function() {
@@ -1052,6 +1052,38 @@
                     $('#passportunique').addClass('d-none');
                     $('#submitBtn').removeClass('d-none');
                 }
+            }
+        });
+    </script>
+    <script>
+        function validateUniqueCertificateNumbers() {
+            const certificateNumbers = document.getElementsByName('certificateNumber[]');
+            const certificateNos = document.getElementsByName('certificateNo[]');
+            let certificates = [];
+            
+            for (let i = 0; i < certificateNumbers.length; i++) {
+                if (certificates.includes(certificateNumbers[i].value)) {
+                    alert('Duplicate Certificate Number found: ' + certificateNumbers[i].value);
+                    return false;
+                }
+                certificates.push(certificateNumbers[i].value);
+            }
+            
+            certificates = []; // Reset the array to check for certificateNo
+            for (let i = 0; i < certificateNos.length; i++) {
+                if (certificates.includes(certificateNos[i].value)) {
+                    alert('Duplicate Certificate No found: ' + certificateNos[i].value);
+                    return false;
+                }
+                certificates.push(certificateNos[i].value);
+            }
+            
+            return true;
+        }
+    
+        document.getElementById('submitBtn').addEventListener('click', function(event) {
+            if (!validateUniqueCertificateNumbers()) {
+                event.preventDefault(); // Prevent form submission if validation fails
             }
         });
     </script>
