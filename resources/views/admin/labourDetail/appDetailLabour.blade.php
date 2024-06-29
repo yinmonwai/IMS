@@ -105,10 +105,16 @@
                                     <td>၃။</td>
                                     <td>လုပ်ငန်းအမျိုးအစား</td>
                                     <td class="ps-4"><span
-                                              class="pe-3">-</span> {{ $application_head->profile->BusinessTypeDes }}</td>
+                                              class="pe-3">-</span> {{ $application_head->profile->investment_type->descriptionNameMM }}</td>
                                 </tr>
                                 <tr class="lh-lg">
                                     <td>၄။</td>
+                                    <td>အတည်ပြုအမိန့်</td>
+                                    <td class="ps-4"><span
+                                              class="pe-3">-</span> {{ $application_head->profile->BusinessTypeDes }}</td>
+                                </tr>
+                                <tr class="lh-lg">
+                                    <td>၅။</td>
                                     <td>ခွင့်ပြုမိန့်/အတည်ပြုမိန့်အမှတ်နှင့်ရက်စွဲ</td>
                                     <td class="ps-4">
                                         <span class="pe-3">-</span>
@@ -120,14 +126,14 @@
                                 </tr>
 
                                 <tr class="lh-lg">
-                                    <td>၅။</td>
+                                    <td>၆။</td>
                                     <td>ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသ</td>
                                     <td class="ps-4"><span
                                               class="pe-3">-</span> {{ $application_head->permit_land->LandName }}</td>
 
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၆။</td>
+                                    <td>၇။</td>
                                     <td>စုစုပေါင်းရင်းနှီးမြုပ်နှံမှု</td>
                                     <td class="ps-4">
                                         <span class="pe-3">-</span> {{ $application_head->profile->capital->TotalProposalInvestmentAmount ? $application_head->profile->capital->TotalProposalInvestmentAmount : 'မရှိပါ။' }}
@@ -135,7 +141,7 @@
                                     </td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၇။</td>
+                                    <td>၈။</td>
                                     <td>တည်ဆောက်ရေးကာလ</td>
                                     <td class="ps-4">
                                         <span class="pe-3">-</span>
@@ -158,7 +164,7 @@
                                     </td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၈။</td>
+                                    <td>၉။</td>
                                     <td>စီးပွားဖြစ်စတင်သောနေ့</td>
                                     <td class="ps-4">
                                         <span class="pe-3">-</span>
@@ -166,7 +172,7 @@
                                     </td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၉။</td>
+                                    <td>၁၀။</td>
                                     <td>ရင်းနှီးမြုပ်နှံမှုသက်တမ်း</td>
                                     <td class="ps-4">
                                         <span class="pe-3">-</span>
@@ -189,13 +195,13 @@
                                     </td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၁၀။</td>
+                                    <td>၁၁။</td>
                                     <td>သုံးလပတ်တင်ပြခြင်း (ရှိ/မရှိ)</td>
                                     <td class="ps-4"><span
                                               class="pe-3">-</span> ရှိပါသည်။</td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၁၁။</td>
+                                    <td>၁၂။</td>
                                     <td>ယာယီရပ်/ အပြီးရပ် တင်ပြထားခြင်း (ရှိ/မရှိ)</td>
                                     @if (!$labourDetail)
                                         <td class="ps-4">
@@ -223,7 +229,7 @@
                                     @endif --}}
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၁၂။</td>
+                                    <td>၁၃။</td>
                                     <td>အမည်မည်းစာရင်းတွင်ပါဝင်ခြင်း (ရှိ/မရှိ)</td>
                                     @if (!$labourDetail)
                                         <td class="ps-4">

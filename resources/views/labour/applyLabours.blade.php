@@ -417,6 +417,12 @@
             // }).click();
 
 
+            // const hideApplyBo16 = $('#hideApplyBo16');
+            // $('input[name="blacklist"]').click(function() {
+            //     hideApplyBo16.toggleClass('d-none', this.id === 'blacklistYes');
+            // }).click();
+
+
             // $('input[name="emp"]').click(function() {
             //     if ($("#empYes").is(":checked")) {
             //         $('#emp_div').removeClass('d-none');

@@ -47,6 +47,22 @@
             </label>
             <p style="color: red;" class="mt-1 mb-2" id="quarterlyMsg">သုံးလပတ်အစီရင်ခံစာတင်ပါ။</p>
         </div>
+        <div class="mt-2 mb-4">
+            <p class="mb-1 fw-bold text-secondary">
+                <span class="en">Blacklist?</span>
+                <span class="mm">အမည်မည်းစာရင်းတွင်ပါဝင်ခြင်း ရှိ/မရှိ။</span>
+            </p>
+
+            <input type="radio" id="blacklistYes" name="blacklist" value="1">
+            <label for="blacklistYes" style="margin-right: 20px;">
+                Yes
+            </label>
+            <input checked type="radio" id="blacklistNo" name="blacklist" value="0">
+            <label for="blacklistNo">
+                No
+            </label>
+        </div>
+
         <div class="mt-2">
             <p class="mb-1 fw-bold text-secondary">
                 <span class="en">Government Partner?</span>
