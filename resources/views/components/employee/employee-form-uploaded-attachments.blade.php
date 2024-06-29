@@ -57,5 +57,13 @@
             </p>
             <a href="{{ route('file', $taxReturnAttachLink) }}" class="btn btn-outline-green">View</a>
         </div>
+        @if (($form12aAttachLink != null) || ($form12aAttachLink != ''))
+            <div class="pb-3 border-bottom d-flex col align-items-start justify-content-between" style="margin-left: 200px;">
+                <p><span class="en">Form 12-A</span>
+                    <span class="mm">ဖောင် ၁၂-အေ</span>
+                </p>
+                <a href="{{ route('file', $form12aAttachLink) }}" class="btn btn-outline-green">View</a>
+            </div>
+        @endif
     </div>
 </div>

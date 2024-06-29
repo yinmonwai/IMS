@@ -2,7 +2,7 @@
     $isEdit = Request::route()->getName() === 'applyLabour.edit' || Request::route()->getName() === 'applyOpeningLabour.edit' || Request::route()->getName() === 'labourSendBack.edit';
     $isOpening = Request::route()->getName() === 'applyNewOpeningLabours' || Request::route()->getName() === 'applyOpeningLabour.edit';
     $isSendBack = Request::route()->getName() === 'labourSendBack.edit';
-    
+
     $postURL = route('applyNewLabours.storeDraft');
     if ($isEdit && !$isOpening) {
         $postURL = route('applyLabour.update', $detail->id);
@@ -83,6 +83,7 @@
     $companyAgreementAttach = $isEdit ? $detail->CompanyAgreementAttach : '';
     $pledgeAllegianceAttach = $isEdit ? $detail->PledgeAllegianceAttach : '';
     $taxReturnAttach = $isEdit ? $detail->TaxReturnsAttach : '';
+    $form12aAttach = $isEdit ? ($detail->form_12a ? $detail->form_12a : '') : '';
     // $lastQuarterlyReportAttach = $isEdit ? $detail->LastQuarterlyReportAttach : '';
     // $companyExtractAttach = $isEdit ? $detail->CompanyExtractAttach : '';
     $cvFormAttach = $isEdit ? $detail->cvFormAtt : '';
@@ -626,6 +627,7 @@
                 :taxReturnAttachLink="$taxReturnAttach"
                 :cvFormAttachLink="$cvFormAttach"
                 :receiptFormAttachLink="$detail->receipt"
+                :form12aAttachLink="$form12aAttach"
                 />
 
                 <p class="mt-5" style="color:red;"><b>***</b>
@@ -643,6 +645,7 @@
                 {{-- <input type="hidden" name="oldLastQuarterlyReport" value="{{$lastQuarterlyReportAttach}}">
                 <input type="hidden" name="oldCompanyExtract" value="{{$companyExtractAttach}}"> --}}
                 <input type="hidden" name="oldCvForm" value="{{$cvFormAttach}}">
+                <input type="hidden" name="oldForm12A" value="{{$form12aAttach}}">
             @endif
             @if ($isOpening && $isEdit)
                 <div class="row">
@@ -745,6 +748,11 @@
                     labelEng="Tax returns (or) Audit reports (or) Proof of prior income tax payment"
                     labelMM="အခွန်ကင်းရှင်းကြောင်းအထောက်အထား (သို့) စာရင်းစစ်အစီရင်ခံစာ (သို့) ကြိုတင်ဝင်‌‌ငွေခွန် ထမ်းဆောင်ထားသည့် အထောက်အထား"
                     type="file" accept="application/pdf" id="tax_returns" name="TaxReturns" :required="$isEdit ? false : true" />
+
+                    <x-employee.employee-form-input-field
+                    labelEng="Form 12-A"
+                    labelMM="ဖောင် ၁၂-အေ"
+                    type="file" accept="application/pdf" id="form_12a" name="form_12a" :required="$isEdit ? false : true" />
                 </x-employee.employee-form-input-fields-layout>
             @endif
             @if ($isOpening)
@@ -1060,7 +1068,7 @@
             const certificateNumbers = document.getElementsByName('certificateNumber[]');
             const certificateNos = document.getElementsByName('certificateNo[]');
             let certificates = [];
-            
+
             for (let i = 0; i < certificateNumbers.length; i++) {
                 if (certificates.includes(certificateNumbers[i].value)) {
                     alert('Duplicate Certificate Number found: ' + certificateNumbers[i].value);
@@ -1068,7 +1076,7 @@
                 }
                 certificates.push(certificateNumbers[i].value);
             }
-            
+
             certificates = []; // Reset the array to check for certificateNo
             for (let i = 0; i < certificateNos.length; i++) {
                 if (certificates.includes(certificateNos[i].value)) {
@@ -1077,10 +1085,10 @@
                 }
                 certificates.push(certificateNos[i].value);
             }
-            
+
             return true;
         }
-    
+
         document.getElementById('submitBtn').addEventListener('click', function(event) {
             if (!validateUniqueCertificateNumbers()) {
                 event.preventDefault(); // Prevent form submission if validation fails

@@ -6,6 +6,8 @@ use Illuminate\View\Component;
 
 class EmployeeFormUploadedAttachments extends Component
 {
+    public string $form12aAttachLink;
+
     public String $passportCopyAttachLink;
 
     public String $degreeCertificateAttachLink;
@@ -24,7 +26,7 @@ class EmployeeFormUploadedAttachments extends Component
 
     public string $receiptFormAttachLink;
 
-    public function __construct($passportCopyAttachLink, $degreeCertificateAttachLink, $notryAttachLink, $labourPhotoAttachLink, $companyAgreementAttachLink, $pledgeAllegianceAttachLink, $taxReturnAttachLink, $cvFormAttachLink, $receiptFormAttachLink)
+    public function __construct($form12aAttachLink, $passportCopyAttachLink, $degreeCertificateAttachLink, $notryAttachLink, $labourPhotoAttachLink, $companyAgreementAttachLink, $pledgeAllegianceAttachLink, $taxReturnAttachLink, $cvFormAttachLink, $receiptFormAttachLink)
     {
         $this->passportCopyAttachLink = $passportCopyAttachLink;
         $this->degreeCertificateAttachLink = $degreeCertificateAttachLink;
@@ -35,6 +37,7 @@ class EmployeeFormUploadedAttachments extends Component
         $this->taxReturnAttachLink = $taxReturnAttachLink;
         $this->cvFormAttachLink = $cvFormAttachLink;
         $this->receiptFormAttachLink = $receiptFormAttachLink;
+        $this->form12aAttachLink = $form12aAttachLink;
     }
 
     /**

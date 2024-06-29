@@ -1,4 +1,4 @@
-<h3 class="mb-4">Application Attachment</h3>
+<h3 class="mb-4">Application Attachments</h3>
 
 <table class="table table-inverse table-responsive text-center">
     <thead>
@@ -112,9 +112,18 @@
                 </td>
             </tr>
         @endif
+        @if ($detail->form_12a != '')
+            <tr>
+                <td>12</td>
+                <td>Form 12-A</td>
+                <td> <a href="{{ route('file', $detail->form_12a) }}"
+                        class="btn btn-sm btn-info">View</a>
+                </td>
+            </tr>
+        @endif
         @if ($detail->other_attachment())
         @php
-            $index = 12;
+            $index = 13;
         @endphp
             @foreach ($detail->other_attachment as $item)
                 <tr>

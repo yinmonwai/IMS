@@ -123,8 +123,8 @@
                                     <td>၅။</td>
                                     <td>ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသ</td>
                                     <td class="ps-4"><span
-                                              class="pe-3">-</span> {{ $application_head->permit_land->LandName }}</td>      
-                                              
+                                              class="pe-3">-</span> {{ $application_head->permit_land->LandName }}</td>
+
                                 </tr>
                                 <tr class="lh-lg">
                                     <td>၆။</td>
@@ -401,6 +401,16 @@
                                 <p><span class="en">Permit/Endorsement/Decision(Including Previous Amendments of Permit/Endorsement)</span><span class="mm">ခွင့်ပြုမိန့်၊ အတည်ပြုမိန့် နှင့် ဆုံးဖြတ်ချက်စာရွက်စာတမ်း</span></p>
                                 @if ($file)
                                     <a class="btn btn-outline-green" href="{{route('file', $file->FilePath) }}" target="_blank">
+                                        View
+                                    </a>
+                                @else
+                                    <span class="text-secondary">No Attachment</span>
+                                @endif
+                            </div>
+                            <div class="pb-3 d-flex col align-items-start justify-content-between col-md-6">
+                                <p><span class="en">Delegate Attachment</span><span class="mm">ကိုယ်စားလှယ်လွှဲစာ</span></p>
+                                @if ($labourDetail->delegate_att)
+                                    <a class="btn btn-outline-green" href="{{route('file', $labourDetail->delegate_att) }}" target="_blank">
                                         View
                                     </a>
                                 @else

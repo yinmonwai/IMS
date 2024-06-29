@@ -1,5 +1,5 @@
 <h3 class="mb-4">
-    <span class="en">Application Attachment</span>
+    <span class="en">Application Attachments</span>
     <span class="mm">လျှောက်လွှာ ဖိုင်တွဲများ</span>
 </h3>
 
@@ -118,21 +118,21 @@
                 </td>
             </tr>
         @endif
-         @if ($detail->CurrentAppointedLabourLocal != '')
+        @if ($detail->form_12a != '')
             <tr>
-                <td>14</td>
+                <td>15</td>
                 <td>
-                    <span class="en">Current Appointed Labours List(Local)</span>
-                    <span class="mm">လက်ရှိခန့်ထားပြီးပြည်တွင်းဝန်ထမ်းစာရင်း</span>
+                    <span class="en">Form 12-A</span>
+                    <span class="mm">ဖောင် ၁၂-အေ</span>
                 </td>
-                <td> <a href="{{ route('file', $detail->CurrentAppointedLabourLocal) }}"
+                <td> <a href="{{ route('file', $detail->form_12a) }}"
                         class="btn btn-sm btn-info">View</a>
                 </td>
             </tr>
         @endif
         @if ($detail->other_attachment)
             @php
-                $index = 15
+                $index = 16
             @endphp
             @foreach ($detail->other_attachment as $other)
                 <tr>

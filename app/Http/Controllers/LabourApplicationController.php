@@ -319,6 +319,12 @@ class LabourApplicationController extends Controller
         $file11->move($upload_path11, $name11);
         $receipt = '/receipt/'.$name11;
 
+        $file12 = $request->file('form_12a');
+        $upload_path12 = storage_path('app/upload').'/form_12a/';
+        $name12 = Str::random(40).'Form12A'.time().'.'.$file12->getClientOriginalExtension();
+        $file12->move($upload_path12, $name12);
+        $form_12a = '/form_12a/'.$name12;
+
         $passportSize = number_format(File::size($upload_path1.$name1) / 1048576, 3).' MB';
         $certificateSize = number_format(File::size($upload_path2.$name2) / 1048576, 3).' MB';
         $notrySize = number_format(File::size($upload_path3.$name3) / 1048576, 3).' MB';
@@ -328,6 +334,7 @@ class LabourApplicationController extends Controller
         $TaxReturnsFileSize = number_format(File::size($upload_path7.$name7) / 1048576, 3).' MB';
         $cvFormFileSize = number_format(File::size($upload_path10.$name10) / 1048576, 3).' MB';
         $receiptFileSize = number_format(File::size($upload_path11.$name11) / 1048576, 3). ' MB';
+        $form12aFileSize = number_format(File::size($upload_path12.$name12) / 1048576, 3). ' MB';
         // $ListEmploymentFileSize = number_format(File::size(public_path($ListEmployment)) / 1048576, 3).' MB';
         // $appointedListFileSize = number_format(File::size(public_path($appointedList)) / 1048576, 3).' MB';
 
@@ -437,7 +444,9 @@ class LabourApplicationController extends Controller
             'stay_duration' => $request->stayDuration,
             'entry' => $request->entry,
             'receipt' => $receipt,
-            'receiptFileSize' => $receiptFileSize
+            'receiptFileSize' => $receiptFileSize,
+            'form_12a' => $form_12a,
+            'form12aFileSize' => $form12aFileSize,
         ]);
 
         foreach ($request->eduBackground as $key => $eduBackground) {
@@ -800,6 +809,20 @@ class LabourApplicationController extends Controller
         } else {
                 $receipt = $labourDetailDraft->receipt;
         }
+
+        if ($request->hasFile('form_12a')) {
+                $form_12a = $labourDetailDraft->form_12a;
+                @Storage::disk('upload')->delete($form_12a);
+
+                $file12 = $request->file('form_12a');
+                $upload_path12 = storage_path('app/upload').'/form_12a/';
+                $name12 = Str::random(40).'Form12A'.time().'.'.$file12->getClientOriginalExtension();
+                $file12->move($upload_path12, $name12);
+                $form_12a = '/form_12a/'.$name12;
+        } else {
+                $form_12a = $labourDetailDraft->form_12a;
+        }
+
         $passportSize = number_format(File::size(storage_path('app/upload').$passport) / 1048576, 3).' MB';
         $certificateSize = number_format(File::size(storage_path('app/upload').$certificate) / 1048576, 3).' MB';
         $notrySize = number_format(File::size(storage_path('app/upload').$notry) / 1048576, 3).' MB';
@@ -809,6 +832,7 @@ class LabourApplicationController extends Controller
         $TaxReturnsFileSize = number_format(File::size(storage_path('app/upload').$TaxReturns) / 1048576, 3).' MB';
         $cvFormFileSize = number_format(File::size(storage_path('app/upload').$cvForm) / 1048576, 3).' MB';
         $receipt_fileSize = number_format(File::size(storage_path('app/upload').$receipt) / 1048576, 3). ' MB';
+        $form12aFileSize = number_format(File::size(storage_path('app/upload').$form_12a) / 1048576, 3). ' MB';
 
         $labourDetailDraft->update([
             'PassportCopyAttach' => $passport,
@@ -832,7 +856,9 @@ class LabourApplicationController extends Controller
             'cvFormAtt' => $cvForm,
             'cvFormFilesize' => $cvFormFileSize,
             'receipt' => $receipt,
-            'receiptFileSize' => $receipt_fileSize
+            'receiptFileSize' => $receipt_fileSize,
+            'form_12a' => $form_12a,
+            'form12aFileSize' => $form12aFileSize,
         ]);
 
         // dd($labourDetailDraft);
@@ -896,6 +922,9 @@ class LabourApplicationController extends Controller
 
         $receipt = $labourDetailDraft->receipt;
         @Storage::disk('upload')->delete($receipt);
+
+        $form_12a = $labourDetailDraft->form_12a;
+        @Storage::disk('upload')->delete($form_12a);
 
         if ($labourDetailDraft->other_attachment_drafts) {
             foreach ($labourDetailDraft->other_attachment_drafts as $other) {
@@ -1005,6 +1034,17 @@ class LabourApplicationController extends Controller
                 $LocalLabourFileSize = number_format(File::size($upload_path3.$name3) / 1048576, 3).' MB';
             }
 
+            $att4 = null;
+            $delegateFileSize=null;
+            if ($request->file('delegate_att')) {
+                $delegate_att = $request->file('delegate_att');
+                $upload_path4 = storage_path('app/upload').'/delegate_attach/';
+                $name4 = Str::random(40).'delegate_att'.time().'.'.$delegate_att->getClientOriginalExtension();
+                $delegate_att->move($upload_path4, $name4);
+                $att4 = '/delegate_attach/'.$name4;
+                $delegateFileSize = number_format(File::size($upload_path4.$name4) / 1048576, 3).' MB';
+            }
+
         foreach ($labourDetailDraft as $detail) {
             // dd($request->final);
 
@@ -1075,8 +1115,12 @@ class LabourApplicationController extends Controller
                 'entry' => $detail->entry,
                 'receipt' => $detail->receipt,
                 'receiptFileSize' => $detail->receiptFileSize,
+                'form_12a' => $detail->form_12a,
+                'form12aFileSize' => $detail->form12aFileSize,
                 'CurrentAppointedLabourLocal' => $att3,
                 'CurrentAppointedLabourLocalFileSize' => $LocalLabourFileSize,
+                'delegate_att' => $att4,
+                'delegate_att_file_size' => $delegateFileSize,
                 'blacklist' => 0,
             ]);
 

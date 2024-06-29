@@ -140,7 +140,7 @@
                     data-bs-target="#applyForm"  >Apply</a>
             </div>
         @endif
-       
+
         {{-- Backend Modify - * Add url to to employee form --}}
         <a href="{{ route('applyNewLabours') }}"
             class="btn btn-outline-green {{ $totalProposal == $totalNow ? 'd-none' : '' }}">Create New Form</a>
@@ -182,7 +182,7 @@
                         <td>{{ $detail->LabourName }}</td>
                         <td>{{ $detail->PassportNo }}</td>
                         <td>{{ $detail->nationality->NationalityName }}</td>
-                        
+
                         @if ($detail->ArrivalDate < $check_currentDate )
                             <td class='text-danger'>Need to be 30 days more than current date.</td>
                         @else
@@ -336,6 +336,13 @@
                             <input class="mt-2 form-control" accept="application/pdf" id="local_labour" name="LocalLabour" type="file"
                                 required />
                         </div>
+                        <div class="mt-3">
+                            <label for="delegate">
+                                <span class="en">Delegate Attachment</span>
+                                <span class="mm">ကိုယ်စားလှယ်လွှဲစာ</span>
+                            </label>
+                            <input class="mt-2 form-control" accept="application/pdf" id="delegate" name="delegate_att" type="file" />
+                        </div>
                         {{-- <div class="mt-3">
                             <label class="required" for="company-letter">
                                 <span class="en">Current Appointed Labours List (Local) </span>
@@ -462,7 +469,7 @@
                 sessionStorage.setItem(name, value);
             });
 
-           
+
         });
 
         $(document).ready(function() {
@@ -494,7 +501,7 @@
 
             $('input[name="final"]').click(updateButtons);
             $('input[name="blacklist"]').click(updateButtons);
-            
+
             // Initial check on page load
             updateButtons();
         });
