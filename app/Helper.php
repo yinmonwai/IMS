@@ -1,10 +1,13 @@
 <?php
 
+use App\Mail\EmailSend;
+use App\Mail\SendBackLabourMail;
 use App\Models\Admin;
 use App\Models\Profile;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use PhpParser\Node\Expr\FuncCall;
 
@@ -149,5 +152,12 @@ if (! function_exists('fileValidate')) {
 if (! function_exists('dmy')) {
     function dmy($date){
         return Carbon::parse($date)->format('d/m/y');
+    }
+}
+
+if (!function_exists('email_send')) {
+    function email_send($user_id, $message) {
+        $user = User::find($user_id);
+        $user ? Mail::to($user->email)->send(new EmailSend($user, $message)) : '';
     }
 }

@@ -2165,7 +2165,8 @@ class AdminController extends Controller
             ]);
         }
         $profileRemark->delete();
-
+        $p = Profile::find($id);
+        email_send($p->user_id,'Your profile has been sent back. Please fulfill the requirements and submit later. Thank you for your patience.');
         return redirect()->route('profiles.index', [
             'status'=> $status,
         ]);
