@@ -41,7 +41,11 @@
         #remark_btn:active {
             background-color: #524bef;
         }
-
+        
+        #filing_btn:active {
+            background-color: #524bef;
+        }
+  
         .tablinks:hover {
             background-color: #7a7acf;
         }
@@ -162,16 +166,23 @@
 
         <div class="tab">
             <button id="defaultOpen" class="tablinksHead companyProfile btn btn-primary active"
-                onclick="openCityTag(event, 'companyProfile')" style="opacity: 0.8; border-radius:0;">Company Profile</button>
+                onclick="openCityTag(event, 'companyProfile', null)" style="opacity: 0.8; border-radius:0;">Company Profile</button>
             @if (
                 // $profile->status != 2 &&
                 ($profile->remark != null || $profile->profile_remark()->count() || $profile->profile_remark_history()->count())
             )
                 <button id="remark_btn"
                     class="tablinksHead remark btn btn-primary"
-                    onclick="openCityTag(event, 'remark')"
+                    onclick="openCityTag(event, 'remark', null)"
                     style="opacity: 0.8; border-radius:0; margin-left:-6px;">
                     Remark
+                </button>
+
+                <button id="filing_btn" 
+                    class="tablinksHead filing btn btn-primary"
+                    onclick="openCityTag(event, 'filing', {{$profile->id}})" 
+                    style="opacity: 0.8; border-radius:0 ;margin-left:-6px;">
+                    Filing History
                 </button>
             @endif
             @if (session('message'))
@@ -4547,6 +4558,28 @@
             </div>
         @endif
     </div>
+
+      <!-- filing history start -->
+    <div id="filing" class=" mb-5 tabcontentHead text-center">
+        <table class="table w-100 table-bordered" id="filing_table">
+            <thead class="text-center">
+                    <tr class="bg-light">
+                        <th scope="col">No</th>
+                        <th scope="col">Reference ID</th>
+                        <th scope="col">Company Name</th>
+                        <th scope="col">First Applied Date</th>
+                        <th scope="col" class="">Case Assign by</th>
+                        <th scope="col">Subject</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Section</th>
+                    </tr>
+                </thead>
+
+                <tbody id="filing_tbody">
+                </tbody>
+         </table>
+    </div>
+    <!-- filing history end  -->
     {{-- form end --}}
     </div>
     <div id="assignModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
@@ -5242,10 +5275,45 @@
                 $('.ultimate_company_country').val(null).trigger('change');
             }
         });
-    </script>
+        //citytag
+        function openCityTag(evt, cityNameHead, profile_id) {
 
-    <script type="text/javascript">
-        function openCityTag(evt, cityNameHead) {
+            if(cityNameHead == "filing"){
+                let filingTable= "";
+              
+                $.ajax({
+                    type: 'GET',
+                    url: route('filingHistoryProfile'),
+                    data: {profile_id : profile_id},
+                    success: function(res){
+                        // console.log(res.application_heads.length);
+                       if(res.application_heads.length !== 0){
+                            $('#filing_tbody').html("");
+                            var i=1;
+                            $.each(res.application_heads, function(key, item){
+                                filingTable +=
+                                `<tr>
+                                    <td>${i++}</td>
+                                    <td>${item.ReferenceID}</td>
+                                    <td>${item.CompanyName}</td>
+                                    <td>${item.FirstApplyDate}</td>
+                                    <td>
+                                        ${(!item.caseAssignOfficer && !item.caseofficer) ? '-' : item.caseAssignOfficer + '-' + item.caseofficer}
+                                    </td>
+                                    <td>${item.subject}</td>
+                                    <td><span class="badge bg-info text-dark text-uppercase">${item.name}</span></td>
+                                    <td>${item.SectionName}</td>`
+
+                                filingTable += `</tr>`;
+                                $("#filing_tbody").html(filingTable);
+                                $('#filing_table').dataTable();
+                        })
+                    }
+                        //  console.log(res.application_heads);
+                    }
+                })
+            }
+    
             var i, tabcontentHead, tablinksHead;
             tabcontentHead = document.getElementsByClassName("tabcontentHead");
             for (i = 0; i < tabcontentHead.length; i++) {
@@ -5258,7 +5326,7 @@
             document.getElementById(cityNameHead).style.display = "block";
             evt.currentTarget.className += " active";
         }
-
+    
         document.getElementById("defaultOpen").click();
     </script>
 @endsection

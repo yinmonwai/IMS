@@ -1289,5 +1289,7 @@ Route::post('/reject_user', [AdminController::class, 'reject_user'])->name('reje
 Route::get('/user_status/{status}', [AdminController::class, 'user_status'])->name('user_status');
 Route::post('/userStatusSearch', [AdminController::class, 'userStatusSearch'])->name('userStatusSearch');
 
+Route::get('/filingHistoryProfile', [App\Http\Controllers\AdminController::class, 'filingHistory'])->name('filingHistoryProfile');
+
 // Route::get('/deleteProfileAtt/{id}', [ProfileController::class, 'deleteProfileAtt'])->name('deleteProfileAtt');
 env('DEV') && Route::prefix('dev')->group(fn () => require __DIR__.'/dev.php');

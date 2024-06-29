@@ -8004,4 +8004,36 @@ class AdminController extends Controller
         }
     }
 
+    public function filingHistory(Request $request){
+
+        $section = collect(Auth::user()->sections);
+        $application_heads = [];
+
+        $heads = DB::table('application_heads')
+            ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+            ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+            ->join('sections', 'application_types.section_id', '=', 'sections.id')
+            ->join('status', 'application_heads.status_id', '=', 'status.id')
+            ->leftjoin('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
+            ->leftjoin('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
+            ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
+            ->whereNotNull('application_heads.status_id')
+            ->where('application_heads.profile_id', $request->profile_id)
+            ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+
+            // AD, DD, SO, DSO with section
+            if (! Auth::user()->sections->isEmpty()) {
+                $heads->whereIn('application_heads.section_id', $section->pluck('id')->all());
+            }
+
+            $application_heads = $heads->orderBy('created_at', 'desc')
+                ->get();
+            
+            return response()->json([
+                'application_heads' => $application_heads,
+            ]);
+
+    }
+    
+
 }
