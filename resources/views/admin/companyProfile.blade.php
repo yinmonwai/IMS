@@ -41,11 +41,11 @@
         #remark_btn:active {
             background-color: #524bef;
         }
-        
+
         #filing_btn:active {
             background-color: #524bef;
         }
-  
+
         .tablinks:hover {
             background-color: #7a7acf;
         }
@@ -178,9 +178,9 @@
                     Remark
                 </button>
 
-                <button id="filing_btn" 
+                <button id="filing_btn"
                     class="tablinksHead filing btn btn-primary"
-                    onclick="openCityTag(event, 'filing', {{$profile->id}})" 
+                    onclick="openCityTag(event, 'filing', {{$profile->id}})"
                     style="opacity: 0.8; border-radius:0 ;margin-left:-6px;">
                     Filing History
                 </button>
@@ -2388,7 +2388,7 @@
 
                         <div class="row">
                             <div class="col-md-12 mt-3">
-                                <b> ချေးငွေဆိုင်ရာအချက်အလက် </b>
+                                <b> ချေးငွေဆိုင်ရာအချက်အလက်</b>
                                 <br>
                                 <div class="form-group mt-3">
                                     <div class="row">
@@ -2443,7 +2443,7 @@
 
                                                             <td>
                                                                 @if ($result->LoanAttah != null)
-                                                                    <a href="{{ $result->LoanAttah }}" target="_blank"
+                                                                    <a href="{{route('file', $result->LoanAttah) }}" target="_blank"
                                                                         class="btn btn-info btn-info">View</a>
                                                                 @else
                                                                     -
@@ -5280,7 +5280,7 @@
 
             if(cityNameHead == "filing"){
                 let filingTable= "";
-              
+
                 $.ajax({
                     type: 'GET',
                     url: route('filingHistoryProfile'),
@@ -5313,7 +5313,7 @@
                     }
                 })
             }
-    
+
             var i, tabcontentHead, tablinksHead;
             tabcontentHead = document.getElementsByClassName("tabcontentHead");
             for (i = 0; i < tabcontentHead.length; i++) {
@@ -5326,7 +5326,7 @@
             document.getElementById(cityNameHead).style.display = "block";
             evt.currentTarget.className += " active";
         }
-    
+
         document.getElementById("defaultOpen").click();
     </script>
 @endsection

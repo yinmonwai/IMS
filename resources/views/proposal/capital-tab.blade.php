@@ -15,7 +15,7 @@
                 <div class="col-10">
                     <fieldset class="form-group">
                         <label class="required" for="TotalInvestmentAmount">
-                            <span class="mm">ခွင့်ပြုမိန့်အတည်ပြုမိန့်ပါ စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ (သန်း) </span>
+                            <span class="mm">စုစုပါင်းရင်းနှီးမြှုပ်နှံမှုပမာဏ(ခွင့်ပြုမိန့်/အတည်ပြုမိန့်ပါအတိုင်းတိကျစွာဖြည့်စွက်ရန်)</span>
                             <span class="en">Proposal Total Investment Amount (In Million)</span>
                         </label>
                         <input type="text" class="form-control mt-2" id="TotalProposalInvestmentAmount"
@@ -408,7 +408,7 @@
         </div>
         <div class="row">
             <div class="col-md-12 mt-3">
-                <span class="mm">ချေးငွေဆိုင်ရာအချက်အလက်<span
+                <span class="mm">ချေးငွေဆိုင်ရာအချက်အလက် df<span
                         class="text-danger">(*ချေးငွေများယူထားခြင်းများရှိပါကဖြည့်သွင်းရန်လိုပါသည်)</span>
                 </span>
                 <span class="en">Loan Information<span class="text-danger">(*Must fill if

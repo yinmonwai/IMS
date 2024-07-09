@@ -21,8 +21,7 @@
                         class="modallabel col-md-12 mt-3 mb-2">လုပ်ငန်းဆောင်ရွက်မှုစနစ်</label>
                     <input class="form-control" disabled value="{{ $profile->business_system?->name }}">
                     <label class="modallabel col-md-12 mt-3" style="padding:0px;">ခွင့်ပြုမိန့်/အတည်ပြုမိန့်ပါ လုပ်ငန်းအမျိုးအစား</label>
-                    <input type="text" name="businessTypeDes" class="form-control mt-2"
-                        value="{{ $profile->BusinessTypeDes }}" disabled>
+                    <textarea name="businessTypeDes" class="form-control mt-2" disabled>{{ $profile->BusinessTypeDes }}</textarea>
                 </fieldset>
             </div>
             <div class="col-6 mt-3">
