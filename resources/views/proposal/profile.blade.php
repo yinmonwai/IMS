@@ -268,7 +268,7 @@
                     <label><span class="mm">မြန်မာနိုင်ငံသားရင်းနှီးမြှုပ်နံမှုရာခိုင်နှုန်း</span>
                         <span class="en">Ratio Of Myanmar Citizen</span></label>
                     <input type="number" name="romc" class="form-control romcInput"
-                        value="{{ $profile->romc }}" min="0" max="100" step="0.01"
+                        value="{{ $profile->romc }}" min="0" max="100"
                         {{ $profile->status == 2 ? 'disabled' : '' }}>
                 </fieldset>
             </div>
@@ -277,7 +277,7 @@
                     <label><span class="mm">နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှုရာခိုင်နှုန်း</span><span
                             class="en">Ratio Of Foreign Investment</span></label>
                     <input type="number" name="rofi" class="form-control rofiInput"
-                        value="{{ $profile->rofi }}" min="0" max="100" step="0.01"
+                        value="{{ $profile->rofi }}" min="0" max="100"
                         {{ $profile->status == 2 ? 'disabled' : '' }}>
                 </fieldset>
             </div>
@@ -300,14 +300,24 @@
         $(".romcInput").on("input", function() {
             var total = 100;
             var local = parseFloat($(this).val());
-            $(".rofiInput").val(total - local);
-
+            var precision = 10 ** 10;
+            var totalInteger = total * precision;
+            var localInteger = local * precision;
+            var resultInteger = totalInteger - localInteger;
+            var result = resultInteger / precision;
+            $(".rofiInput").val(result);
         });
+
 
         $(".rofiInput").on("input", function() {
             var total = 100;
             var foreign = parseFloat($(this).val());
-            $(".romcInput").val(total - foreign);
+            var precision = 10 ** 10;
+            var totalInteger = total * precision;
+            var foreignInteger = foreign * precision;
+            var resultInteger = totalInteger - foreignInteger;
+            var result = resultInteger / precision;
+            $(".romcInput").val(result);
         });
 
         $('#investmentForm').on('change', function() {
