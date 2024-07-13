@@ -1037,6 +1037,17 @@ Route::controller(SuperAdminController::class)->group(function () {
     Route::get('/superAdmin/adminManagementDelete/{id}', 'adminManagementDelete')->name('adminManagementDelete');
     Route::get('/superAdmin/changePassword', 'changePassword')->name('changePassword');
     Route::post('/superAdmin/changePasswordStore', 'changePasswordStore')->name('changePasswordStore');
+    Route::get('/superAdmin/changePasswordAll/{id}', 'changePasswordAll')->name('changePasswordAll');
+    Route::post('/superAdmin/changePasswordAllStore/{id}', 'changePasswordAllStore')->name('changePasswordAllStore');
+
+    Route::get('/superAdmin/userManagement', 'userManagement')->name('userManagement');
+    Route::get('/superAdmin/changePasswordUser/{id}', 'changePasswordUser')->name('changePasswordUser');
+    Route::post('/superAdmin/changePasswordUserStore/{id}', 'changePasswordUserStore')->name('changePasswordUserStore');
+    Route::get('/superAdmin/changeEmail/{id}', 'changeEmail')->name('changeEmail');
+    Route::post('/superAdmin/changeEamilStore/{id}', 'changeEmailStore')->name('changeEmailStore');
+
+
+
 
     Route::get('/superAdmin/formManagement', 'formManagement')->name('formManagement');
     Route::get('/superAdmin/formManagementCreate/{id}', 'formManagementCreate')->name('formManagementCreate');

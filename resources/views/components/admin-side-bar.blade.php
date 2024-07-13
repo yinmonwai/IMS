@@ -57,6 +57,10 @@
                         <i class='bx bxs-user-rectangle'></i>
                         <span class="nav_name">Admin Management</span>
                     </a>
+                    <a href="{{ route('userManagement') }}" class="nav_link">
+                        <i class='bx bxs-user-rectangle'></i>
+                        <span class="nav_name">User Management</span>
+                    </a>
                     <a href="{{ route('rankCaseOfficerRelation') }}" class="nav_link">
                         <i class='bx bxs-user-rectangle'></i>
                         <span class="nav_name">Rank Management</span>

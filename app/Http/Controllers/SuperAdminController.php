@@ -10,6 +10,7 @@ use App\Models\FormRankManagement;
 use App\Models\PermitEndorsementType;
 use App\Models\Rank;
 use App\Models\Section;
+use App\Models\User;
 use App\Rules\MatchOldPassword;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -75,6 +76,13 @@ class SuperAdminController extends Controller
         $admins = Admin::where('status', '!=', 0)->get();
 
         return view('superAdmin.adminManagement.index', compact('admins'));
+    }
+
+    public function userManagement()
+    {
+        $users = User::get();
+
+        return view('superAdmin.userManagement.index', compact('users'));
     }
 
     public function adminManagementCreate($id)
@@ -148,7 +156,55 @@ class SuperAdminController extends Controller
 
         return redirect()->back()->with('alert', 'Password Successfully Changed.');
     }
+    
+    public function changePasswordAll($id)
+    {
+        $admin = Admin::find($id);
+        return view('superAdmin.changePasswordAll',compact('admin'));
+    }
 
+    public function changePasswordAllStore(Request $request,$id)
+    {
+        $request->validate([
+            'new_password' => ['required'],
+            'new_confirm_password' => ['same:new_password'],
+        ]);
+
+        Admin::find($id)->update(['password' => Hash::make($request->new_password)]);
+
+        return redirect()->back()->with('alert', 'Password Successfully Changed.');
+    }
+    public function changePasswordUser($id)
+    {
+        $user = User::find($id);
+        return view('superAdmin.changePasswordUser',compact('user'));
+    }
+
+    public function changePasswordUserStore(Request $request,$id)
+    {
+        $request->validate([
+            'new_password' => ['required'],
+            'new_confirm_password' => ['same:new_password'],
+        ]);
+
+        User::find($id)->update(['password' => Hash::make($request->new_password)]);
+
+        return redirect()->back()->with('alert', 'Password Successfully Changed.');
+    }
+    public function changeEmail($id)
+    {
+        $user = User::find($id);
+        return view('superAdmin.changeEmail',compact('user'));
+    }
+
+    public function changeEmailStore(Request $request,$id)
+    {
+
+        User::find($id)->update(['email' => $request->new_email]);
+
+        return redirect()->back()->with('alert', 'Email Successfully Changed.');
+    }
+    
     public function formManagement()
     {
         $applicationType = ApplicationType::where('formNo', '<>', null)->orderBy('category_id', 'asc')->get();
