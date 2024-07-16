@@ -95,7 +95,7 @@ $(document).ready(function () {
 
             if (canEdit) {
               directorData +=
-                '<td><button id="edit_transfer" data-show-modal="transferModal" class="btn btn-warning edit_transfer btn-sm" type="button" value="' +
+                '<td><button id="edit_transfer" data-bs-toggle="modal" data-bs-target="#transferModal" class="btn btn-warning edit_transfer btn-sm" type="button" value="' +
                 item.id +
                 '"><i class="fas fa-edit"></i></button>&nbsp;&nbsp;<button class="btn btn-danger delete_transfer btn-sm" type="button" value="' +
                 item.id +
@@ -160,7 +160,7 @@ $(document).ready(function () {
         $("#transferAmount").val(res.transferInfo.transfer_amount);
         $("#transferCurrency").val(res.transferInfo.currency_id);
         $("#transfereeName").val(res.transferInfo.transfree_name);
-        $("#transferCountry").val(res.transferInfo.country_id);
+        $("#transferCountry").val(res.transferInfo.country_id).trigger('change');
       },
     });
   });
