@@ -26,6 +26,7 @@ trait ProfileValidator
         $appointedLabour = $profile->appointed_labour_openings()->count();
 
         $local_capital = $capital->cashLocal + $capital->loanLocal;
+        $local_capital_usd = $capital->localEquityUSD + $capital->localLoanUSD;
         $foreign_capital = $capital->cashForeign + $capital->loanForeign;
 
         $total_capital_in_mmk = $capital->LocalCapitalAmount + $capital->ForeignCapitalAmount * $capital->exchange_rate;
@@ -87,14 +88,24 @@ trait ProfileValidator
                 'LocalCapitalAmount',
                 'Local Capital Contributed does not match Local Capital Amount'
             )->addIf(
+                $capital->localCapitalUSD != $local_capital_usd,
+                'localCapitalUSD',
+                'Local Capital Contributed USD does not match Local Capital Total Amount'
+            )->addIf(
                 $capital->ForeignCapitalAmount != $foreign_capital,
                 'ForeignCapitalAmount',
                 'Foreign Capital Contributed does not match Foreign Capital Amount'
             )->addIf(
-                $total_investment_in_mmk != $total_capital_in_mmk,
-                'TotalInvestmentAmount',
-                'Total Capital Amount does not match Total Investment Amount'
-            )->addIf(
+                $capital->localtotalUSD != $local_capital_usd,
+                'localtotalUSD',
+                'Approved Local Total (USD) does not match Local Capital Amount'
+            )
+            // ->addIf(
+            //     $total_investment_in_mmk != $total_capital_in_mmk,
+            //     'TotalInvestmentAmount',
+            //     'Total Capital Amount does not match Total Investment Amount'
+            // )
+            ->addIf(
                 $capital->totalMMK != $local_capital,
                 'totalMMK',
                 'Approved Local Total does not match Local Capital Amount'
@@ -102,7 +113,8 @@ trait ProfileValidator
                 $capital->totalUSD != $foreign_capital,
                 'totalUSD',
                 'Approved Foreign Total does not match Foreign Capital Amount'
-            )->addIf(
+            )
+            ->addIf(
                 // 1 => Wholly Myanmar Citizen Investment
                 $profile->InvestmentType != 1 && ! $profile->proposal_inv_period()->count(),
                 'investment_period',

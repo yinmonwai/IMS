@@ -35,7 +35,7 @@ class CapitalController extends Controller
     public function save(Request $request)
     {
         $profile = profile();
-        $getTotal = fn ($t) => request()->collect(array_map((fn ($k) => $k.$t), [
+        $getTotal = fn ($local, $t) => request()->collect(array_map((fn ($k) => $local != '' ? $local.ucfirst($k).$t : $k.$t), [
             'cash',
             'machine',
             'raw',
@@ -44,11 +44,12 @@ class CapitalController extends Controller
             'building',
             'furniture',
             'intellectual',
-        ]))->merge(request('otherCapital.other'.$t))->sum();
+        ]))->merge(request('otherCapital.other'.$t))->merge(request('otherCapital.'.$local.'Other'.$t))->sum();
 
         request()->merge([
-            'totalMMK' => $getTotal('MMK'),
-            'totalUSD' => $getTotal('USD'),
+            'totalMMK' => $getTotal('', 'MMK'),
+            'totalUSD' => $getTotal('', 'USD'),
+            'localtotalUSD' => $getTotal('local', 'USD'),
         ]);
 
         DB::transaction(function () use ($profile) {
@@ -59,39 +60,39 @@ class CapitalController extends Controller
             foreach (request('otherCapital.description', []) as $index => $description) {
                 $id = request('otherCapital.id.'.$index);
                 $otherMMK = request('otherCapital.otherMMK.'.$index);
+                $localOtherUSD = request('otherCapital.localOtherUSD.'.$index);
                 $otherUSD = request('otherCapital.otherUSD.'.$index);
-                if ($otherMMK || $otherUSD || $description) {
+                if ($otherMMK || $localOtherUSD || $otherUSD || $description) {
                     $profile->other_capital()->updateOrCreate(
                         compact('id'),
                         array_merge(
-                            compact('otherMMK', 'otherUSD'),
+                            compact('otherMMK', 'localOtherUSD', 'otherUSD'),
                             ['description' => $description ?? ''],
                         ),
                     );
                 }
             }
         });
-
         $profile->capital()->update($request->only([
             'exchange_rate',
             'TotalInvestmentAmount',
             'total_currency_id',
             'TotalProposalInvestmentAmount', 'total_proposal_currency_id',
-            'LocalCapitalAmount',   'ForeignCapitalAmount',
+            'LocalCapitalAmount', 'localCapitalUSD', 'ForeignCapitalAmount',
             // 'local_currency_id',    'foreign_currency_id',
 
-            'cashLocal',            'cashForeign',
-            'loanLocal',            'loanForeign',
+            'cashLocal', 'localEquityUSD', 'cashForeign',
+            'loanLocal', 'localLoanUSD', 'loanForeign',
 
-            'cashMMK',              'cashUSD',
-            'machineMMK',           'machineUSD',
-            'rawMMK',               'rawUSD',
-            'constructionMMK',      'constructionUSD',
-            'vehicleMMK',           'vehicleUSD',
-            'buildingMMK',          'buildingUSD',
-            'furnitureMMK',         'furnitureUSD',
-            'intellectualMMK',      'intellectualUSD',
-            'totalMMK',             'totalUSD',
+            'cashMMK', 'localCashUSD', 'cashUSD',
+            'machineMMK', 'localMachineUSD', 'machineUSD',
+            'rawMMK', 'localRawUSD', 'rawUSD',
+            'constructionMMK', 'localConstructionUSD', 'constructionUSD',
+            'vehicleMMK', 'localVehicleUSD', 'vehicleUSD',
+            'buildingMMK', 'localBuildingUSD', 'buildingUSD',
+            'furnitureMMK', 'localFurnitureUSD', 'furnitureUSD',
+            'intellectualMMK',  'localIntellectualUSD',    'intellectualUSD',
+            'totalMMK', 'localtotalUSD',         'totalUSD',
         ]));
     }
 

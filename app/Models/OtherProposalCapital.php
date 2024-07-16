@@ -14,5 +14,6 @@ class OtherProposalCapital extends Model
         'description',
         'otherMMK',
         'otherUSD',
+        'localOtherUSD',
         'otherTotal'];
 }

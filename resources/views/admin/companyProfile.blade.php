@@ -2138,8 +2138,8 @@
                             <div class="col-6 row">
                                 <div class="col-10">
                                     <fieldset class="form-group">
-                                        <label><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းပမာဏ (သန်း)
-                                            </span><span class="en">Foreign Capital Amount (In Million)</span>
+                                        <label><span class="mm">နိုင်ငံခြားမတည် <br> ငွေရင်းပမာဏ (သန်း)
+                                            </span><span class="en">Foreign Capital Amount <br> (In Million)</span>
                                         </label>
 
                                         <input type="text" class="form-control mt-2" min="0" disabled
@@ -2161,7 +2161,7 @@
                             </div>
 
                             <div class="col-6 row">
-                                <div class="col-10">
+                                <div class="col-4">
                                     <fieldset class="form-group">
                                         <label><span class="mm">ပြည်တွင်းမတည်ငွေရင်းပမာဏ (သန်း)
                                             </span><span class="en">Local Capital Amount (In Million)</span>
@@ -2181,6 +2181,27 @@
                                                 {{ $profile->capital?->local_currency_id == $currency->id ? 'selected' : '' }}>
                                                 {{ $currency->type }}</option>
                                         @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-4">
+                                    <fieldset class="form-group">
+                                        <label for="LocalCapitalAmount" class="text-danger"><span class="mm">ဒေါ်လာပါဝင်ပါက ဖြည့်စွက်ရန်
+                                            </span>
+                                            <span class="en">If with USD,</span>
+                                        </label>
+
+                                        <input step="0.001" type="number" min="0" class="form-control mt-2" min="0"
+                                            id="localCapitalUSD" name="localCapitalUSD"
+                                            value="{{ $profile->capital->localCapitalUSD }}"
+                                            {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                    </fieldset>
+                                </div>
+                                <div class="col-2 align-self-end">
+                                    {{-- USD --}}
+                                    <select class="form-control mt-2" disabled>
+                                        <option>
+                                            USD
+                                        </option>
                                     </select>
                                 </div>
                             </div>
@@ -2222,7 +2243,7 @@
                                         <tr>
                                             <td> <span class="mm">ငွေသား </span> <span class="en">Cash</span>
                                             </td>
-                                            <td class="d-flex">
+                                            <td class="d-flex gap-2">
                                                 <input type="number" name="cashLocal" class="form-control me-2"
                                                     step="any" min="0"
                                                     value="{{ $profile->capital?->cashLocal }}" disabled>
@@ -2233,9 +2254,14 @@
                                                             {{ $currency->type }}</option>
                                                     @endforeach
                                                 </select>
+
+                                                <input step="0.001" type="number" min="0" name="localEquityUSD" class="form-control local_usd2" value="{{ $profile->capital->localEquityUSD }}" disabled>
+                                                <select class="form-control" style="width: 30%" {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
+                                                    <option>USD</option>
+                                                </select>
                                             </td>
                                             <td>
-                                                <div class="d-flex">
+                                                <div class="d-flex gap-2">
                                                     <input type="number" name="cashForeign" class="form-control me-2"
                                                         step="any" min="0"
                                                         value="{{ $profile->capital?->cashForeign }}" disabled>
@@ -2253,7 +2279,7 @@
                                         <tr>
                                             <td> <span class="mm">ချေးငွေ</span> <span class="en">Loan</span>
                                             </td>
-                                            <td class="d-flex">
+                                            <td class="d-flex gap-2">
                                                 <input type="number" name="loanLocal" class="form-control me-2"
                                                     step="any" min="0"
                                                     value="{{ $profile->capital?->loanLocal }}" disabled>
@@ -2263,6 +2289,10 @@
                                                             {{ 2 == $currency->id ? 'selected' : '' }}>
                                                             {{ $currency->type }}</option>
                                                     @endforeach
+                                                </select>
+                                                <input step="0.001" type="number" min="0" name="localLoanUSD" class="form-control local_usd2" value="{{ $profile->capital->localLoanUSD }}" disabled>
+                                                <select class="form-control" style="width: 30%" {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
+                                                    <option>USD</option>
                                                 </select>
                                             </td>
                                             <td>
@@ -2286,10 +2316,12 @@
                                                 <span class="mm">စုစုပေါင်းတန်ဖိုး</span>
                                                 <span class="en">Total Value</span>
                                             </td>
-                                            <td class="d-flex">
+                                            <td class="d-flex gap-2">
                                                 <input type="text" class="form-control"
                                                     value="{{ $profile->capital?->loanLocal + $profile->capital?->cashLocal }}"
                                                     disabled>
+                                                <input step="0.001" type="number" min="0" class="form-control" value="{{ $profile->capital?->localEquityUSD + $profile->capital?->localLoanUSD }}"
+                                                id="localtotalUSD2" disabled>
                                             </td>
                                             <td>
                                                 <input type="text" class="form-control"
@@ -2308,17 +2340,25 @@
                                 <table class="table table-bordered text-center mt-3">
                                     <thead>
                                         <tr>
-                                            <th style="width: 50%">
+                                            <th rowspan="2" style="width: 50%">
                                                 <span class="mm">အမျိုးအစား</span> <span
                                                     class="en">Categories</span>
                                             </th>
-                                            <th style="width: 25%">
-                                                <span class="mm">မြန်မာကျပ်ငွေပမာဏ(ကျပ်သန်း) </span> <span
-                                                    class="en">Total Amount in Myanmar Kyat</span>
+                                            <th colspan="2" style="width: 25%">
+                                                <span class="mm">ပြည်တွင်း ထည့်ဝင်မှု (သန်း) </span> <span
+                                                    class="en">Local Capital (In Millions)</span>
                                             </th>
-                                            <th style="width: 25%">
-                                                <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ(ဒေါ်လာသန်း)</span> <span
-                                                    class="en">Total USD Amount</span>
+                                            <th rowspan="2" style="width: 25%">
+                                                <span class="mm">ပြည်ပ ထည့်ဝင်မှု (ဒေါ်လာသန်း)</span> <span
+                                                    class="en">Foreign Capital (In Millions)</span>
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <th style="width: 12.5%">
+                                                <span class="mm">မြန်မာကျပ်နှင့်</span> <span class="en">MMK</span>
+                                            </th>
+                                            <th style="width: 12.5%">
+                                                <span class="mm">ဒေါ်လာနှင့်</span> <span class="en">USD</span>
                                             </th>
                                         </tr>
                                     </thead>
@@ -2326,36 +2366,43 @@
                                         <tr>
                                             <td> ငွေသား </td>
                                             <td>{{ $profile->capital?->cashMMK }}</td>
+                                            <td>{{ $profile->capital?->localCashUSD }}</td>
                                             <td>{{ $profile->capital?->cashUSD }}</td>
                                         </tr>
                                         <tr>
                                             <td> စက်ပစ္စည်းများ နှင့် စက်ကိရိယာများ</td>
                                             <td>{{ $profile->capital?->machineMMK }}</td>
+                                            <td>{{ $profile->capital?->localMachineUSD }}</td>
                                             <td>{{ $profile->capital?->machineUSD }}</td>
                                         </tr>
                                         <tr>
                                             <td> ကုန်ကြမ်းပစ္စည်းများ</td>
                                             <td>{{ $profile->capital?->rawMMK }}</td>
+                                            <td>{{ $profile->capital?->localRawUSD }}</td>
                                             <td>{{ $profile->capital?->rawUSD }}</td>
                                         </tr>
                                         <tr>
                                             <td> ဆောက်လုပ်ရေးသုံးပစ္စည်းများ </td>
                                             <td>{{ $profile->capital?->constructionMMK }}</td>
+                                            <td>{{ $profile->capital?->localConstructionUSD }}</td>
                                             <td>{{ $profile->capital?->constructionUSD }}</td>
                                         </tr>
                                         <tr>
                                             <td> စက်တပ်ယာဉ်များ </td>
                                             <td>{{ $profile->capital?->vehicleMMK }}</td>
+                                            <td>{{ $profile->capital?->localVehicleUSD  }}</td>
                                             <td>{{ $profile->capital?->vehicleUSD }}</td>
                                         </tr>
                                         <tr>
                                             <td> မြေ/ အဆောက်အဦးငှားရမ်းခ သို့မဟုတ် တန်ဖိုး</td>
                                             <td>{{ $profile->capital?->buildingMMK }}</td>
+                                            <td>{{ $profile->capital?->localBuildingUSD }}</td>
                                             <td>{{ $profile->capital?->buildingUSD }}</td>
                                         </tr>
                                         <tr>
                                             <td> ပရိဘောဂနှင့် လုပ်ငန်းသုံးပစ္စည်းများ </td>
                                             <td>{{ $profile->capital?->furnitureMMK }}</td>
+                                            <td>{{ $profile->capital->localFurnitureUSD }}</td>
                                             <td>{{ $profile->capital?->furnitureUSD }}</td>
                                         </tr>
                                         <tr>
@@ -2364,6 +2411,7 @@
                                                 စသည်တို့အပါအဝင်ဥပဒေများအရအသိဉာဏ်ဆိုင်ရာပစ္စည်းများကိုတန်ဖိုးဖြတ်နိုင်သောအခွင့်အရေးများ
                                                 (intellectual property rights) ၏ တန်ဖိုးပမာဏ </td>
                                             <td>{{ $profile->capital?->intellectualUSD }}</td>
+                                            <td>{{ $profile->capital->localIntellectualUSD }}</td>
                                             <td>{{ $profile->capital?->intellectualMMK }}</td>
                                             </td>
                                         </tr>
@@ -2372,6 +2420,7 @@
                                                 <tr>
                                                     <td>{{ $result->description }} </td>
                                                     <td>{{ $result->otherMMK }}</td>
+                                                    <td>{{ $result->localOtherUSD }}</td>
                                                     <td>{{ $result->otherUSD }}</td>
                                                 </tr>
                                             @endforeach
@@ -2379,6 +2428,7 @@
                                         <tr>
                                             <td>စုစုပေါင်းတန်ဖိုး</td>
                                             <td>{{ $profile->capital?->totalMMK }}</td>
+                                            <td>{{ $profile->capital?->localtotalUSD }}</td>
                                             <td>{{ $profile->capital?->totalUSD }}</td>
                                         </tr>
                                     </tbody>

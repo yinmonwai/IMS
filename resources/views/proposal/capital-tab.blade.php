@@ -76,7 +76,7 @@
             <div class="col-6 row">
                 <div class="col-10">
                     <fieldset class="form-group">
-                        <label for="ForeignCapitalAmount"><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းပမာဏ (သန်း)
+                        <label for="ForeignCapitalAmount"><span class="mm">နိုင်ငံခြားမတည် <br>ငွေရင်းပမာဏ (သန်း)
                             </span>
                             <span class="en">Foreign Capital Amount (In Million)</span>
                         </label>
@@ -100,7 +100,7 @@
             </div>
 
             <div class="col-6 row">
-                <div class="col-10">
+                <div class="col-4">
                     <fieldset class="form-group">
                         <label for="LocalCapitalAmount"><span class="mm">ပြည်တွင်းမတည်ငွေရင်းပမာဏ (သန်း)
                             </span>
@@ -123,6 +123,27 @@
                                 {{ $currency->type }}
                             </option>
                         @endforeach
+                    </select>
+                </div>
+                <div class="col-4">
+                    <fieldset class="form-group">
+                        <label for="LocalCapitalAmount" class="text-danger"><span class="mm">ဒေါ်လာပါဝင်ပါက ဖြည့်စွက်ရန်
+                            </span>
+                            <span class="en">If with USD,</span>
+                        </label>
+
+                        <input step="0.001" type="number" min="0" class="form-control mt-2" min="0"
+                            id="localCapitalUSD" name="localCapitalUSD"
+                            value="{{ $profile->capital->localCapitalUSD }}"
+                            {{ $profile->status == 2 ? 'disabled' : '' }}>
+                    </fieldset>
+                </div>
+                <div class="col-2 align-self-end">
+                    {{-- USD --}}
+                    <select class="form-control mt-2" disabled>
+                        <option>
+                            USD
+                        </option>
                     </select>
                 </div>
             </div>
@@ -165,6 +186,7 @@
                                     <input step="0.001" type="number" min="0" name="cashLocal" class="form-control mmK2"
                                         value="{{ $profile->capital->cashLocal }}"
                                         {{ $profile->status == 2 ? 'disabled' : '' }}>
+
                                     <select class="form-control" style="width: 30%"
                                         {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
                                         @foreach ($currencies as $currency)
@@ -173,6 +195,11 @@
                                                 {{ $currency->type }}
                                             </option>
                                         @endforeach
+                                    </select>
+
+                                    <input step="0.001" type="number" min="0" name="localEquityUSD" class="form-control local_usd2" value="{{ $profile->capital->localEquityUSD }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    <select class="form-control" style="width: 30%" {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
+                                        <option>USD</option>
                                     </select>
                                 </div>
                             </td>
@@ -210,6 +237,11 @@
                                             </option>
                                         @endforeach
                                     </select>
+
+                                    <input step="0.001" type="number" min="0" name="localLoanUSD" class="form-control local_usd2" value="{{ $profile->capital->localLoanUSD }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    <select class="form-control" style="width: 30%" {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
+                                        <option>USD</option>
+                                    </select>
                                 </div>
                             </td>
                             <td>
@@ -234,9 +266,11 @@
                             <td>
                                 <span class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="en">Total Value</span>
                             </td>
-                            <td>
+                            <td class="d-flex gap-2">
                                 <input step="0.001" type="number" min="0" class="form-control" value=""
                                     id="totalMMK2" disabled>
+                                <input step="0.001" type="number" min="0" class="form-control" value=""
+                                id="localtotalUSD2" disabled>
                             </td>
                             <td>
                                 <input step="0.001" type="number" min="0" class="form-control" id="totalUSDT2" disabled>
@@ -255,16 +289,22 @@
                 <table class="table-bordered mt-3 table">
                     <thead>
                         <tr>
-                            <th style="width: 50%">
+                            <th rowspan="2" style="width: 50%">
                                 <span class="mm">အမျိုးအစား</span> <span class="en">Categories</span>
                             </th>
-                            <th style="width: 25%">
-                                <span class="mm">မြန်မာကျပ်ငွေပမာဏ(ကျပ်သန်း) </span> <span class="en">Total
-                                    Amount in Myanmar Kyat (In Millions)</span>
+                            <th colspan="2" style="width: 25%">
+                                <span class="mm">ပြည်တွင်း ထည့်ဝင်မှု (သန်း)</span> <span class="en">Local Capital (In Millions)</span>
                             </th>
-                            <th style="width: 25%">
-                                <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ(ဒေါ်လာသန်း)</span> <span class="en">Total
-                                    USD Amount (In Millions)</span>
+                            <th rowspan="2" style="width: 25%">
+                                <span class="mm">ပြည်ပ ထည့်ဝင်မှု (ဒေါ်လာသန်း)</span> <span class="en">Foreign Capital (In Millions)</span>
+                            </th>
+                        </tr>
+                        <tr>
+                            <th style="width: 12.5%">
+                                <span class="mm">မြန်မာကျပ်နှင့်</span> <span class="en">MMK</span>
+                            </th>
+                            <th style="width: 12.5%">
+                                <span class="mm">ဒေါ်လာနှင့်</span> <span class="en">USD</span>
                             </th>
                         </tr>
                     </thead>
@@ -275,6 +315,9 @@
                             <td><input step="0.001" type="number" min="0" class="form-control mmk" name="cashMMK"
                                     value="{{ $profile->capital->cashMMK }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                            <td><input step="0.001" type="number" min="0" class="form-control localusd" name="localCashUSD"
+                                value="{{ $profile->capital->localCashUSD }}"
+                                {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                             <td><input step="0.001" type="number" min="0" class="form-control usd" name="cashUSD"
                                     value="{{ $profile->capital->cashUSD }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
@@ -285,6 +328,9 @@
                             <td><input step="0.001" type="number" min="0" class="form-control mmk" name="machineMMK"
                                     value="{{ $profile->capital->machineMMK }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                            <td><input step="0.001" type="number" min="0" class="form-control localusd" name="localMachineUSD"
+                                value="{{ $profile->capital->localMachineUSD }}"
+                                {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                             <td><input step="0.001" type="number" min="0" class="form-control usd" name="machineUSD"
                                     value="{{ $profile->capital->machineUSD }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
@@ -295,6 +341,9 @@
                             <td><input step="0.001" type="number" min="0" class="form-control mmk" name="rawMMK"
                                     value="{{ $profile->capital->rawMMK }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                            <td><input step="0.001" type="number" min="0" class="form-control localusd" name="localRawUSD"
+                                value="{{ $profile->capital->localRawUSD }}"
+                                {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                             <td><input step="0.001" type="number" min="0" class="form-control usd" name="rawUSD"
                                     value="{{ $profile->capital->rawUSD }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
@@ -305,6 +354,9 @@
                             <td><input step="0.001" type="number" min="0" class="form-control mmk" name="constructionMMK"
                                     value="{{ $profile->capital->constructionMMK }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                            <td><input step="0.001" type="number" min="0" class="form-control localusd" name="localConstructionUSD"
+                                value="{{ $profile->capital->localConstructionUSD }}"
+                                {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                             <td><input step="0.001" type="number" min="0" class="form-control usd" name="constructionUSD"
                                     value="{{ $profile->capital->constructionUSD }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
@@ -314,6 +366,9 @@
                             <td><input step="0.001" type="number" min="0" class="form-control mmk" name="vehicleMMK"
                                     value="{{ $profile->capital->vehicleMMK }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                            <td><input step="0.001" type="number" min="0" class="form-control localusd" name="localVehicleUSD"
+                                value="{{ $profile->capital->localVehicleUSD }}"
+                                {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                             <td><input step="0.001" type="number" min="0" class="form-control usd" name="vehicleUSD"
                                     value="{{ $profile->capital->vehicleUSD }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
@@ -325,6 +380,9 @@
                             <td><input step="0.001" type="number" min="0" class="form-control mmk" name="buildingMMK"
                                     value="{{ $profile->capital->buildingMMK }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                            <td><input step="0.001" type="number" min="0" class="form-control localusd" name="localBuildingUSD"
+                                value="{{ $profile->capital->localBuildingUSD }}"
+                                {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                             <td><input step="0.001" type="number" min="0" class="form-control usd" name="buildingUSD"
                                     value="{{ $profile->capital->buildingUSD }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
@@ -336,6 +394,9 @@
                             <td><input step="0.001" type="number" min="0" class="form-control mmk" name="furnitureMMK"
                                     value="{{ $profile->capital->furnitureMMK }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                            <td><input step="0.001" type="number" min="0" class="form-control localusd" name="localFurnitureUSD"
+                                value="{{ $profile->capital->localFurnitureUSD }}"
+                                {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                             <td><input step="0.001" type="number" min="0" class="form-control usd" name="furnitureUSD"
                                     value="{{ $profile->capital->furnitureUSD }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
@@ -352,6 +413,9 @@
                             <td><input step="0.001" type="number" min="0" class="form-control mmk" name="intellectualMMK"
                                     value="{{ $profile->capital->intellectualMMK }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                            <td><input step="0.001" type="number" min="0" class="form-control localusd" name="localIntellectualUSD"
+                                value="{{ $profile->capital->localIntellectualUSD }}"
+                                {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                             <td><input step="0.001" type="number" min="0" class="form-control usd" name="intellectualUSD"
                                     value="{{ $profile->capital->intellectualUSD }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
@@ -366,6 +430,10 @@
                                 <td><input step="0.001" type="number" min="0" class="form-control mmk"
                                         value="{{ $result->otherMMK }}" name="otherCapital[otherMMK][]"
                                         {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </td>
+                                <td><input step="0.001" type="number" min="0" class="form-control localusd"
+                                    value="{{ $result->localOtherUSD }}" name="otherCapital[localOtherUSD][]"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                 </td>
                                 <td>
                                     <div class="d-flex gap-2">
@@ -391,6 +459,7 @@
                                 @endunless
 
                             </td>
+                            <td></td>
                             <td colspan="2"></td>
                         </tr>
                         <tr>
@@ -400,6 +469,8 @@
                             <td><input step="0.001" type="number" min="0" value="{{ 0 }}"
                                     class="form-control totalMMK" name="totalMMK" disabled></td>
                             <td><input step="0.001" type="number" min="0" value="{{ 0 }}"
+                                class="form-control localtotalUSD" name="localtotalUSD" disabled></td>
+                            <td><input step="0.001" type="number" min="0" value="{{ 0 }}"
                                     class="form-control totalUSD" name="totalUSD" disabled></td>
                         </tr>
                     </tbody>
@@ -408,7 +479,7 @@
         </div>
         <div class="row">
             <div class="col-md-12 mt-3">
-                <span class="mm">ချေးငွေဆိုင်ရာအချက်အလက် df<span
+                <span class="mm">ချေးငွေဆိုင်ရာအချက်အလက် <span
                         class="text-danger">(*ချေးငွေများယူထားခြင်းများရှိပါကဖြည့်သွင်းရန်လိုပါသည်)</span>
                 </span>
                 <span class="en">Loan Information<span class="text-danger">(*Must fill if
@@ -765,6 +836,7 @@
                     <input name="otherCapital[description][]" class="form-control" data-focus>
                 </td>
                 <td><input step="0.001" type="number" min="0" class="form-control mmk" name="otherCapital[otherMMK][]"></td>
+                <td><input step="0.001" type="number" min="0" class="form-control localusd" name="otherCapital[localOtherUSD][]"></td>
                 <td>
                     <div class="d-flex gap-2">
                         <input step="0.001" type="number" min="0" class="form-control usd" name="otherCapital[otherUSD][]">
@@ -779,8 +851,10 @@
         }
 
         $(document).on('input', '.mmk', calcTotalMMK)
+        $(document).on('input', '.localusd', calcTotalLocalUSD)
         $(document).on('input', '.usd', calcTotalUSD)
         calcTotalMMK()
+        calcTotalLocalUSD()
         calcTotalUSD()
 
         function calcTotalUSD() {
@@ -809,6 +883,19 @@
             $('.totalMMK').val(totalMMK);
         }
 
+        function calcTotalLocalUSD() {
+            var totalLocalUSD = 0;
+            $('.localusd').each(function() {
+                var value = $(this).val();
+                var p_value = value * precision;
+                if ($.isNumeric(p_value)) {
+                    totalLocalUSD += p_value;
+                }
+            })
+            totalLocalUSD = totalLocalUSD / precision;
+            $('.localtotalUSD').val(totalLocalUSD);
+        }
+
         function deleteOtherCapital(ele, id) {
             if (!confirm('Are you sure you want to delete this item?')) return
             ele.closest('tr').remove()
@@ -826,6 +913,17 @@
         })
         totalMMK2 = totalMMK2 / precision;
         $('#totalMMK2').val(totalMMK2);
+
+        var localTotalUSD2 = 0;
+        $('.local_usd2').each(function(i, v) {
+            var value = parseFloat(v.value);
+            var p_value = value * precision;
+            if ($.isNumeric(p_value)) {
+                localTotalUSD2 += p_value;
+            }
+        })
+        localTotalUSD2 = localTotalUSD2 / precision;
+        $('#localtotalUSD2').val(localTotalUSD2);
 
         var totalUSDT2 = 0;
         $('.usdT2').each(function(i, v) {
@@ -846,12 +944,25 @@
             $('.mmK2').each(function() {
                 var value = parseFloat($(this).val());
                 var p_value = value * precision;
-                if ($.isNumeric(value)) {
+                if ($.isNumeric(p_value)) {
                     totalMMK2 += p_value;
                 }
             })
             totalMMK2 = totalMMK2 / precision;
             $('#totalMMK2').val(totalMMK2);
+        });
+
+        $('.local_usd2').on('input', function() {
+            var localTotalUSD2 = 0;
+            $('.local_usd2').each(function(i, v) {
+                var value = parseFloat(v.value);
+                var p_value = value * precision;
+                if ($.isNumeric(p_value)) {
+                    localTotalUSD2 += p_value;
+                }
+            })
+            localTotalUSD2 = localTotalUSD2 / precision;
+            $('#localtotalUSD2').val(localTotalUSD2);
         });
 
         $('.usdT2').on('input', function() {
