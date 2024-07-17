@@ -44,7 +44,7 @@ class CapitalController extends Controller
             'building',
             'furniture',
             'intellectual',
-        ]))->merge(request('otherCapital.other'.$t))->merge(request('otherCapital.'.$local.'Other'.$t))->sum();
+        ]))->merge($local != '' ? request('otherCapital.'.$local.'Other'.$t) : request('otherCapital.other'.$t))->sum();
 
         request()->merge([
             'totalMMK' => $getTotal('', 'MMK'),
