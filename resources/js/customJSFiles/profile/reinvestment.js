@@ -93,7 +93,7 @@ $(document).ready(function () {
           let profileStatus = response.profile[0].status;
           $.each(response.data, function (key, item) {
             const action = profileStatus != 2
-              ? `<button id="edit_reinvest" data-show-modal="ReinvestModal" class="btn btn-warning edit_reinvest btn-sm" type="button" value="${item.id}"><i class="fas fa-edit"></i></button>&nbsp;&nbsp;<button class="btn btn-danger delete_reinvest btn-sm" type="button" value="${item.id}"><i class="far fa-trash-alt"></i></button>`
+              ? `<button id="edit_reinvest" data-bs-toggle="modal" data-bs-target="#ReinvestModal" class="btn btn-warning edit_reinvest btn-sm" type="button" value="${item.id}"><i class="fas fa-edit"></i></button>&nbsp;&nbsp;<button class="btn btn-danger delete_reinvest btn-sm" type="button" value="${item.id}"><i class="far fa-trash-alt"></i></button>`
               : "";
 
             reinvestData = `<tr>
@@ -184,7 +184,7 @@ $(document).ready(function () {
         $(".fromDate").val(res.reInvestInfo.FromDate);
         $(".toDate").val(res.reInvestInfo.ToDate);
         $(".profit").val(res.reInvestInfo.Profit);
-        $(".reinvest_currency").val(res.reInvestInfo.ReinvestCurrency);
+        $("#reinvest_currency").val(res.reInvestInfo.ReinvestCurrency);
 
         if (res.reInvestInfo.reinvest_tax_exempt == "1") {
           $("#taxYes").click();
@@ -196,7 +196,7 @@ $(document).ready(function () {
           $(".taxYearFrom").val(res.reInvestInfo.TaxYearFrom);
           $(".taxYearTo").val(res.reInvestInfo.TaxYearTo);
           $(".taxIncentiveProfit").val(res.reInvestInfo.TaxIncentiveProfit);
-          $(".taxCurrency").val(res.reInvestInfo.TaxCurrency);
+          $("#taxCurrency").val(res.reInvestInfo.TaxCurrency);
         } else {
           $("#taxExemptDiv").addClass("d-none");
         }
