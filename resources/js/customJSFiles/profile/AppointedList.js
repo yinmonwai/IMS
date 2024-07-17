@@ -280,7 +280,7 @@ $(document).ready(function () {
             // check https://http.dev/413
             errors.push("Payload Too Large")
         }else {
-            errors.push("Unknown Error")
+            errors.push("Unknown Error => " + res);
         }
 
         $("#errorAppointedLabour")
