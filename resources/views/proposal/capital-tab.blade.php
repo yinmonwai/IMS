@@ -829,7 +829,6 @@
     <script src="{{ mix('js/customJSFiles/profile/loanInformation.js') }}"></script>
     <script src="{{ mix('js/customJSFiles/profile/foreignCapitalBrought.js') }}"></script>
     <script>
-        var precision = 10 ** 10;
         function addOtherCapital() {
             const row = $(`<tr>
                 <td>
@@ -849,7 +848,7 @@
             $('#other_items').before(row);
             setTimeout(() => row.find('[data-focus]').focus());
         }
-
+        var precision = 10 ** 10;
         $(document).on('input', '.mmk', calcTotalMMK)
         $(document).on('input', '.localusd', calcTotalLocalUSD)
         $(document).on('input', '.usd', calcTotalUSD)
@@ -861,7 +860,7 @@
             var totalUSD = 0;
             $('.usd').each(function() {
                 var value = parseFloat($(this).val());
-                var p_value = value * precision;
+                var p_value = Number((value * precision).toFixed(0));
                 if ($.isNumeric(p_value)) {
                     totalUSD += p_value;
                 }
@@ -874,7 +873,7 @@
             var totalMMK = 0;
             $('.mmk').each(function() {
                 var value = $(this).val();
-                var p_value = value * precision;
+                var p_value = Number((value * precision).toFixed(0));
                 if ($.isNumeric(p_value)) {
                     totalMMK += p_value;
                 }
@@ -887,7 +886,7 @@
             var totalLocalUSD = 0;
             $('.localusd').each(function() {
                 var value = $(this).val();
-                var p_value = value * precision;
+                var p_value = Number((value * precision).toFixed(0));
                 if ($.isNumeric(p_value)) {
                     totalLocalUSD += p_value;
                 }
@@ -906,7 +905,7 @@
         var totalMMK2 = 0;
         $('.mmK2').each(function(i, v) {
             var value = parseFloat(v.value);
-            var p_value = value * precision;
+            var p_value = Number((value * precision).toFixed(0));
             if ($.isNumeric(p_value)) {
                 totalMMK2 += p_value;
             }
@@ -917,7 +916,7 @@
         var localTotalUSD2 = 0;
         $('.local_usd2').each(function(i, v) {
             var value = parseFloat(v.value);
-            var p_value = value * precision;
+            var p_value = Number((value * precision).toFixed(0));
             if ($.isNumeric(p_value)) {
                 localTotalUSD2 += p_value;
             }
@@ -928,7 +927,7 @@
         var totalUSDT2 = 0;
         $('.usdT2').each(function(i, v) {
             var value = v.value;
-            var p_value = value * precision;
+            var p_value = Number((value * precision).toFixed(0));
             if ($.isNumeric(p_value)) {
                 totalUSDT2 += p_value;
             }
@@ -943,7 +942,7 @@
             var totalMMK2 = 0;
             $('.mmK2').each(function() {
                 var value = parseFloat($(this).val());
-                var p_value = value * precision;
+                var p_value = Number((value * precision).toFixed(0));
                 if ($.isNumeric(p_value)) {
                     totalMMK2 += p_value;
                 }
@@ -956,7 +955,7 @@
             var localTotalUSD2 = 0;
             $('.local_usd2').each(function(i, v) {
                 var value = parseFloat(v.value);
-                var p_value = value * precision;
+                var p_value = Number((value * precision).toFixed(0));
                 if ($.isNumeric(p_value)) {
                     localTotalUSD2 += p_value;
                 }
@@ -969,7 +968,7 @@
             var totalUSDT2 = 0;
             $('.usdT2').each(function() {
                 var value = parseFloat($(this).val());
-                var p_value = value * precision;
+                var p_value = Number((value * precision).toFixed(0));
                 if ($.isNumeric(value)) {
                     totalUSDT2 += p_value;
                 }
