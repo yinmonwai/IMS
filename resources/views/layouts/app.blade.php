@@ -19,7 +19,11 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ config('app.name', 'Laravel') }}</title>
-    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.3/dist/jquery.min.js"></script>
+
+    {{-- <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script> --}}
+    {{-- <script src="{{ mix('js/jquery.min.js') }}"></script>
+    <script src="{{ mix('js/jquery.dataTables.min.js') }}"></script> --}}
     <!-- Scripts -->
     <script src="{{ asset('js/app.js') }}" defer></script>
 
@@ -29,6 +33,8 @@
 
     <!-- Styles -->
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+    <link href="{{ mix('css/bootstrap.min.css') }}" rel="stylesheet">
+    <script src="{{ mix('js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ mix('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
     <script src="{{ mix('js/customJSFiles/engMya.js') }}"></script>
 </head>

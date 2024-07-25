@@ -27,6 +27,10 @@
 
     {{-- For Ajax --}}
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    {{-- JQUERY CDN --}}
+    {{-- <script src="{{ mix('js/jquery.min.js') }}"></script>
+    <script src="{{ mix('js/dataTables.min.js') }}"></script>
+    <script src="{{ asset('js/app.js') }}" defer></script> --}}
 
     {{-- Pyidaungsu Font --}}
     {{-- <link rel="stylesheet" href="{{asset('css/customCssFiles/font.css')}}"> --}}
@@ -35,14 +39,16 @@
     <link rel="stylesheet" type="text/css" href="{{ asset("css/register.css") }}">
 
     {{-- Bootstrap CDN --}}
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN" crossorigin="anonymous"></script>
+    <link href="{{ mix('css/bootstrap.min.css') }}" rel="stylesheet">
+    <script src="{{ mix('js/bootstrap.bundle.min.js') }}"></script>
+    {{-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN" crossorigin="anonymous"></script> --}}
 
     {{-- Custom color CSS File Link --}}
     <link rel="stylesheet" href="{{ asset('css/customCssFiles/colors.css') }}">
 
     {{-- JQUERY CDN --}}
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.3/jquery.min.js" integrity="sha512-STof4xm1wgkfm7heWqFJVn58Hm3EtS31XFaagaa8VMReCXAkQnJZ+jEy8PCC/iT18dFy95WcExNHFTqLyp72eQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.3/dist/jquery.min.js"></script>
     <script src="{{ asset('js/main.js') }} "></script>
 
     <link rel="stylesheet" type="text/css" href="    https://cdn.datatables.net/fixedcolumns/4.2.1/css/fixedColumns.dataTables.min.css">
@@ -55,7 +61,8 @@
     <link rel="stylesheet" href="{{ asset('fontawesome/css/all.css') }}">
     <script src="{{ mix('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.5.0/sweetalert2.all.js"></script>
+    {{-- <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.5.0/sweetalert2.all.js"></script> --}}
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.5.0/dist/sweetalert2.all.min.js"></script>
     <!-- <blade ___scripts_8___/>
     <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@7.12.15/dist/sweetalert2.min.css'></link>   -->
 
