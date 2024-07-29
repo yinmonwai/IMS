@@ -320,10 +320,10 @@ class LabourApplicationController extends Controller
         $receipt = '/receipt/'.$name11;
 
         $file12 = $request->file('form_12a');
-        $upload_path12 = storage_path('app/upload').'/form_12a/';
+        $upload_path12 = storage_path('app/upload').'/form_twelvea/';
         $name12 = Str::random(40).'Form12A'.time().'.'.$file12->getClientOriginalExtension();
         $file12->move($upload_path12, $name12);
-        $form_12a = '/form_12a/'.$name12;
+        $form_12a = '/form_twelvea/'.$name12;
 
         $passportSize = number_format(File::size($upload_path1.$name1) / 1048576, 3).' MB';
         $certificateSize = number_format(File::size($upload_path2.$name2) / 1048576, 3).' MB';
@@ -815,10 +815,10 @@ class LabourApplicationController extends Controller
                 @Storage::disk('upload')->delete($form_12a);
 
                 $file12 = $request->file('form_12a');
-                $upload_path12 = storage_path('app/upload').'/form_12a/';
+                $upload_path12 = storage_path('app/upload').'/form_twelvea/';
                 $name12 = Str::random(40).'Form12A'.time().'.'.$file12->getClientOriginalExtension();
                 $file12->move($upload_path12, $name12);
-                $form_12a = '/form_12a/'.$name12;
+                $form_12a = '/form_twelvea/'.$name12;
         } else {
                 $form_12a = $labourDetailDraft->form_12a;
         }
