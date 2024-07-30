@@ -37,12 +37,48 @@
         <span class="en">Have you ever amended Raw Material List?</span>
         <span class="mm">ကုန်ကြမ်းပစ္စည်းစာရင်းအား ပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
     </x-yes-no-file>
-
-    <div class="row mt-2">
+    <div class="container mt-3" hidden id="raw_alert_div">
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <strong id="del_raw_msg"></strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+            </button>
+        </div>
+    </div>
+    @php
+        $raw_list_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 13)->first();
+        $balance_raw_list_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 16)->first();
+    @endphp
+    <div class="row mt-2" id="raw_list_attach">
         <x-file class="col" :item="$files->pull('raw_list_attach')" />
+    </div>
+    @if ($raw_list_att)
+        <button class="btn btn-danger mt-2" id="raw_list_attach_del" type="button" onclick="delete_raw_att({{auth()->user()->profile->id}}, 'raw_list_attach', 'raw_list_attach_del')">Delete</button>
+    @endif
+    <div class="row mt-2" id="balance_raw_list_attach">
         <x-file class="col" :item="$files->pull('balance_raw_list_attach')" />
     </div>
+    @if ($balance_raw_list_att)
+        <button class="btn btn-danger mt-2" id="balance_raw_list_attach_del" type="button" onclick="delete_raw_att({{auth()->user()->profile->id}}, 'balance_raw_list_attach', 'balance_raw_list_attach_del')">Delete</button>
+    @endif
 </div>
+<script>
+    function delete_raw_att(id, attach, ele){
+        $.ajax({
+            method: 'DELETE',
+            url: 'raw_attach_del/',
+            data: {profile_id : id, tag_name: attach},
+            success: function (res){
+                $('#raw_alert_div').removeAttr('hidden');
+                $('#del_raw_msg').html(res.message);
+                $(`#${ele}`).attr('hidden', true);
+                $(`#${attach}`).find('a').attr('hidden', true);
+            },
+            error: function(error){
+                console.log(error);
+            }
+        });
+    }
+</script>
 @endsection
 @push('modal')
     @include('proposal.raw-modal')

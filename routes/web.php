@@ -85,10 +85,13 @@ Route::middleware(['auth', 'approve'])->prefix('profile')->name('proposal.')->gr
     Route::resource('investor', Proposal\InvestorController::class)->only(['index', 'store']);
     Route::resource('business', Proposal\BusinessController::class)->only(['index', 'store']);
     Route::resource('location', Proposal\LocationController::class)->only(['index', 'store']);
+    Route::delete('land_attach_del', [Proposal\LocationController::class, 'delete_attach'])->name('land_attach_del');
     Route::resource('capital', Proposal\CapitalController::class)->only(['index', 'store']);
     Route::resource('labour', Proposal\LabourController::class)->only(['index', 'store']);
     Route::resource('machine', Proposal\MachineController::class)->only(['index', 'store']);
+    Route::delete('machine_attach_del', [Proposal\MachineController::class, 'delete_attach'])->name('machine_attach_del');
     Route::resource('raw', Proposal\RawController::class)->only(['index', 'store']);
+    Route::delete('raw_attach_del', [Proposal\RawController::class, 'delete_attach'])->name('raw_attach_del');
     Route::resource('production', Proposal\ProductionController::class)->only(['index', 'store']);
     Route::resource('attachment', Proposal\AttachmentController::class)->only(['index', 'store']);
     Route::delete('invest_plan_del/{id}', [Proposal\CapitalController::class, 'delete_attach'])->name('invest_plan_del');

@@ -110,13 +110,37 @@
                     </small>
                 </span>
             </div>
-
-            <div class="row gap-2 mt-2">
-                <x-file class="col" :item="$files->pull('land_lease_agreement_attach')" />
-                <x-file class="col" :item="$files->pull('land_increase_decrease_approve_attach')" />
-                <x-file class="col" :item="$files->pull('land_evidence_attach')" />
+            <div class="container mt-3" hidden id="land_alert_div">
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                  <strong id="del_land_msg"></strong>
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                  </button>
+                </div>
             </div>
-
+            @php
+                $land_lease_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 28)->first();
+                $land_increase_decrease_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 43)->first();
+                $land_evidence_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 2)->first();
+            @endphp
+                <div class="row gap-2 mt-2" id="land_lease_agreement_attach">
+                    <x-file class="col" :item="$files->pull('land_lease_agreement_attach')" />
+                </div>
+                @if ($land_lease_att)
+                    <button class="btn btn-danger mt-2" id="land_lease_agreement_attach_del" type="button" onclick="delete_land_att({{auth()->user()->profile->id}}, 'land_lease_agreement_attach', 'land_lease_agreement_attach_del')">Delete</button>
+                @endif
+                <div class="row gap-2 mt-2" id="land_increase_decrease_approve_attach">
+                    <x-file class="col" :item="$files->pull('land_increase_decrease_approve_attach')" />
+                </div>
+                @if ($land_increase_decrease_att)
+                    <button class="btn btn-danger mt-2" id="land_increase_decrease_approve_attach_del" type="button" onclick="delete_land_att({{auth()->user()->profile->id}}, 'land_increase_decrease_approve_attach', 'land_increase_decrease_approve_attach_del')">Delete</button>
+                @endif
+                <div class="row gap-2 mt-2" id="land_evidence_attach">
+                    <x-file class="col" :item="$files->pull('land_evidence_attach')" />
+                </div>
+                @if ($land_evidence_att)
+                    <button class="btn btn-danger mt-2" id="land_evidence_attach_del" type="button" onclick="delete_land_att({{auth()->user()->profile->id}}, 'land_evidence_attach', 'land_evidence_attach_del')">Delete</button>
+                @endif
+            </div>
         </div>
     </div>
 @endsection
@@ -279,6 +303,23 @@
                 months: months,
                 days: days
             };
+        }
+
+        function delete_land_att(id, attach, ele){
+            $.ajax({
+                method: 'DELETE',
+                url: 'land_attach_del/',
+                data: {profile_id : id, tag_name: attach},
+                success: function (res){
+                    $('#land_alert_div').removeAttr('hidden');
+                    $('#del_land_msg').html(res.message);
+                    $(`#${ele}`).attr('hidden', true);
+                    $(`#${attach}`).find('a').attr('hidden', true);
+                },
+                error: function(error){
+                    console.log(error);
+                }
+            });
         }
     </script>
 @endpush

@@ -88,20 +88,36 @@
     <span class="en">Total Value</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span> - <span
         id="machineTotal"></span> $
 </span> --}}
-
+    <div class="container mt-3" hidden id="machine_alert_div">
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <strong id="del_machine_msg"></strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+        </button>
+        </div>
+    </div>
+    @php
+        $machinery_list_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 9)->first();
+        $balance_machinery_list_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 12)->first();
+        $construction_list_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 17)->first();
+        $balance_construction_list_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 20)->first();
+    @endphp
     <x-yes-no-file class="mt-3" name="updated_machinery_list">
         <span class="en">Have you ever amended Machinery List?</span>
         <span class="mm">စက်ပစ္စည်းစာရင်းအား ပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
     </x-yes-no-file>
 
-    <div class="row mt-2">
+    <div class="row mt-2" id="machinery_list_attach">
         <x-file class="col" :item="$files->pull('machinery_list_attach')" />
     </div>
-
-    <div class="row mt-2">
+    @if ($machinery_list_att)
+        <button class="btn btn-danger mt-2" id="machinery_list_attach_del" type="button" onclick="delete_machine_att({{auth()->user()->profile->id}}, 'machinery_list_attach', 'machinery_list_attach_del')">Delete</button>
+    @endif
+    <div class="row mt-2" id="balance_machinery_list_attach">
         <x-file class="col" :item="$files->pull('balance_machinery_list_attach')" />
     </div>
-
+    @if ($balance_machinery_list_att)
+        <button class="btn btn-danger mt-2" id="balance_machinery_list_attach_del" type="button" onclick="delete_machine_att({{auth()->user()->profile->id}}, 'balance_machinery_list_attach', 'balance_machinery_list_attach_del')">Delete</button>
+    @endif
     <br>
 
     <x-yes-no-file class="mt-3" name="updated_construction_list">
@@ -109,13 +125,37 @@
         <span class="mm">ဆောက်လုပ်ရေးပစ္စည်းစာရင်းအား ပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
     </x-yes-no-file>
 
-    <div class="row mt-2">
+    <div class="row mt-2" id="construction_list_attach">
         <x-file class="col" :item="$files->pull('construction_list_attach')" />
     </div>
-    <div class="row mt-2">
+    @if ($construction_list_att)
+        <button class="btn btn-danger mt-2" id="construction_list_attach_del" type="button" onclick="delete_machine_att({{auth()->user()->profile->id}}, 'construction_list_attach', 'construction_list_attach_del')">Delete</button>
+    @endif
+    <div class="row mt-2" id="balance_construction_list_attach">
         <x-file class="col" :item="$files->pull('balance_construction_list_attach')" />
     </div>
+    @if ($balance_construction_list_att)
+        <button class="btn btn-danger mt-2" id="balance_construction_list_attach_del" type="button" onclick="delete_machine_att({{auth()->user()->profile->id}}, 'balance_construction_list_attach', 'balance_construction_list_attach_del')">Delete</button>
+    @endif
 </div>
+<script>
+    function delete_machine_att(id, attach, ele){
+        $.ajax({
+            method: 'DELETE',
+            url: 'machine_attach_del/',
+            data: {profile_id : id, tag_name: attach},
+            success: function (res){
+                $('#machine_alert_div').removeAttr('hidden');
+                $('#del_machine_msg').html(res.message);
+                $(`#${ele}`).attr('hidden', true);
+                $(`#${attach}`).find('a').attr('hidden', true);
+            },
+            error: function(error){
+                console.log(error);
+            }
+        });
+    }
+</script>
 @endsection
 @push('modal')
     @include('proposal.machine-modal')
