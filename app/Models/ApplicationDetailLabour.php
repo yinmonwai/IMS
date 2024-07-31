@@ -33,7 +33,7 @@ class ApplicationDetailLabour extends Model
 
     public function application_head()
     {
-        return $this->belongsTo(ApplicationHead::class, 'applicationHead_id', '');
+        return $this->belongsTo(ApplicationHead::class, 'applicationHead_id', 'id');
     }
 
     public function other_attachment()

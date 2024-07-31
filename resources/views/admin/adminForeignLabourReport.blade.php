@@ -67,11 +67,11 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="w-20 mt-2">
+                            {{-- <div class="w-20 mt-2">
                                 <select id="zone_id" class="form-select businessZone" disabled>
                                     <option value="">Select Zone</option>
                                 </select>
-                            </div>
+                            </div> --}}
                             <div class="w-20 m-2">
                                 <select name="businessType_id" id="businessType_id" class="form-select">
                                     <option value="">Select BusinessType</option>
@@ -152,7 +152,7 @@
                     <th scope="col">Business Sector</th>
                     <th scope="col">Business Type</th>
                     <th scope="col">Investment location</th>
-                    <th scope="col">Business Zone</th>
+                    {{-- <th scope="col">Business Zone</th> --}}
                     <th scope="col">Form of Investment</th>
 
                     <th scope="col">Labour Name</th>
@@ -185,7 +185,7 @@
                     <td>{{ $company->sectorName }}</td>
                     <td>{{ $company->businessType }}</td>
                     <td>{{ $company->LandName }}</td>
-                    <td>{{ $company->businessZone }}</td>
+                    {{-- <td>{{ $company->businessZone }}</td> --}}
 
                     @if($company->InvestmentType == 1)
                         <td>Wholly Myanmar Citizen Investment</td>

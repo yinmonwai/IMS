@@ -1220,7 +1220,7 @@ class AdminController extends Controller
             // ->join('countries', 'countries.id', 'country_id')
             ->join('nationalities as n','n.id','=','application_detail_labours.nationality_id')
             ->join('positions', 'positions.id', 'position_id')
-            ->join('business_zones as bz','bz.id','=','proland.businessZone_id')
+            // ->join('business_zones as bz','bz.id','=','proland.businessZone_id')
             ->join('education', 'labourDetail_id', 'application_detail_labours.id')
             ->join('education_backgrounds', 'education.education_background_id', 'education_backgrounds.id')
             // ->select('*')
@@ -1234,7 +1234,7 @@ class AdminController extends Controller
                 'application_heads.ApprovedLetterNo',
                 'application_heads.ApprovedDate',
                 'bs.name as sectorName',
-                'bz.name as businessZone',
+                // 'bz.name as businessZone',
                 'profiles.InvestmentType',
                 'labourname',
                 // 'countries.CountryName',
@@ -1279,9 +1279,9 @@ class AdminController extends Controller
             ->when($nationality_id,function($q,$id){
                 $q->where('n.id','=',$id);
             })
-            ->when($zone_id,function($q,$id){
-                $q->where('bz.id','=',$id);
-            })
+            // ->when($zone_id,function($q,$id){
+            //     $q->where('bz.id','=',$id);
+            // })
             ->when($businessType_id,function($q,$id){
                 $q->where('ba.id','=',$id);
             })
@@ -8028,12 +8028,12 @@ class AdminController extends Controller
 
             $application_heads = $heads->orderBy('created_at', 'desc')
                 ->get();
-            
+
             return response()->json([
                 'application_heads' => $application_heads,
             ]);
 
     }
-    
+
 
 }
