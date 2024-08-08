@@ -1285,7 +1285,7 @@ class AdminController extends Controller
             ->when($businessType_id,function($q,$id){
                 $q->where('ba.id','=',$id);
             })
-            ->where('application_heads.status_id',1)
+            ->whereNotIn('application_heads.status_id', [8, 9])
         ->get();
         // dd($companies);
         $proposal_local_labours = [];
