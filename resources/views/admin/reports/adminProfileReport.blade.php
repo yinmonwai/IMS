@@ -90,6 +90,7 @@
             <tr>
                 <th scope="col">No</th>
                 <th scope="col">Company Name</th>
+                <th scope="col">Permit No</th>
                 <th scope="col">Apply Date</th>
             </tr>
         </thead>
@@ -98,6 +99,7 @@
             <tr>
                 <th>{{ $loop->iteration }}</th>
                 <th>{{ $profile->CompanyName }}</th>
+                <th>{{ $profile->PermitNo }}</th>
                 <th>{{$profile->apply_date ? \Carbon\Carbon::parse($profile->apply_date)->format('d-m-Y') : '-' }} </th>
             </tr>
             @endforeach
