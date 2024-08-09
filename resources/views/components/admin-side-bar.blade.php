@@ -23,6 +23,7 @@
 
     <div class="d-flex">
         <div class="dropdown">
+            <a href="{{ route('downloadSql') }}" class="btn btn-success">Download Database</a>
             <button id="dropdownMenuButton1" style="border:none; background:transparent; margin-right:100px; width:100px;"
                 class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                 Welcome : {{ Auth::user()->UserName }}
