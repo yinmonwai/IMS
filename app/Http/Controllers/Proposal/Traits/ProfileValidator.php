@@ -33,7 +33,7 @@ trait ProfileValidator
         $total_investment_in_mmk = $capital->TotalInvestmentAmount * ($capital->total_currency_id == 1 ? $capital->exchange_rate : 1);
 
         $attach_required = fn ($tag) => $profile->profile_attaches()->tag($tag)->doesntExist();
-
+        $epsilon = 0.000001;
         return validator(
             [
                 'exchange_rate' => $capital->exchange_rate,
@@ -92,7 +92,7 @@ trait ProfileValidator
                 'localCapitalUSD',
                 'Local Capital Contributed USD does not match Local Capital Total Amount'
             )->addIf(
-                $capital->ForeignCapitalAmount != $foreign_capital,
+                abs($capital->ForeignCapitalAmount - $foreign_capital) > $epsilon,
                 'ForeignCapitalAmount',
                 'Foreign Capital Contributed does not match Foreign Capital Amount'
             )->addIf(
@@ -110,7 +110,7 @@ trait ProfileValidator
                 'totalMMK',
                 'Approved Local Total does not match Local Capital Amount'
             )->addIf(
-                $capital->totalUSD != $foreign_capital,
+                abs($capital->totalUSD - $foreign_capital) > $epsilon,
                 'totalUSD',
                 'Approved Foreign Total does not match Foreign Capital Amount'
             )
