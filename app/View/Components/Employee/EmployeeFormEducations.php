@@ -10,7 +10,7 @@ class EmployeeFormEducations extends Component
     public String $edubg;
     public string $degreeName;
     public string $major;
-    public string $certificateNo;
+    public ?string $certificateNo;
     public String $institutionName;
     public String $startDate;
     public String $endDate;
@@ -31,7 +31,7 @@ class EmployeeFormEducations extends Component
         $this->edubg = $edubg;
         $this->degreeName = $degreeName;
         $this->major = $major;
-        $this->certificateNo = $certificateNo;
+        $this->certificateNo =  $certificateNo ?? '';
         $this->institutionName = $institutionName;
         $this->startDate = $startDate;
         $this->endDate = $endDate;
