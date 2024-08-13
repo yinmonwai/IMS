@@ -547,7 +547,23 @@
 
                                 </tbody>
                             </table>
-                            <x-file class="col" :item="$files->pull('loan_permission_attach')" />
+                            <div class="container mt-3" hidden id="capital_alert_div">
+                                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                  <strong id="del_capital_msg"></strong>
+                                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                                  </button>
+                                </div>
+                            </div>
+                            @php
+                                $loan_permission_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 40)->first();
+                                $capital_increase_decrease_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 39)->first();
+                            @endphp
+                            <div class="row gap-2 mt-2" id="loan_permission_attach">
+                                <x-file class="col" :item="$files->pull('loan_permission_attach')" />
+                            </div>
+                            @if ($loan_permission_att)
+                                <button class="btn btn-danger mt-2" id="loan_permission_attach_del" type="button" onclick="delete_capital_att({{auth()->user()->profile->id}}, 'loan_permission_attach', 'loan_permission_attach_del')">Delete</button>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -600,7 +616,12 @@
 
                                 </tbody>
                             </table>
-                            <x-file class="col mb-3" :item="$files->pull('capital_increase_decrease_attach')" />
+                            <div class="row gap-2 mt-2" id="capital_increase_decrease_attach">
+                                <x-file class="col" :item="$files->pull('capital_increase_decrease_attach')" />
+                            </div>
+                            @if ($capital_increase_decrease_att)
+                                <button class="btn btn-danger mt-2" id="capital_increase_decrease_attach_del" type="button" onclick="delete_capital_att({{auth()->user()->profile->id}}, 'capital_increase_decrease_attach', 'capital_increase_decrease_attach_del')">Delete</button>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -1011,5 +1032,22 @@
                 }
             });
         });
+
+        function delete_capital_att(id, attach, ele){
+            $.ajax({
+                method: 'DELETE',
+                url: 'capital_attach_del/',
+                data: {profile_id : id, tag_name: attach},
+                success: function (res){
+                    $('#capital_alert_div').removeAttr('hidden');
+                    $('#del_capital_msg').html(res.message);
+                    $(`#${ele}`).attr('hidden', true);
+                    $(`#${attach}`).find('a').attr('hidden', true);
+                },
+                error: function(error){
+                    console.log(error);
+                }
+            });
+        }
     </script>
 @endpush

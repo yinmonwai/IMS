@@ -88,6 +88,7 @@ Route::middleware(['auth', 'approve'])->prefix('profile')->name('proposal.')->gr
     Route::resource('location', Proposal\LocationController::class)->only(['index', 'store']);
     Route::delete('land_attach_del', [Proposal\LocationController::class, 'delete_attach'])->name('land_attach_del');
     Route::resource('capital', Proposal\CapitalController::class)->only(['index', 'store']);
+    Route::delete('capital_attach_del/', [Proposal\CapitalController::class, 'delete_attaches'])->name('capital_attach_del');
     Route::resource('labour', Proposal\LabourController::class)->only(['index', 'store']);
     Route::resource('machine', Proposal\MachineController::class)->only(['index', 'store']);
     Route::delete('machine_attach_del', [Proposal\MachineController::class, 'delete_attach'])->name('machine_attach_del');
