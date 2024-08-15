@@ -180,7 +180,7 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td><span class="mm">ရင်းနှီးမြှုပ်နံမှု</span><span class="en">Equity</span></td>
+                            <td><span class="mm">Equity</span><span class="en">Equity</span></td>
                             <td>
                                 <div class="d-flex gap-2">
                                     <input step="0.001" type="number" min="0" name="cashLocal" class="form-control mmK2"

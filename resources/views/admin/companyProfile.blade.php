@@ -2241,7 +2241,7 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td> <span class="mm">ငွေသား </span> <span class="en">Cash</span>
+                                            <td> <span class="mm">Equity </span> <span class="en">Equity</span>
                                             </td>
                                             <td class="d-flex gap-2">
                                                 <input type="number" name="cashLocal" class="form-control me-2"
