@@ -15,7 +15,7 @@
                 <div class="col-10">
                     <fieldset class="form-group">
                         <label class="required" for="TotalInvestmentAmount">
-                            <span class="mm">စုစုပါင်းရင်းနှီးမြှုပ်နှံမှုပမာဏ(ခွင့်ပြုမိန့်/အတည်ပြုမိန့်ပါအတိုင်းတိကျစွာဖြည့်စွက်ရန်)</span>
+                            <span class="mm">စုစုပါင်းရင်းနှီးမြှုပ်နှံမှုပမာဏ(စာသားဖြင့်ဖြည့်စွက်ရန်)</span>
                             <span class="en">Proposal Total Investment Amount (In Million)</span>
                         </label>
                         <input type="text" class="form-control mt-2" id="TotalProposalInvestmentAmount"
