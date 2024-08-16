@@ -116,6 +116,7 @@
         @if ($detaildraft)
             <input type="hidden" class="oldpass" value="{{json_encode($detaildraft)}}">
         @endif
+        <input type="hidden" id="apply_date" value="{{$isEdit ? json_encode($detail->created_at->toISOString()) : null}}">
         @error('passportNo')
             <div class="alert alert-danger">{{ $message }}</div>
         @enderror
@@ -1027,10 +1028,13 @@
     </script>
     <script>
         $('#arrivalDate').on('input', function() {
+            let _apply_date = $('#apply_date').val();
+            let apply_date = _apply_date ? new Date(JSON.parse(_apply_date)) : null;
             let inputDate = $('#arrivalDate').val();
             var selectedDate = new Date(inputDate);
-            let currentDate = new Date();
+            let currentDate = apply_date;
             let maxDate = new Date(selectedDate);
+
             maxDate.setDate(selectedDate.getDate() + 31); // Set max date to be 30 days from the selected date
 
             if (selectedDate > currentDate || maxDate < currentDate) {

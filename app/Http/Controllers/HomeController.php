@@ -467,7 +467,6 @@ class HomeController extends Controller
             ->where('applicationType_id', 1)
             ->where('status_id', '!=', 9)
             ->get();
-
         $education = Education::where('labourDetail_id', $id);
 
         // return view('labourDetail.labourSendBackEdit', compact('detail', 'nationalities', 'positions', 'countries'));

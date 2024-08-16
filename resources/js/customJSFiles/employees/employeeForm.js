@@ -177,9 +177,12 @@ $(document).ready(function () {
  * Check Arrival Date before form submission
  */
 employeeForm.addEventListener("submit", (e) => {
+  let _apply_date = $('#apply_date').val();
+  const apply_date = _apply_date ? new Date(JSON.parse(_apply_date)) : null;
+
   if (IS_OPENING) return true;
   const arrivalDate = new Date(arrivalDateInputField.value);
-  const todayDate = new Date();
+  const todayDate = apply_date ? apply_date : new Date();
   const lastDate = new Date(
     arrivalDate.getFullYear(),
     arrivalDate.getMonth() + 1,
