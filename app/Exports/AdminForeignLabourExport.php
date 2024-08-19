@@ -42,18 +42,18 @@ class AdminForeignLabourExport implements FromView,WithStyles
     {
         $alignmentStyle = ['alignment' => ['horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER]];
         $cellStyleLetter = 'A1:B1';
-        $cellWidthRange = range('A2', 'F2');
+        $cellWidthRange = $this->generateRange('A', 'F');
 
         if($this->report_no == 0){
             $cellStyleLetter = 'A1:U1';
-            $cellWidthRange = range('A2', 'U2');
+            $cellWidthRange = $this->generateRange('A', 'U');
             foreach (['A','C','F','H','I','K','L','N','O','P','Q','R','S','T','U'] as $column) {
                 $sheet->getStyle($column . '2:' . $column . $sheet->getHighestRow())->applyFromArray($alignmentStyle);
             }
         }
         if($this->report_no == 1){
             $cellStyleLetter = 'A1:F3';
-            $cellWidthRange = range('B2', 'F2');
+            $cellWidthRange = $this->generateRange('B', 'F');
             foreach (['A','B','C','D','E','F'] as $column) {
                 $sheet->getStyle($column . '4:' . $column . $sheet->getHighestRow())->applyFromArray($alignmentStyle);
             }
@@ -64,11 +64,11 @@ class AdminForeignLabourExport implements FromView,WithStyles
                 $sheet->getStyle($column . '3:' . $column . $sheet->getHighestRow())->applyFromArray($alignmentStyle);
             }
             if($this->report_no == 2){
-                $cellWidthRange = range('A2', 'D2');
+                $cellWidthRange = $this->generateRange('A', 'D');
                 $sheet->getColumnDimension('A')->setWidth(10);
             }
             if($this->report_no == 3){
-                $cellWidthRange = range('B2', 'D2');
+                $cellWidthRange = $this->generateRange('B', 'D');
             }
         }
 
@@ -86,4 +86,25 @@ class AdminForeignLabourExport implements FromView,WithStyles
             $sheet->getColumnDimension($column)->setWidth(30);
         }
     }
+
+    /**
+     * Generate a range of columns from start to end.
+     *
+     * @param string $start
+     * @param string $end
+     * @return array
+     */
+    protected function generateRange($start, $end)
+    {
+        $range = [];
+        $startChar = $start;
+        $endChar = $end;
+
+        for ($char = $startChar; $char <= $endChar; $char++) {
+            $range[] = $char;
+        }
+
+        return $range;
+    }
+
 }
