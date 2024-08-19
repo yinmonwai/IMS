@@ -292,7 +292,7 @@
                                             <td class="col">
                                                 {{-- <span>{{ $ad->education->education_background }}</span> --}}
                                                 @foreach ($ad->education as $education)
-                                                        {{ $education->education_background?->edubackground }} of
+                                                        {{-- {{ $education->education_background?->edubackground }} of --}}
                                                         {{ $education->degreeName }},
                                                         {{-- {{ $education->certificateNumber }}, --}}
                                                         {{ $education->major }},
@@ -316,7 +316,7 @@
                                                 {{ en2mm(\Carbon\Carbon::parse($application_head->FirstApplyDate)->format('d-m-Y')) }}
                                             </td>
                                             <td class="{{ $arrivalAddOneMonth < $applyDate ? 'text-danger' : '' }}">
-                                                {{en2mm($ad->working_year)}}နှစ် {{$ad->working_month?'၊'.en2mm($ad->working_month).'လ':''}}
+                                                {{$ad->working_year ? en2mm($ad->working_year). 'နှစ်' : ''}} {{$ad->working_month ? en2mm($ad->working_month).'လ' :''}}
                                             </td>
                                             <td>
                                                 <a data-toggle="modal" id="attachBtn" data-target="#attachModal"
