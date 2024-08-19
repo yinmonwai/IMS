@@ -74,10 +74,7 @@
                             </label>
                         </div>
                         <div class="col-7">
-                            <input id="permit_no" type="text"
-                                class="form-control @error('permit_no') is-invalid @enderror" name="permit_no"
-                                value="{{ old('permit_no') }}" autocomplete="permit_no" required>
-
+                            <input id="permit_no" type="text" class="form-control @error('permit_no') is-invalid @enderror" name="permit_no" value="{{ old('permit_no') }}" autocomplete="permit_no" required>
                             @error('permit_no')
                                 <span class="invalid-feedback" role="alert">
                                     <strong>{{ $message }}</strong>
@@ -345,6 +342,7 @@
 @endsection
 
 @section('scripts')
+    <script src="https://unpkg.com/imask"></script>
     <script type="text/javascript">
         $('#reload').click(function() {
             $.ajax({
@@ -386,5 +384,12 @@
             // textForPass.show();
             textForPass2.show();
         }
+
+        var element = document.getElementById('permit_no');
+        var maskOptions = {
+            mask: /^[A-Za-z0-9]*$/,
+            overwrite: true,
+        };
+        IMask(element, maskOptions);
     </script>
 @endsection
