@@ -1029,7 +1029,7 @@
     <script>
         $('#arrivalDate').on('input', function() {
             let _apply_date = $('#apply_date').val();
-            let apply_date = _apply_date ? new Date(JSON.parse(_apply_date)) : null;
+            let apply_date = _apply_date ? new Date(JSON.parse(_apply_date)) : new Date();
             let inputDate = $('#arrivalDate').val();
             var selectedDate = new Date(inputDate);
             let currentDate = apply_date;
