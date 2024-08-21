@@ -7,7 +7,7 @@
             <span class="en">Capital</span>
         </h3>
         <h5 class="my-4">
-            <span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ</span>
+            <span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ(ကျပ်)</span>
             <span class="en">Capital Contribution</span>
         </h5>
         <div class="row mt-3">
@@ -525,7 +525,7 @@
                                                 Amount</span>
                                         </th>
                                         <th>
-                                            <span class="mm">အတိုးနှုန်း</span> <span class="en">Interest Rate
+                                            <span class="mm">အတိုးနှုန်း(%)</span> <span class="en">Interest Rate
                                                 per annum</span>
                                         </th>
                                         <th>

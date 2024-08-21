@@ -128,7 +128,7 @@
                                 </tr>
                                 <tr class="lh-lg">
                                     <td>၆။</td>
-                                    <td>စုစုပေါင်းရင်းနှီးမြုပ်နှံမှု</td>
+                                    <td>စုစုပေါင်းရင်းနှီးမြုပ်နှံမှုပမာဏ(ကျပ်)</td>
                                     <td class="ps-4">
                                         <span class="pe-3">-</span> {{ $application_head->profile->capital->TotalProposalInvestmentAmount ? $application_head->profile->capital->TotalProposalInvestmentAmount : 'မရှိပါ။' }}
                                         {{-- {{ $application_head->profile->capital->total_currency_id == 2 ? 'MMK' : 'USD' }} --}}
