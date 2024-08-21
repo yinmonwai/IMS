@@ -732,6 +732,19 @@ class HomeController extends Controller
         } else {
             $receipt = $labourDetail->receipt;
         }
+
+        if ($request->hasFile('form_12a')) {
+            $form_12a = $labourDetail->form_12a;
+            @Storage::disk('upload')->delete($form_12a);
+
+            $upload_path12 = storage_path('app/upload').'/form_twelvea/';
+            $file12 = $request->file('form_12a');
+            $name12 = Str::random(40).'Form12A'.time().'.'.$file12->getClientOriginalExtension();
+            $file12->move($upload_path12, $name12);
+            $form_12a = '/form_twelvea/'.$name12;
+        } else {
+            $form_12a = $labourDetail->form_12a;
+        }
         $passportSize = number_format(File::size(storage_path('app/upload').$passport) / 1048576, 3).' MB';
         $certificateSize = number_format(File::size(storage_path('app/upload').$certificate) / 1048576, 3).' MB';
         $notrySize = number_format(File::size(storage_path('app/upload').$notry) / 1048576, 3).' MB';
@@ -743,6 +756,7 @@ class HomeController extends Controller
         // $CompanyExtractFileSize = number_format(File::size(storage_path('app/upload').$CompanyExtract) / 1048576, 3).' MB';
         $cvFormFileSize = number_format(File::size(storage_path('app/upload').$cvForm) / 1048576, 3).' MB';
         $receiptFileSize = number_format(File::size(storage_path('app/upload').$receipt) / 1048576, 3).' MB';
+        $form_12aFileSize = number_format(File::size(storage_path('app/upload').$form_12a) / 1048576, 3).' MB';
 
         if ($request->hasfile('appointed_letter')) {
             $appointed_letter = $labourDetail->MICPermitAttach;
@@ -799,7 +813,9 @@ class HomeController extends Controller
             'cvFormAtt' => $cvForm,
             'cvFormFilesize' => $cvFormFileSize,
             'receipt' => $receipt,
-            'receiptFileSize' => $receiptFileSize
+            'receiptFileSize' => $receiptFileSize,
+            'form_12a' => $form_12a,
+            'form12aFileSize' => $form_12aFileSize,
         ]);
 
         Alert::success('Congrats', 'You\'ve Successfully Updated.');
