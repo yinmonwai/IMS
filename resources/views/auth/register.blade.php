@@ -33,7 +33,7 @@
                         <div class="col-7">
                             <input id="registration_no" type="text"
                                 class="form-control @error('registration_no') is-invalid @enderror" name="registration_no"
-                                value="{{ old('registration_no') }}" required autocomplete="registration_no" autofocus>
+                                value="{{ old('registration_no') }}" autocomplete="registration_no" required>
 
                             @error('registration_no')
                                 <span class="invalid-feedback" role="alert">
@@ -385,11 +385,15 @@
             textForPass2.show();
         }
 
-        var element = document.getElementById('permit_no');
+        var elements = document.querySelectorAll('#registration_no, #permit_no');
+
         var maskOptions = {
-            mask: /^[A-Za-z0-9]*$/,
+            mask: /^[A-Za-z0-9\-+\!\@\#\$\%\^\&\*\(\)\_\+\=\{\}\[\]\|;:'",.\/<>?`~\s]*$/,
             overwrite: true,
         };
-        IMask(element, maskOptions);
+
+        elements.forEach(element => {
+            IMask(element, maskOptions);
+        });
     </script>
 @endsection

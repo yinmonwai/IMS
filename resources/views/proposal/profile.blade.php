@@ -2,7 +2,7 @@
 @section('form')
     <div id="companyProfile" class="tabcontent">
         <h3 class="text-center my-3"><span class="mm">ကုမ္ပဏီအချက်အလက်</span><span class="en">COMPANY
-            PROFILE‌</span></h3>
+                PROFILE‌</span></h3>
         <div class="row">
             <div class="col-4">
                 <fieldset class="form-group">
@@ -20,14 +20,13 @@
                         <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
                         <span class="en">Registeration No</span>
                     </label>
-                    <input class="form-control" value="{{ $profile->CompanyRegistrationNo ?? $user->registration_no }}"
+                    <input id="registeration_no" class="form-control" value="{{ $profile->CompanyRegistrationNo ?? $user->registration_no }}"
                         name="comRegisterNo" {{ $profile->status == 2 ? 'disabled' : '' }}>
                 </fieldset>
             </div>
             <div class="col-4">
                 <fieldset class="form-group">
-                    <label class="required"><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထားသည့်ရက်စွဲ</span><span
-                            class="en">
+                    <label class="required"><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထားသည့်ရက်စွဲ</span><span class="en">
                             Registered Date</span></label>
                     <input type="date" class="form-control" value="{{ $profile->CompanyRegistrationDate }}"
                         name="comRegisterDate" {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -50,8 +49,8 @@
                     <span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ</span>
                     <span class="en">Commercial Date</span>
                 </label>
-                <input type="date" class="form-control" value="{{ $profile->CommercialDate }}"
-                    name="comCommercialdate" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                <input type="date" class="form-control" value="{{ $profile->CommercialDate }}" name="comCommercialdate"
+                    {{ $profile->status == 2 ? 'disabled' : '' }}>
             </div>
             <x-yes-no class="col-3" name="tax_exempt_check" :yes="$profile->tax_exempt_check === 1" data-yes-target="tax_exempt_check_yes"
                 :no="$profile->tax_exempt_check === 0" data-no-target="tax_exempt_check_no">
@@ -68,7 +67,8 @@
                 <select name="income_tax_free_period_id" class="form-control" {{ $profile->status == 2 ? 'disabled' : '' }}>
                     <option value="">Select</option>
                     @foreach ($incomeTaxFreePeriods as $income)
-                        <option value="{{ $income->id }}" {{ $income->id == $profile->income_tax_free_period_id ? 'selected' : '' }}>
+                        <option value="{{ $income->id }}"
+                            {{ $income->id == $profile->income_tax_free_period_id ? 'selected' : '' }}>
                             {{ $income->period }}
                         </option>
                     @endforeach
@@ -189,8 +189,8 @@
                     <textarea class="form-control" name="comOffAddress" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->OfficeAddress }}</textarea>
                 </fieldset>
                 <div class="row gap-2 mt-2">
-                    <x-file class="col" :item="$files->pull('company_registration_attach')" :requiredClass="'required'"/>
-                    <x-file class="col" :item="$files->pull('company_extract_attach')" :requiredClass="'required'"/>
+                    <x-file class="col" :item="$files->pull('company_registration_attach')" :requiredClass="'required'" />
+                    <x-file class="col" :item="$files->pull('company_extract_attach')" :requiredClass="'required'" />
                 </div>
             </div>
         </div>
@@ -200,25 +200,29 @@
             <br>
         </div>
         <div class="row mt-3">
-            <p class="mm text-danger">တိုင်းဒေသကြီး/ပြည်နယ် ရင်းနှီးမြှုပ်နှံမှုကော်မတီများမှ အတည်ပြုမိန့်ရရှိထားပြီးဖြစ်ပါက နံပါတ်ရှေ့တွင်ပါဝင်သော အတိုကောက်စကားလုံးကိုပါဖြည့်သွင်းရန် (ဥပမာ-<br>ရန်ကုန်တိုင်း-ရကတ)</p>
+            <p class="mm text-danger">တိုင်းဒေသကြီး/ပြည်နယ် ရင်းနှီးမြှုပ်နှံမှုကော်မတီများမှ
+                အတည်ပြုမိန့်ရရှိထားပြီးဖြစ်ပါက နံပါတ်ရှေ့တွင်ပါဝင်သော အတိုကောက်စကားလုံးကိုပါဖြည့်သွင်းရန်
+                (ဥပမာ-<br>ရန်ကုန်တိုင်း-ရကတ)</p>
         </div>
         <div class="row mt-3">
             <div class="col-6">
                 <fieldset class="form-group">
                     <label class="required">
-                        <span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်အမှတ် (မြန်မာဘာသာဖြင့်ထည့်သွင်းရန်)</span>
+                        <span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်အမှတ်
+                            (မြန်မာဘာသာဖြင့်ထည့်သွင်းရန်)</span>
                         <span class="en">Permit / Endorsement No. (Please Fill with Myanmar Language) </span>
                     </label>
-                    <input class="form-control" value="{{ $profile->PermitNo ?? $user->permit_no }}"
-                        name="comPermitno" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                    <input id="permit_endorsement_no" type="text" class="form-control"
+                        value="{{ $profile->PermitNo ?? $user->permit_no }}" name="comPermitno"
+                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                 </fieldset>
             </div>
             <div class="col-6">
                 <fieldset class="form-group">
                     <label class="required"><span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်ရက်စွဲ
                         </span><span class="en">Permit / Endorsement Date</span></label>
-                    <input type="date" class="form-control" value="{{ $profile->PermitDate }}"
-                        name="comPermitdate" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                    <input type="date" class="form-control" value="{{ $profile->PermitDate }}" name="comPermitdate"
+                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                 </fieldset>
             </div>
         </div>
@@ -229,8 +233,7 @@
                         <span class="mm">ခွင့်ပြုမိန့် /အတည်ပြုမိန့်အမျိုးအစား </span>
                         <span class="en"> Permit/Endorsement Type</span>
                     </label>
-                    <select name="comInvestmentType" class="form-control"
-                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                    <select name="comInvestmentType" class="form-control" {{ $profile->status == 2 ? 'disabled' : '' }}>
                         <option value="">Select</option>
                         @foreach ($permitType as $result)
                             <option value="{{ $result->id }}"
@@ -267,18 +270,16 @@
                 <fieldset class="form-group">
                     <label><span class="mm">မြန်မာနိုင်ငံသားရင်းနှီးမြှုပ်နံမှုရာခိုင်နှုန်း</span>
                         <span class="en">Ratio Of Myanmar Citizen</span></label>
-                    <input type="number" name="romc" class="form-control romcInput"
-                        value="{{ $profile->romc }}" min="0" max="100" step="any"
-                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                    <input type="number" name="romc" class="form-control romcInput" value="{{ $profile->romc }}"
+                        min="0" max="100" step="any" {{ $profile->status == 2 ? 'disabled' : '' }}>
                 </fieldset>
             </div>
             <div id="RofiDiv" class="col-6 mt-3">
                 <fieldset class="form-group">
                     <label><span class="mm">နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှုရာခိုင်နှုန်း</span><span
                             class="en">Ratio Of Foreign Investment</span></label>
-                    <input type="number" name="rofi" class="form-control rofiInput"
-                        value="{{ $profile->rofi }}" min="0" max="100" step="any"
-                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                    <input type="number" name="rofi" class="form-control rofiInput" value="{{ $profile->rofi }}"
+                        min="0" max="100" step="any" {{ $profile->status == 2 ? 'disabled' : '' }}>
                 </fieldset>
             </div>
         </div>
@@ -286,67 +287,79 @@
 @endsection
 
 @push('scripts')
-<script>
-    $(document).ready(function() {
-        let investmentFormValueO = $('#investmentForm').val()
-        // console.log(investmentFormValueO);
-        if (investmentFormValueO == 3 || investmentFormValueO == 4) {
-            $("#RomcDiv").show();
-            $("#RofiDiv").show();
-        } else {
-            $("#RomcDiv").hide();
-            $("#RofiDiv").hide();
-        }
-        $(".romcInput").on("input", function() {
-            var total = 100;
-            var local = parseFloat($(this).val());
-            var precision = 10 ** 10;
-            var totalInteger = total * precision;
-            var localInteger = local * precision;
-            var resultInteger = totalInteger - localInteger;
-            var result = resultInteger / precision;
-            $(".rofiInput").val(result);
-        });
-
-
-        $(".rofiInput").on("input", function() {
-            var total = 100;
-            var foreign = parseFloat($(this).val());
-            var precision = 10 ** 10;
-            var totalInteger = total * precision;
-            var foreignInteger = foreign * precision;
-            var resultInteger = totalInteger - foreignInteger;
-            var result = resultInteger / precision;
-            $(".romcInput").val(result);
-        });
-
-        $('#investmentForm').on('change', function() {
-            $('.romcInput').val('');
-            $('.rofiInput').val('');
-            let investmentFormValue = $('#investmentForm').val()
-            console.log(investmentFormValue);
-
-            if (investmentFormValue == 1) {
-                $("#RomcDiv").hide();
-                $("#RofiDiv").hide();
-            }
-            if (investmentFormValue == 2) {
-                $("#RomcDiv").hide();
-                $("#RofiDiv").hide();
-            }
-            if (investmentFormValue == 0) {
-                $("#RomcDiv").hide();
-                $("#RofiDiv").hide();
-            }
-            if (investmentFormValue == 3) {
+    <script src="https://unpkg.com/imask"></script>
+    <script>
+        $(document).ready(function() {
+            let investmentFormValueO = $('#investmentForm').val()
+            // console.log(investmentFormValueO);
+            if (investmentFormValueO == 3 || investmentFormValueO == 4) {
                 $("#RomcDiv").show();
                 $("#RofiDiv").show();
+            } else {
+                $("#RomcDiv").hide();
+                $("#RofiDiv").hide();
             }
-            if (investmentFormValue == 4) {
-                $("#RomcDiv").show();
-                $("#RofiDiv").show();
-            }
+            $(".romcInput").on("input", function() {
+                var total = 100;
+                var local = parseFloat($(this).val());
+                var precision = 10 ** 10;
+                var totalInteger = total * precision;
+                var localInteger = local * precision;
+                var resultInteger = totalInteger - localInteger;
+                var result = resultInteger / precision;
+                $(".rofiInput").val(result);
+            });
+
+
+            $(".rofiInput").on("input", function() {
+                var total = 100;
+                var foreign = parseFloat($(this).val());
+                var precision = 10 ** 10;
+                var totalInteger = total * precision;
+                var foreignInteger = foreign * precision;
+                var resultInteger = totalInteger - foreignInteger;
+                var result = resultInteger / precision;
+                $(".romcInput").val(result);
+            });
+
+            $('#investmentForm').on('change', function() {
+                $('.romcInput').val('');
+                $('.rofiInput').val('');
+                let investmentFormValue = $('#investmentForm').val()
+                console.log(investmentFormValue);
+
+                if (investmentFormValue == 1) {
+                    $("#RomcDiv").hide();
+                    $("#RofiDiv").hide();
+                }
+                if (investmentFormValue == 2) {
+                    $("#RomcDiv").hide();
+                    $("#RofiDiv").hide();
+                }
+                if (investmentFormValue == 0) {
+                    $("#RomcDiv").hide();
+                    $("#RofiDiv").hide();
+                }
+                if (investmentFormValue == 3) {
+                    $("#RomcDiv").show();
+                    $("#RofiDiv").show();
+                }
+                if (investmentFormValue == 4) {
+                    $("#RomcDiv").show();
+                    $("#RofiDiv").show();
+                }
+            });
         });
-    });
-</script>
+
+        var elements = document.querySelectorAll('#registeration_no, #permit_endorsement_no');
+        var maskOptions = {
+            mask: /^[A-Za-z0-9\-+\!\@\#\$\%\^\&\*\(\)\_\+\=\{\}\[\]\|;:'",.\/<>?`~\s]*$/,
+            overwrite: true,
+        };
+        elements.forEach(element => {
+            IMask(element, maskOptions);
+        });
+
+
+    </script>
 @endpush
