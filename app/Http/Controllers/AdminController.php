@@ -187,13 +187,13 @@ class AdminController extends Controller
                 ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
                 ->where('application_heads.status_id', $status)
                 ->where('application_heads.permitType_id', Auth::user()->permitType_id)
-                ->whereIn('application_types.section_id', $section->pluck('id')->all())->count();
+                ->count();
     }
 
     public function notificationCount(){
         $section = collect(Auth::user()->sections);
         $admin_id = Auth::user()->id;
-        $all_cases = ApplicationHead::whereNotNull('status_id')->count();
+        $all_cases = ApplicationHead::whereNotNull('status_id')->where('permitType_id', Auth::user()->permitType_id)->count();
         if (Auth::user()->sections->isEmpty()) {
             $newcase = ApplicationHead::where('status_id', 1)->count();
             $assign = ApplicationHead::where('status_id', 2)->count();

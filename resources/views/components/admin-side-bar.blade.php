@@ -210,7 +210,6 @@
                 $('#approve_count').append(response.approve);
                 $('#reject_count').append(response.reject);
                 $('#sendback_count').append(response.sendback);
-                $('#sendback_count').append(response.sendback);
                 $('#users_count').append(response.all_users);
         }});
     });
