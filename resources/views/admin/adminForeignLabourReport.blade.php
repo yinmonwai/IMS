@@ -181,9 +181,16 @@
                     <th scope="row">{{ $i++ }}</th>
                     <td class="com_name">{{$company->companyname}}</td>
 
-                    <td>{{ $company->PermitNo }} / {{ $company->PermitDate }}</td>
+                    {{-- <td>{{ $company->PermitNo }} / {{ $company->PermitDate }}</td>
+                     --}}
+                    <td>
+                        {{ en2mm($company->PermitNo) }} 
+                        
+                        {{$company->PermitDate ? '( '.en2mm(DateTime::createFromFormat('Y-m-d',  $company->PermitDate)->format('d-m-Y')).')' : ''}}
+                
+                    </td> 
                     <td>{{ $company->sectorName }}</td>
-                    <td>{{ $company->businessType }}</td>
+                    <td>{{ $company->businessType }} , {{ $company->BusinessTypeDes }}</td> 
                     <td>{{ $company->LandName }}</td>
                     {{-- <td>{{ $company->businessZone }}</td> --}}
 
@@ -257,12 +264,12 @@
             { label: "လိင်", value: "7"},
             { label: "နိုင်ငံကူးလက်မှတ်", value: "8"},
             { label: "ရာထူး", value: "9"},
-            { label: "ခွင့်ပြု့သည့်ကာလ", value: "10"},
+            { label: "ခန့်ထားမည့်ကာလ", value: "10"},
             { label: "ကော်မရှင်ခွင့်ပြုစာအမှတ်နှင့် ရက်စွဲ", value: "11"},
             { label: "ပညာရေး", value: "12"},
             { label: "နိုင်ငံကူးလက်မှတ် သက်တမ်း", value: "13"},
             { label: "နေထိုင်ခွင့် ကာလ", value: "14"},
-            { label: "မြန်မာပြည်သို့ရောက်ရှိမည့်နေ့", value: "15"},
+            { label: "မြန်မာပြည်သို့ရောက်ရှိသည့်နေ့", value: "15"},
             { label: "လျှောက်ထားသည့်နေ့", value: "16"},
             { label: "အဆိုပြုချက်ပါစာရင်း (ပြည်တွင်း)", value: "17"},
             { label: "အဆိုပြုချက်ပါစာရင်း (ပြည်ပ)", value: "18"},

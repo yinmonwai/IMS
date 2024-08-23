@@ -775,7 +775,6 @@ class AdminController extends Controller
             $endDate = null;
             // $search = '';
             $data = $this->reportZeroQuery($startDate,$endDate,'','','','','','');
-
             $companies = $data['companies'];
             $proposal_local_labours = $data['proposal_local_labours'];
             $proposal_foreign_labours = $data['proposal_foreign_labours'];
@@ -1229,6 +1228,7 @@ class AdminController extends Controller
                 'profiles.companyname',
                 'profiles.PermitNo',
                 'profiles.PermitDate',
+                'profiles.BusinessTypeDes',
                 'ba.name as businessType',
                 'pl.LandName',
                 'application_heads.ApprovedLetterNo',
@@ -1293,13 +1293,15 @@ class AdminController extends Controller
         $actual_local_labours = [];
         $actual_foreign_labours = [];
         foreach ($companies as $company) {
-            $proposal_local_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 2)
-                ->where('profile_id', $company->profile_id)
-                ->sum('quantity');
 
-            $proposal_foreign_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 1)
-                ->where('profile_id', $company->profile_id)
-                ->sum('quantity');
+            $proposal_emp_l = ProposalEmployee::where('labourType_id', 2)->where('profile_id', $company->profile_id)->sum('quantity');
+            $proposal_emp_inc_l = LabourIncreaseOpening::where('labourType_id', 2)->where('profile_id', $company->profile_id)->sum('quantity');
+            $proposal_local_labours[$company->profile_id] = $proposal_emp_l + $proposal_emp_inc_l;
+            
+            $proposal_emp_f = ProposalEmployee::where('labourType_id', 1)->where('profile_id', $company->profile_id)->sum('quantity');
+            $proposal_emp_inc_f = LabourIncreaseOpening::where('labourType_id', 1)->where('profile_id', $company->profile_id)->sum('quantity');
+            $proposal_foreign_labours[$company->profile_id] = $proposal_emp_f + $proposal_emp_inc_f;
+
             $actual_local_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 2)
                 ->where('profile_id', $company->profile_id)
                 ->sum('PermittedList');

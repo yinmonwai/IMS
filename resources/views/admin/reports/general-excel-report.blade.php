@@ -8,7 +8,7 @@
                         <th>ကုမ္ပဏီအမည်</th>
                     @endif
                     @if ($header == '2')
-                        <th>ခွင့်ပြုမိန့်/အတည်ပြုမိန့်အမှတ်နှင့် ရက်စွဲ</th>
+                         <th>ခွင့်ပြုမိန့်/အတည်ပြုမိန့်အမှတ်နှင့် ရက်စွဲ</th>  
                     @endif
                     @if ($header == '3')
                         <th>လုပ်ငန်းအမျိုးအစား</th>
@@ -32,11 +32,12 @@
                         <th>ရာထူး</th>
                     @endif
                     @if ($header == '10')
-                        <th>ခွင့်ပြု့သည့်ကာလ</th>
+                        <th>ခန့်ထားမည့်ကာလ</th>
                     @endif
-                    @if ($header == '11')
+                     @if ($header == '11')
                         <th>ကော်မရှင်ခွင့်ပြုစာအမှတ်နှင့် ရက်စွဲ</th>
-                    @endif
+                    @endif 
+
                     @if ($header == '12')
                         <th>ပညာရေး</th>
                     @endif
@@ -47,7 +48,7 @@
                         <th>နေထိုင်ခွင့် ကာလ</th>
                     @endif
                     @if ($header == '15')
-                        <th>မြန်မာပြည်သို့ရောက်ရှိမည့်နေ့</th>
+                        <th>မြန်မာပြည်သို့ရောက်ရှိသည့်နေ့</th>
                     @endif
                     @if ($header == '16')
                         <th>လျှောက်ထားသည့်နေ့</th>
@@ -75,11 +76,23 @@
                     @if ($header == '1')
                         <td>{{ $row->companyname }}</td>
                     @endif
+                    {{-- @if ($header == '2')
+                         
+                        <td>{{ $row->PermitNo }} / {{ \Carbon\Carbon::parse($row->PermitDate)->format('d-m-Y') }}</td>
+
+                    @endif --}}
                     @if ($header == '2')
-                        <td>{{ $row->PermitNo}} / {{$row->PermitDate}}</td>
-                    @endif
+                        <td>
+                            {{ en2mm($row->PermitNo) }} 
+                            
+                            {{$row->PermitDate ? '( '.en2mm(DateTime::createFromFormat('Y-m-d',  $row->PermitDate)->format('d-m-Y')).')' : ''}}
+
+                        </td> 
+@endif
                     @if ($header == '3')
-                        <td>{{ $row->businessType }}</td>
+                    <td>{{ $row->businessType }},
+                            {{ $row->BusinessTypeDes }} 
+                    </td>
                     @endif
                     @if ($header == '4')
                         <td>{{ $row->LandName }}</td>
@@ -106,7 +119,7 @@
                         </td>
                     @endif
                     @if ($header == '11')
-                        <td>{{ $row->ApprovedLetterNo }} / {{ $row->ApprovedDate }}</td>
+                        <td>{{ $row->ApprovedLetterNo }} / {{ \Carbon\Carbon::parse($row->ApprovedDate)->format('d-m-y') }}</td>
                     @endif
                     @if ($header == '12')
                         <td>
@@ -118,16 +131,16 @@
                         </td>
                     @endif
                     @if ($header == '13')
-                        <td>{{ $row->PassportExpireDate}} အထိ</td>
+                        <td>{{ \Carbon\Carbon::parse($row->PassportExpireDate)->format('d-m-y') }} အထိ</td>
                     @endif
                     @if ($header == '14')
-                        <td>{{ $row->StayExpireDate}} အထိ</td>
+                        <td>{{ \Carbon\Carbon::parse($row->StayExpireDate)->format('d-m-y') }} အထိ</td>
                     @endif
                     @if ($header == '15')
-                        <td>{{ $row->ArrivalDate }}</td>
+                        <td>{{ Carbon\Carbon::parse($row->ArrivalDate)->format('d-m-y') }}</td>
                     @endif
                     @if ($header == '16')
-                        <td>{{ $row->FirstApplyDate }}</td>
+                        <td>{{ \Carbon\Carbon::parse($row->FirstApplyDate)->format('d-m-y') }}</td>
                     @endif
                     @if ($header == '17')
                     <td>{{ $data['proposal_local_labours'][$row->profile_id]}}</td>
