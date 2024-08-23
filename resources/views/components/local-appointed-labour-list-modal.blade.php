@@ -19,18 +19,24 @@
                     <tbody>
                         @php
                             $i = 1;
+                            $total_permitted_list = 0;
                         @endphp
                         @foreach ($proposalLocalAppointed as $result)
+                            @php
+                                $total_permitted_list += $result->PermittedList;
+                            @endphp
                             @if ($result->PermittedList != 0)
                                 <tr>
                                     <td>{{ $i++ }}</td>
                                     <td>{{ $result->position->PositionName }}</td>
-
                                     <td>{{ $result->PermittedList }}</td>
-
                                 </tr>
                             @endif
                         @endforeach
+                        <tr>
+                            <td colspan="2"> Total Permitted List </td>
+                            <td>{{$total_permitted_list}}</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>

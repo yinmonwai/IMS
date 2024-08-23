@@ -70,7 +70,7 @@ TlsMyanmarConverter.prototype.buildRegExp = function(sequence, isUnicode)
 		    }
                 }
                 if (isUnicode)
-                {   
+                {
                     // items with an underscore suffix are not put into the regexp
                     // but they are used to build the legacy to unicode map
                     var underscore = j.indexOf('_');
@@ -174,7 +174,7 @@ TlsMyanmarConverter.prototype.convertToUnicodeSyllables = function(inputText)
     var match = this.legacyPattern.exec(inputText);
     while (match)
     {
-        if (match.index != pos) 
+        if (match.index != pos)
         {
             prevSyllable = null;
             var nonMatched = inputText.substring(pos, match.index);
@@ -251,7 +251,7 @@ TlsMyanmarConverter.prototype.toUnicodeMapper = function(inputText, matchData, p
                     syllable[component].charAt(2) == "ု")
                 {
                     syllable["uVowel"] = "ိ";
-                    syllable["lVowel"] = "ု";                
+                    syllable["lVowel"] = "ု";
                 }
                 else this.debug.print("unhandled yayit ligature: " + syllable[component]);
                 syllable[component] = syllable[component].substring(0, 1);
@@ -437,8 +437,8 @@ TlsMyanmarConverter.prototype.fromUnicodeMapper = function(inputText, matchData)
         if (component == null || matchData[g] == null) continue;
         // TODO handle repeated components
         if (syllable[component])
-            this.debug.print("Legacy Syllable:" + matchData[0] + " " + component + 
-                " multiple values " + 
+            this.debug.print("Legacy Syllable:" + matchData[0] + " " + component +
+                " multiple values " +
                 syllable[component] + " / " + this.data[component][matchData[g]]);
         unicodeSyllable[component] = matchData[g];
         syllable[component] = this.data[component][matchData[g]];
@@ -497,8 +497,8 @@ TlsMyanmarConverter.prototype.fromUnicodeMapper = function(inputText, matchData)
         {
             syllable["hatoh"] = this.data["hatoh"]["ှ_small"];
         }
-        
-        
+
+
     }
     else if (unicodeSyllable["cons"] == "ဠ")
     {
@@ -541,7 +541,7 @@ TlsMyanmarConverter.prototype.fromUnicodeMapper = function(inputText, matchData)
         {
             syllable["cons"] = this.data["cons"][unicodeSyllable["cons"] + "_alt"];
         }
-        
+
     }
     else if (unicodeSyllable["cons"] == "ရ")
     {
@@ -637,7 +637,7 @@ TlsMyanmarConverter.prototype.fromUnicodeMapper = function(inputText, matchData)
                         syllable["yayit"] = this.data["yayit"]["ြ_lower" + upperVariant + widthVariant];
                     else
                         syllable["yayit"] = this.data["yayit"]["ြ_lower" + widthVariant];
-                } 
+                }
             }
             else if (this.data["yayit"]["ြွ" + upperVariant + widthVariant].length)
             {
@@ -648,14 +648,14 @@ TlsMyanmarConverter.prototype.fromUnicodeMapper = function(inputText, matchData)
             {
                 syllable["yayit"] = this.data["yayit"]["ြွ" + widthVariant];
                 delete syllable["wasway"];
-            }            
+            }
             else if (this.data["yayit"]["ြ_lower_wide"].length)
             {
                 if (this.data["yayit"]["ြ" + "_lower" + upperVariant + widthVariant].length)
                     syllable["yayit"] = this.data["yayit"]["ြ" + "_lower" + upperVariant + widthVariant];
                 else
                     syllable["yayit"] = this.data["yayit"]["ြ" + "_lower" + widthVariant];
-            }    
+            }
         }
         else if (unicodeSyllable["hatoh"])
         {
@@ -733,12 +733,12 @@ TlsMyanmarConverter.prototype.fromUnicodeMapper = function(inputText, matchData)
         unicodeSyllable["cons"] == "ဈ" ||  unicodeSyllable["cons"] == "ရ")))
     {
         if (unicodeSyllable["cons"] == "န")
-            syllable["lDot"] = this.data["lDot"]["့_alt"];        
+            syllable["lDot"] = this.data["lDot"]["့_alt"];
         else
             syllable["lDot"] = this.data["lDot"]["့_left"];
     }
     if (unicodeSyllable["lDot"] && !syllable["yayit"] && !(unicodeSyllable["cons"] == "ရ") &&
-        ((syllable["hatoh"] && syllable["hatoh"].length == 1 && !syllable["lVowel"]) || 
+        ((syllable["hatoh"] && syllable["hatoh"].length == 1 && !syllable["lVowel"]) ||
          (syllable["lVowel"] && syllable["lVowel"] == this.data["lVowel"]["ု"])))
     {
         syllable["lDot"] = this.data["lDot"]["့_alt"];
@@ -779,7 +779,7 @@ TlsMyanmarConverter.prototype.matchFrequency = function(inputText, isUnicode)
         var utn11 = new TlsMyanmarUtn11();
         re = utn11.pattern;
     }
-    var legacyRange = "[" + String.fromCharCode(this.minCodePoint) + "-" + 
+    var legacyRange = "[" + String.fromCharCode(this.minCodePoint) + "-" +
         String.fromCharCode(this.maxCodePoint) + "]+";
     //this.debug.print(legacyRange + " " + this.minCodePoint + " " + this.maxCodePoint);
     var codeRange = isUnicode? new RegExp("[က-႟ꩠ-ꩻ]+", "g") : new RegExp(legacyRange, "g");
@@ -947,5 +947,5 @@ function tlsConvert(sourceId, sourceEncoding, targetId, targetEncoding)
 function uniConvert(sourceValue)
 {
     var converter = tlsMyanmarConverters["wininnwa"];
-    return converter.convertToUnicode(sourceValue);
+    return converter.convertToUnicode(sourceValue.toString());
 }
