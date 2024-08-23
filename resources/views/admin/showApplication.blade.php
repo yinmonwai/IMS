@@ -123,9 +123,7 @@
                         <th scope="col">Subject</th>
                         <th scope="col">Status</th>
                         <th scope="col">Section</th>
-                        @if ($id != 8)
-                            <th scope="col">Action</th>
-                        @endif
+                        <th scope="col">Action</th>
                     </tr>
                 </thead>
             @endif
@@ -644,140 +642,138 @@
                                 </td>
                                 <td>{{ $app_head->SectionName }}</td>
                                 {{-- {{ dd($app_head) }} --}}
-                                @if ($id != 8)
-                                    <td>
-                                        @if ($app_head->applicationType_id == 1)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailLabour', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 2)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailLabourIncrease', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 3)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailMachineForm6', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 4)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailMachineInvoice', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 5)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailRawForm6', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 6)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailRawInvoice', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 7)
-                                            <a class="btn btn-green"
-                                                href="{{ route('admin.investor.amend', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 8)
-                                            <a class="btn btn-green"
-                                                href="{{ route('admin.company.amend', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 9)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailAnRawTax', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 10)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailRawTaxInvoice', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 11)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailInitialRawForm6', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 12)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailReExportMachine', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 13)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailReExportRaw', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 14)
-                                            <a class="btn btn-green"
-                                                href="{{ route('admin.parentCom.amend', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 15)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailReturnMachine', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 16 || $app_head->applicationType_id == 17)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailReturnRaw', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 20 || $app_head->applicationType_id == 52)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailMachineAmend', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 21)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailRawAmend', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 22)
-                                            <a class="btn btn-green"
-                                                href="{{ route('admin.formofInvest.amend', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 23)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailDrawbackTI', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 24)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailInvoiceAmend', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 25)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailRepairAndReturn', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 26)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailFinishGood', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 27)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailExportDrawbackTI', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 28)
-                                            <a class="btn btn-green"
-                                                href="{{ route('admin.saleRatio.amend', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 29)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailIncreaseInvPeriod', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 30)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailChangeTypeofBusiness', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 31)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailChangeLocOfInv', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 32)
-                                            <a class="btn btn-green"
-                                                href="{{ route('constructionPeriodExtend', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 33)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailCommercialDate', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 34)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailForeignCapitalExtend', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 35)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailInvestmentCapitalChange', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 36)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailConstructionPeriodRenew', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 37)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailStopEnterprise', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 38)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailLoanApproval', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 39)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailReinvestProfit', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 40)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailLandLeaseContract', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 41)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailAmendProduct', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 42)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailChangeBusinessSystem', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 43)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailShareTransfer', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 45)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailAmendContract', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 46)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailInvestmentPlanChange', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @elseif($app_head->applicationType_id == 47)
-                                            <a class="btn btn-green"
-                                                href="{{ route('appDetailForeignCurrencyTransfer', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
-                                        @endif
-                                    </td>
-                                @endif
+                                <td>
+                                    @if ($app_head->applicationType_id == 1)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailLabour', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 2)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailLabourIncrease', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 3)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailMachineForm6', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 4)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailMachineInvoice', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 5)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailRawForm6', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 6)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailRawInvoice', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 7)
+                                        <a class="btn btn-green"
+                                            href="{{ route('admin.investor.amend', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 8)
+                                        <a class="btn btn-green"
+                                            href="{{ route('admin.company.amend', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 9)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailAnRawTax', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 10)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailRawTaxInvoice', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 11)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailInitialRawForm6', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 12)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailReExportMachine', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 13)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailReExportRaw', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 14)
+                                        <a class="btn btn-green"
+                                            href="{{ route('admin.parentCom.amend', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 15)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailReturnMachine', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 16 || $app_head->applicationType_id == 17)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailReturnRaw', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 20 || $app_head->applicationType_id == 52)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailMachineAmend', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 21)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailRawAmend', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 22)
+                                        <a class="btn btn-green"
+                                            href="{{ route('admin.formofInvest.amend', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 23)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailDrawbackTI', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 24)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailInvoiceAmend', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 25)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailRepairAndReturn', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 26)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailFinishGood', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 27)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailExportDrawbackTI', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 28)
+                                        <a class="btn btn-green"
+                                            href="{{ route('admin.saleRatio.amend', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 29)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailIncreaseInvPeriod', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 30)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailChangeTypeofBusiness', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 31)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailChangeLocOfInv', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 32)
+                                        <a class="btn btn-green"
+                                            href="{{ route('constructionPeriodExtend', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 33)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailCommercialDate', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 34)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailForeignCapitalExtend', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 35)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailInvestmentCapitalChange', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 36)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailConstructionPeriodRenew', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 37)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailStopEnterprise', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 38)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailLoanApproval', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 39)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailReinvestProfit', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 40)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailLandLeaseContract', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 41)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailAmendProduct', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 42)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailChangeBusinessSystem', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 43)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailShareTransfer', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 45)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailAmendContract', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 46)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailInvestmentPlanChange', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @elseif($app_head->applicationType_id == 47)
+                                        <a class="btn btn-green"
+                                            href="{{ route('appDetailForeignCurrencyTransfer', ['id' => $app_head->id, 'formId' => $id]) }}">Show</a>
+                                    @endif
+                                </td>
                             </tr>
                         @endforeach
                     @endif
