@@ -234,6 +234,11 @@ class AttachDescriptionSeeder extends Seeder
                 'nameMM' => 'မြေနေရာ တိုးမြှင့်/လျှော့ချထားပါက ကော်မရှင်ခွင့်ပြုစာ',
                 'group' => '0',
                 'tag_name' => 'land_increase_decrease_approve_attach',
+            ], [
+                'name' => 'Last Amend Business Type Attachment',
+                'nameMM' => 'နောက်ဆုံးပြင်ဆင်ထားသည့် လုပ်ငန်းအမျိုးအစား ပူးတွဲပါဖိုင်',
+                'group' => '0',
+                'tag_name' => 'last_amend_business_type_attach',
             ],
         ];
 

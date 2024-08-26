@@ -16,6 +16,7 @@ class BusinessController extends Controller
         $this->desc_tag_names = [
             'investment_extension_attach',
             'construction_extension_attach',
+            'last_amend_business_type_attach',
         ];
     }
 
@@ -39,11 +40,12 @@ class BusinessController extends Controller
         } else {
             $profile->other_business_system()->delete();
         }
-
         $profile->update([
             'businessActivity_id' => $request->comBusinessType,
             'business_system_id' => $request->businessSystem,
+            'is_business_type_amend' => $request->is_business_type_amend,
             'BusinessTypeDes' => $request->businessTypeDes,
+            'amend_business_type' => $request->amend_business_type,
             'local_sale_ratio' => $request->localBusinessRatio,
             'foreign_sale_ratio' => $request->foreignBusinessRatio,
             'is_phase_construction' => request('is_phase_construction'),

@@ -60,6 +60,7 @@ trait ProfileValidator
                 'BusinessTypeDes' => 'required',
                 'CommercialDate' => [$profile->commercialChecked ? 'required' : 'nullable', 'date'],
                 'CommercialDatePre' => [$profile->commercialChecked ? 'nullable' : 'required', 'date'],
+                'amend_business_type' => [$profile->is_business_type_amend ? 'required' : 'nullable'],
                 'commencement_date_attach' => '',
                 'clarification_no_commencement_attach' => Rule::requiredIf(!$profile->commercialChecked && $attach_required('clarification_no_commencement_attach')),
             ])->merge(collect([

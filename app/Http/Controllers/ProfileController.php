@@ -536,7 +536,7 @@ class ProfileController extends Controller
         } else {
             $profile->other_business_system()->delete();
         }
-
+        dd($request->all());
         $profile->update([
             'CompanyName' => $request->CompanyName,
             'PermitNo' => $request->comPermitno,

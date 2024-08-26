@@ -22,6 +22,25 @@
                     <input class="form-control" disabled value="{{ $profile->business_system?->name }}">
                     <label class="modallabel col-md-12 mt-3" style="padding:0px;">ခွင့်ပြုမိန့်/အတည်ပြုမိန့်ပါ လုပ်ငန်းအမျိုးအစား</label>
                     <textarea name="businessTypeDes" class="form-control mt-2" disabled>{{ $profile->BusinessTypeDes }}</textarea>
+                    <div class="row mt-3">
+                        <x-yes-no class="col-12" name="is_business_type_amend" :yes="$profile->is_business_type_amend === 1" data-yes-target="amended_business_type_yes"
+                            :no="$profile->is_business_type_amend === 0" data-no-target="amended_business_type_no">
+                            <x-slot name="title" class="required">
+                                <span class="en">Have you ever Amend Business Type?</span>
+                                <span class="mm">လုပ်ငန်းအမျိုးအစားကို ပြောင်းလဲဖူးပါသလား။</span>
+                            </x-slot>
+                        </x-yes-no>
+                    </div>
+                    <div id="amended_business_type_yes" @class(['row mt-3', 'd-none' => !($profile->is_business_type_amend === 1)])>
+                        <div class="col-6">
+                            <label class="modallabel col-md-12 mt-3 required" style="padding:0px;">
+                                <span class="mm">ပြောင်းလဲထားသောလုပ်ငန်းအမျိုးအစား (နောက်ဆုံး)</span>
+                                <span class="en">Amended Business Type (Last)</span>
+                            </label>
+                            <textarea name="amend_business_type" class="form-control mt-2" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->amend_business_type }}</textarea>
+                        </div>
+                        <x-file class="col-6" :item="$files->pull('last_amend_business_type_attach')" />
+                    </div>
                 </fieldset>
             </div>
             <div class="col-6 mt-3">
