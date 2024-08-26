@@ -80,7 +80,7 @@ class AttachDescriptionSeeder extends Seeder
                 'tag_name' => 'balance_machinery_list_attach',
             ], [
                 'name' => 'Raw Material List (as per proposal)',
-                'nameMM' => 'မူလအဆိုပြချက်ပါကုန်ကြမ်းပစ္စည်းစာရင်း',
+                'nameMM' => 'မူလအဆိုပြုချက်ပါကုန်ကြမ်းပစ္စည်းစာရင်း',
                 'group' => '0',
                 'tag_name' => 'raw_list_attach',
             ], [

@@ -1,6 +1,6 @@
 <div id="land" class="tabcontent">
     <div class="mb-5">
-        <h3 class="text-center my-4">ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသ(လုပ်ငန်းတည်နေရာ)</h3>
+        <h3 class="text-center my-4">ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသ(လက်ရှိလုပ်ငန်းတည်နေရာ)</h3>
         {{-- <table class="table table-bordered nowrap text-center" id="landTable" style="width: 100%; overflow-x: scroll">
                 <thead>
                     <tr>

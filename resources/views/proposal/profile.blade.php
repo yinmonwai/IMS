@@ -195,7 +195,7 @@
             </div>
         </div>
         <div class="row mt-3">
-            <h5><span class="mm">ရင်းနှီးမြှုပ်နှံမှုဆိုင်ရာအချက်အလက်များ <span class="en"> Investment
+            <h5><span class="mm">ရင်းနှီးမြှုပ်နှံမှုဆိုင်ရာအချက်အလက်များ(လက်ရှိ) <span class="en"> Investment
                         Information</span></h5>
             <br>
         </div>

@@ -1,6 +1,6 @@
 <div id="businessData" class="tabcontent">
     <div class="container mb-5">
-        <h3 class="text-center mt-4">စီးပွားရေးဆိုင်ရာအချက်အလက်များ</h3>
+        <h3 class="text-center mt-4">စီးပွားရေးဆိုင်ရာအချက်အလက်များ(လက်ရှိ)</h3>
         <div class="row">
 
             <div class="col-12 mt-3">
