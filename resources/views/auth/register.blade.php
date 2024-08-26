@@ -385,15 +385,24 @@
             textForPass2.show();
         }
 
-        var elements = document.querySelectorAll('#registration_no, #permit_no');
+        var i_mask_settings = [
+            {
+                element : 'registration_no',
+                option : {
+                    overwrite: true,
+                    mask: /^[\w\-!@#$%^&*()_+={}\[\]|;:'",.\/<>?`~\s]*$/,
+                }
+            },
+            {
+                element : 'permit_no',
+                option : {
+                    mask: /^[\u1000-\u109F\u2190-\u21FF\s!@#$%&*(),.:"-\/]*$/,
+                }
+            },
+        ];
 
-        var maskOptions = {
-            mask: /^[A-Za-z0-9\-+\!\@\#\$\%\^\&\*\(\)\_\+\=\{\}\[\]\|;:'",.\/<>?`~\s]*$/,
-            overwrite: true,
-        };
-
-        elements.forEach(element => {
-            IMask(element, maskOptions);
+        i_mask_settings.forEach(setting => {
+            IMask(document.getElementById(setting.element), setting.option);
         });
     </script>
 @endsection

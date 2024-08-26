@@ -351,15 +351,24 @@
             });
         });
 
-        var elements = document.querySelectorAll('#registeration_no, #permit_endorsement_no');
-        var maskOptions = {
-            mask: /^[A-Za-z0-9\-+\!\@\#\$\%\^\&\*\(\)\_\+\=\{\}\[\]\|;:'",.\/<>?`~\s]*$/,
-            overwrite: true,
-        };
-        elements.forEach(element => {
-            IMask(element, maskOptions);
+        var i_mask_settings = [
+            {
+                element : 'registeration_no',
+                option : {
+                    overwrite: true,
+                    mask: /^[\w\-!@#$%^&*()_+={}\[\]|;:'",.\/<>?`~\s]*$/,
+                }
+            },
+            {
+                element : 'permit_endorsement_no',
+                option : {
+                    mask: /^[\u1000-\u109F\u2000-\u206F\u2190-\u21FF\s!@#$%&*(),.:"-\/]*$/,
+                }
+            },
+        ];
+
+        i_mask_settings.forEach(setting => {
+            IMask(document.getElementById(setting.element), setting.option);
         });
-
-
     </script>
 @endpush
