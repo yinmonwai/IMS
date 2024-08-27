@@ -41,8 +41,8 @@ class LabourApplicationController extends Controller
     {
         $user_id = Auth::user()->id;
         $profile = Profile::where('user_id', $user_id)->first();
-        $check_currentDate= now()->subDays(30)->format('Y-m-d');
-        $check_date='true';
+        // $check_currentDate= now()->subDays(30)->format('Y-m-d');
+        // $check_date='true';
 
         $positions = Position::profile()
         ->has('employee_local')

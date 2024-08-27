@@ -127,19 +127,19 @@
             class="text-danger">မူလအဆိုပြုချက်တွင်ဖော်ပြထားသောလူအရေအတွက်ကျော်လွန်၍မရပါ။ထက်မံလျှောက်ထားလိုပါကလူအရေအတွက်တိုးမြှင့်ပြီးမှသာပြန်လည်လျှောက်ထားပါရန်။</label>
     </div>
     <div id="buttons-section" class="mt-5 d-flex mx-auto justify-content-end" style="width: 80%; max-width:1200px;">
-        @foreach ($details as $detail)
+        {{-- @foreach ($details as $detail)
             @if ($detail->ArrivalDate < $check_currentDate)
                 @php
                     $check_date='false';
                 @endphp
             @endif
-        @endforeach
-        @if ($check_date =='true')
+        @endforeach --}}
+        {{-- @if ($check_date =='true') --}}
             <div class="me-3 d-inline hideApplyBo16" id="hideApplyBo16">
                 <a href="" id="applyFormButton" class="btn btn-green {{ $details->count() == 0 ? 'd-none' : '' }}" data-bs-toggle="modal"
                     data-bs-target="#applyForm"  >Apply</a>
             </div>
-        @endif
+        {{-- @endif --}}
 
         {{-- Backend Modify - * Add url to to employee form --}}
         <a href="{{ route('applyNewLabours') }}"
@@ -183,11 +183,11 @@
                         <td>{{ $detail->PassportNo }}</td>
                         <td>{{ $detail->nationality->NationalityName }}</td>
 
-                        @if ($detail->ArrivalDate < $check_currentDate )
+                        {{-- @if ($detail->ArrivalDate < $check_currentDate )
                             <td class='text-danger'>Need to be 30 days more than current date.</td>
-                        @else
+                        @else --}}
                             <td>{{$detail->ArrivalDate}}</td>
-                        @endif
+                        {{-- @endif --}}
                         <td>
                             <button class="btn btn-green rounded-pill action-button d-inline-flex align-items-center justify-content-center" type="button" id="btn_"
                                 data-bs-toggle="dropdown" aria-expanded="false">
