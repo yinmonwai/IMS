@@ -118,7 +118,7 @@ class LabourApplicationController extends Controller
 
         $application_type = 1;
 
-        return view('labour.applyLabours', compact('profile', 'local', '_positions', 'positions', 'details', 'application_type', 'totalProposal', 'totalNow','check_currentDate','check_date'));
+        return view('labour.applyLabours', compact('profile', 'local', '_positions', 'positions', 'details', 'application_type', 'totalProposal', 'totalNow'));
     }
 
     public function form_emp_create(Request $request){
