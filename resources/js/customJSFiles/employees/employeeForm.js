@@ -98,7 +98,7 @@ $(document).ready(function () {
                             <div class="col-md-6 mt-4">
                                 <label for="certificateNo"><span class="en">Teacher Training Certificate (If it is an education service business)</span><span
                                         class="mm">ဆရာအတတ်သင်လက်မှတ် (ပညာရေး၀န်ဆောင်မှုလုပ်ငန်းဖြစ်ပါက)</span></label>
-                                <input required type="text" name="certificateNo[]" class="mt-3 form-control"
+                                <input type="text" name="certificateNo[]" class="mt-3 form-control"
                                     value="" id="certificateNo${i}">
                             </div>
                             <div class="col-md-6 mt-4">
