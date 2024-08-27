@@ -453,12 +453,11 @@ class LabourApplicationController extends Controller
             $request->validate([
                 'courseStartDate.*' => 'required|min:1|date',
                 'courseEndDate.*' => 'required|min:1|date|after_or_equal:StartDate',
-                'certificateNo'=>'unique:education_drafts,certificateNo',
-                'certificateNumber'=>'unique:education_drafts,certificateNumber'
-            ], [
-                'certificateNo.unique' => 'Teacher Training Certificate must be unique',
-                'certificateNumber.unique' => 'Certificate Number must be unique',
+                'certificateNo'=>'',
+                'certificateNumber'=>''
             ]);
+            // [ 'certificateNo.unique' => 'Teacher Training Certificate must be unique',
+            //     'certificateNumber.unique' => 'Certificate Number must be unique',]
             // dd($request->certificateNumber[$key]);
             $education = EducationDraft::create([
                 'labourDetailDraft_id' => $labourDetailDraft->id,
