@@ -591,7 +591,7 @@
                             :edubackgrounds="$edubackgrounds"
                             :institutionName="$edu->InstitutionName"
                             :startDate="$edu->StartDate"
-                            :endDate="$edu->EndDate"
+                            :endDate="$edu->EndDate ?? ''"
                             :address="$edu->Address"
                             :id="$key"
                             :degreeName="$edu->degreeName"
