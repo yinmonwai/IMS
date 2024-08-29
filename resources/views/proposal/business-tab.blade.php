@@ -62,7 +62,7 @@
                         </div>
                     </div>
                     <label class="modallabel col-md-12 mt-3 required" style="padding:0px;"><span
-                            class="mm">ခွင့်ပြုမိန့်/အတည်ပြုမိန့်ပါ လုပ်ငန်းအမျိုးအစား</span><span class="en">
+                            class="mm">ခွင့်ပြုမိန့်/အတည်ပြုမိန့်ပါ လုပ်ငန်းအမျိုးအစား (လက်ရှိ)</span><span class="en">
                             Type of Business (As Per Proposal) </span></label>
                     <textarea name="businessTypeDes" class="form-control mt-2" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->BusinessTypeDes }}</textarea>
                     <div class="row mt-3">
@@ -76,9 +76,9 @@
                     </div>
                     <div id="amended_business_type_yes" @class(['row mt-3', 'd-none' => !($profile->is_business_type_amend === 1)])>
                         <div class="col-6">
-                            <label class="modallabel col-md-12 mt-3 required" style="padding:0px;">
-                                <span class="mm">ပြောင်းလဲထားသောလုပ်ငန်းအမျိုးအစား (နောက်ဆုံး)</span>
-                                <span class="en">Amended Business Type (Last)</span>
+                            <label class="modallabel col-md-12 required" style="padding:0px;">
+                                <span class="mm">မူလ ခွင့်ပြုမိန့်/အတည်ပြုမိန့်ပါလုပ်ငန်းအမျိုးအစား</span>
+                                <span class="en">Proposal Business Type (First)</span>
                             </label>
                             <textarea name="amend_business_type" class="form-control mt-2" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->amend_business_type }}</textarea>
                         </div>
