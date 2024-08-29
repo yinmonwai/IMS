@@ -117,7 +117,7 @@ class DeleteTestAccountSeeder extends Seeder
      */
     public function run()
     {
-        $user_ids = User::whereIn('id', [86])->pluck('id');
+        $user_ids = User::whereIn('id', [353])->pluck('id');
         $profile_ids = Profile::whereIn('user_id', $user_ids)->pluck('id');
 
         function del_att($attachmentPath) {
