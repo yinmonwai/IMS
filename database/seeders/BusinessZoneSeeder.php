@@ -15,16 +15,14 @@ class BusinessZoneSeeder extends Seeder
     public function run()
     {
         BusinessZone::create([
-            'id' => 56,
-            'name' => 'Shwe ThanLwin Industrial Zone',
-            'nameMM' => 'ရွှေသံလွင် စက်မှုဇုန်',
+            'name' => 'Anawyahtar Industrial Zone',
+            'nameMM' => 'အနော်ရထာစက်မှုဇုန်',
             'region_id' => 13,
         ]);
 
         BusinessZone::create([
-            'id' => 57,
-            'name' => 'Ngwe Pinlal Industrial Zone',
-            'nameMM' => 'ငွေပင်လယ် စက်မှုဇုန်',
+            'name' => 'Mya Sein Yaung Industrial Zone',
+            'nameMM' => 'မြစိမ်းရောင် စက်မှုဇုန်',
             'region_id' => 13,
         ]);
     }
