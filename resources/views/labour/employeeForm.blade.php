@@ -32,6 +32,7 @@
     $passportExpireDate = $isEdit ? $detail->PassportExpireDate : '';
     $stayExpireDate = $isEdit ? $detail->StayExpireDate : '';
     $stayExtensionTime = $isEdit ? $detail->StayExtensionTime : '';
+    $entry = $isEdit ? $detail->entry : '';
 
     $position_detail = $isEdit ? $detail->position_detail : '';
     $currentSalary = $isEdit ? $detail->CurrentSalary : '';
@@ -342,7 +343,7 @@
 
                     <x-employee.employee-form-input-field labelEng="Entry"
                         labelMM="ပြည်ဝင်ခွင့်" type="text" id="entry"
-                        name="entry" :value="$stayExpireDate" />
+                        name="entry" :value="$entry" />
 
 
                     {{-- <div class="col-md-6">
