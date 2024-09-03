@@ -200,7 +200,7 @@
                                                             </td>
                                                             <td>
                                                                 @if ($item['Fee'])
-                                                                    <span class="mm">{{ $item['mmFee'] }} ကျပ် (တစ်ဦးစီ)</span>
+                                                                    <span class="mm">{{ $item['mmFee'] }} ကျပ် (တစ်ဦးလျှင်)</span>
                                                                     <span class="en">{{ $item['Fee'] }} MMK (Each person)</span>
                                                                 @else
                                                                     -
