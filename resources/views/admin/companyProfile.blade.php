@@ -1317,7 +1317,7 @@
                                     <div id="current_inv_individual">
                                         <div class="form-check form-check-inline mt-3">
                                             <input class="form-check-input" type="radio" disabled
-                                                value="1" checked @if ($profile->current_investorType == 'local') checked @endif>
+                                                value="1" @if ($profile->current_investorType == 'local') checked @endif>
                                             <label class="form-check-label" for="current_investorLocal">
                                                 <span class="en">Myanmar Citizen</span>
                                                 <span class="mm">မြန်မာနိုင်ငံသား</span>
