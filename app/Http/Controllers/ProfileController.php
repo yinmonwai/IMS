@@ -1237,7 +1237,7 @@ class ProfileController extends Controller
             ['currency2_id', 'totalpercent', 'incash', 'inkind', 'loan'],
             [
                 'currency2_id' => ['required', 'exists:currencies,id'],
-                'totalpercent' => ['required', 'numeric'],
+                'totalpercent' => ['required'],
                 'incash' => ['required', 'numeric'],
                 'inkind' => ['required', 'numeric'],
                 'loan' => ['required', 'numeric'],

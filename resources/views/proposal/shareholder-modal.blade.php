@@ -277,7 +277,7 @@
                             <fieldset class="form-group">
                                 <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံ​မှု(%)</span><span
                                         class="en">Total %</span></label>
-                                <input id="totalpercent" type="number" oninput="Percentvalidate()"
+                                <input id="totalpercent" type="number" oninput="Percentvalidate()" step="any"
                                     class="form-control total" name="totalpercent">
                             </fieldset>
                         </div>
