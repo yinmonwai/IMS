@@ -227,7 +227,8 @@ class LabourApplicationController extends Controller
     {
         $currencies = Currency::all();
         $nationalities = Nationality::all();
-        $positions = Position::all();
+        $profile_positions = ProposalEmployee::where('user_id', auth()->user()->id)->where('labourType_id', 1)->where('quantity', '!=', 0)->pluck('position_id')->toArray();
+        $positions = Position::whereIn('id', $profile_positions)->get();
         $countries = Country::all();
         $detaildraft = ApplicationDetailLabourDraft::where('user_id', Auth::user()->id)->pluck('PassportNo');
         $appHeads = ApplicationHead::where('user_id', Auth::user()->id)
