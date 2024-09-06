@@ -1051,7 +1051,7 @@
                                     <div class="col-6 parentTypeSelect">
                                         <fieldset class="form-group">
                                             <label>
-                                                <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
+                                                <span class="mm">ပင်မအဖွဲ့အစည်း အမျိုးအစား</span>
                                                 <span class="en">Organization Type</span>
                                             </label>
                                             <select class="form-control parentType" name="parentType" disabled
@@ -1073,7 +1073,7 @@
                                         <div class="col-6 mt-3">
                                             <fieldset class="form-group">
                                                 <label>
-                                                    <span class="mm">ကုမ္ပဏီအမည်</span>
+                                                    <span class="mm">ပင်မကုမ္ပဏီအမည်</span>
                                                     <span class="en">Company Name</span>
                                                 </label>
                                                 <input id="parentCompanyName" type="text" class="form-control"
@@ -1228,7 +1228,7 @@
                                         <fieldset class="form-group">
                                             <label>
                                                 @if ($profile->ParentOrganizationType == 'Company')
-                                                    <span class="mm">ကုမ္ပဏီလိပ်စာ</span>
+                                                    <span class="mm">ပင်မ ကုမ္ပဏီလိပ်စာ</span>
                                                     <span class="en">Company Address</span>
                                                 @else
                                                     <span class="mm">အစိုးရဌာနလိပ်စာ</span>
@@ -1862,7 +1862,7 @@
                                         <div class="col-6 current_parentTypeSelect">
                                             <fieldset class="form-group">
                                                 <label class="">
-                                                    <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
+                                                    <span class="mm">ပင်မအဖွဲ့အစည်း အမျိုးအစား</span>
                                                     <span class="en">Organization Type</span>
                                                 </label>
                                                 <select disabled class="form-control" name="current_parentType"
@@ -2036,8 +2036,8 @@
                                             <fieldset class="form-group">
                                                 <label class="">
                                                     @if ($profile->current_ParentOrganizationType == 'Company')
-                                                        <span class="mm"> ကုမ္ပဏီလိပ်စာ </span>
-                                                        <span class="en"> ကုမ္ပဏီလိပ်စာ </span>
+                                                        <span class="mm">ပင်မ ကုမ္ပဏီလိပ်စာ </span>
+                                                        <span class="en">ပင်မ ကုမ္ပဏီလိပ်စာ </span>
                                                     @else
                                                         <span class="mm"> အစိုးရဌာနလိပ်စာ </span>
                                                         <span class="en"> အစိုးရဌာနလိပ်စာ </span>

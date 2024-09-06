@@ -116,14 +116,14 @@ class RegisterController extends Controller
             ],
             'permit_attach' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:15360'],
             'company_registration_attach' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:15360'],
-            'captcha' => env('CAPTCHA_ENABLED', true) ? 'required|captcha' : '',
+            // 'captcha' => env('CAPTCHA_ENABLED', true) ? 'required|captcha' : '',
         ]);
     }
 
-    public function reloadCaptcha()
-    {
-        return captcha_img();
-    }
+    // public function reloadCaptcha()
+    // {
+    //     return captcha_img();
+    // }
 
     /**
      * Create a new user instance after a valid registration.

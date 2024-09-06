@@ -60,12 +60,15 @@
                         <td> ${appointed[key]['LabourName']}</td>
                         <td> ${appointed[key]['NationalityName']}</td>
                         <td> ${appointed[key]['PositionName']}</td>
-                        <td> ` + uniConvert(appointed[key]['StartWorkingDate']) + ' မှ ' + uniConvert(appointed[key][
-                    'EndWorkingDate'
-                ]) + ' အထိ / (' + uniConvert(appointed[key]['StayExtensionMM']) + ')' + `</td>
-                        <td> ` + uniConvert(appointed[key]['ApproveLetterNo']) + ' / ' + uniConvert(appointed[key][
+                       <td>
+                            ` + uniConvert(formatDate(appointed[key]['StartWorkingDate'])) + ' မှ ' +
+                            uniConvert(formatDate(appointed[key]['EndWorkingDate'])) + ' အထိ / (' +
+                            uniConvert(appointed[key]['StayExtensionMM']) + ')' +
+                        `</td>
+
+                        <td> ` + uniConvert(appointed[key]['ApproveLetterNo']) + ' / ' + uniConvert(formatDate(appointed[key][
                     'ApproveDate'
-                ]) + `</td>
+                ])) + `</td>
                         </tr>`;
             });
             // console.log(appList);

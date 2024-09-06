@@ -260,7 +260,7 @@ Route::post('2fa', [App\Http\Controllers\TwoFAController::class, 'store'])->name
 Route::get('2fa/reset', [App\Http\Controllers\TwoFAController::class, 'resend'])->name('2fa.resend');
 
 // captcha
-Route::get('/reload-captcha', [App\Http\Controllers\Auth\RegisterController::class, 'reloadCaptcha'])->name('reload-captcha');
+// Route::get('/reload-captcha', [App\Http\Controllers\Auth\RegisterController::class, 'reloadCaptcha'])->name('reload-captcha');
 
 // New labour apply Routes
 // Route::get('/applyLabour', [App\Http\Controllers\LabourApplicationController::class, 'applyLabour'])->name('applyLabour');

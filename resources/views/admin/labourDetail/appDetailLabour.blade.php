@@ -614,7 +614,7 @@
                     <div class="{{ $formId > 2 ? 'd-none' : '' }}">
                         <div class="row mt-3">
                             <div class="col-md-1 mt-3"></div>
-                            <div class="col-md-5 mt-3"><strong><u>စိစစ်သူ</u></strong></div>
+                            <div class="col-md-5 mt-3"><strong><u>Case Assignment Officer</u></strong></div>
 
                             <div class="col-md-1 mt-3"></div>
                             <div class="col-md-5 mt-3"><strong><u>ပေးပို့မည့်သူ</u></strong></div>
@@ -1039,7 +1039,7 @@
             <input type="text" hidden id="approveLetterNo_sourceID"
                 value="{{ $application_head->ApprovedLetterNo }}" />
             <input type="text" hidden id="date_sourceID"
-                value="{{ \Carbon\Carbon::parse(now())->format('d-m-Y') }}" />
+                value="{{ \Carbon\Carbon::parse($application_head->FinalApplyDate)->format('d-m-Y') }}" />
 
             <input type="text" hidden id="approveDate_Y"
                 value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('Y') }}" />

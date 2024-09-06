@@ -304,7 +304,7 @@
                     </div>
                 </div>
 
-                <div class="my-2 col-lg-12 col-xl-6">
+                {{-- <div class="my-2 col-lg-12 col-xl-6">
                     <div class="row">
                         <div class="offset-3 col-9 d-flex gap-2 align-items-center">
                             <span style="min-width: 120px; min-height: 36px; outline: 2px solid #999;"
@@ -319,7 +319,7 @@
                             @enderror
                         </div>
                     </div>
-                </div>
+                </div> --}}
 
                 <div class="my-2 col-lg-12 col-xl-6 d-flex align-items-center">
                     <button type="submit" class="btn btn-primary ms-auto">
@@ -344,13 +344,13 @@
 @section('scripts')
     <script src="https://unpkg.com/imask"></script>
     <script type="text/javascript">
-        $('#reload').click(function() {
-            $.ajax({
-                type: 'GET',
-                url: 'reload-captcha',
-                success: data => $(".captcha").html(data)
-            });
-        });
+        // $('#reload').click(function() {
+        //     $.ajax({
+        //         type: 'GET',
+        //         url: 'reload-captcha',
+        //         success: data => $(".captcha").html(data)
+        //     });
+        // });
 
         function toggle_pass() {
             let pass = document.getElementById('password');

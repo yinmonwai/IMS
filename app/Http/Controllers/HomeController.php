@@ -516,6 +516,8 @@ class HomeController extends Controller
             'visa_type' => $request->visa_type,
             'stay_duration' => $request->stayDuration,
             'entry' => $request->entry,
+            'LocalAddress' => $request->localAddress,
+            'ForeignAddress' => $request->foreignAddress,
         ]);
 
         // dd($labourDetail);
