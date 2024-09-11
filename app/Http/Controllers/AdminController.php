@@ -1222,7 +1222,6 @@ class AdminController extends Controller
             // ->join('business_zones as bz','bz.id','=','proland.businessZone_id')
             ->join('education', 'labourDetail_id', 'application_detail_labours.id')
             ->join('education_backgrounds', 'education.education_background_id', 'education_backgrounds.id')
-            // ->select('*')
             ->select(
                 'application_detail_labours.id',
                 'profiles.companyname',
@@ -1282,11 +1281,12 @@ class AdminController extends Controller
             // ->when($zone_id,function($q,$id){
             //     $q->where('bz.id','=',$id);
             // })
-            ->when($businessType_id,function($q,$id){
+            ->when($businessType_id, function($q,$id){
                 $q->where('ba.id','=',$id);
             })
             ->whereNotIn('application_heads.status_id', [8, 9])
-        ->get();
+            ->distinct()
+            ->get()->unique('id');
         // dd($companies);
         $proposal_local_labours = [];
         $proposal_foreign_labours = [];
@@ -1297,7 +1297,7 @@ class AdminController extends Controller
             $proposal_emp_l = ProposalEmployee::where('labourType_id', 2)->where('profile_id', $company->profile_id)->sum('quantity');
             $proposal_emp_inc_l = LabourIncreaseOpening::where('labourType_id', 2)->where('profile_id', $company->profile_id)->sum('quantity');
             $proposal_local_labours[$company->profile_id] = $proposal_emp_l + $proposal_emp_inc_l;
-            
+
             $proposal_emp_f = ProposalEmployee::where('labourType_id', 1)->where('profile_id', $company->profile_id)->sum('quantity');
             $proposal_emp_inc_f = LabourIncreaseOpening::where('labourType_id', 1)->where('profile_id', $company->profile_id)->sum('quantity');
             $proposal_foreign_labours[$company->profile_id] = $proposal_emp_f + $proposal_emp_inc_f;
