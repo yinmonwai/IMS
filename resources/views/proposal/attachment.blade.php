@@ -132,7 +132,7 @@
     </div>
 </div>
 @push('scripts')
-{{-- <script>
+<script>
     $(document).ready(function () {
         $.ajaxSetup({
             headers: {
@@ -158,5 +158,5 @@
             }
         });
     }
-</script> --}}
+</script>
 @endpush
