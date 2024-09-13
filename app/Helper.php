@@ -82,7 +82,7 @@ if (! function_exists('user')) {
 }
 
 if (! function_exists('admin')) {
-    function admin(): Admin
+    function admin()
     {
         return auth('admin')->user();
     }

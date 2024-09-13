@@ -83,13 +83,15 @@
 
         <div class="mt-5">
             @php
-                $group_1_attachments = [
-                    'land_lease_agreement_attach' => App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 28)->first(),
-                    'product_sharing_contract_attach' => App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 29)->first(),
-                    'joint_venture_agreement_attach' => App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 30)->first(),
-                    'joint_operation_agreement_attach' => App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 31)->first(),
-                    'transfer_agreement_attach' => App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 32)->first(),
-                ];
+                if (admin() == null) {
+                    $group_1_attachments = [
+                        'land_lease_agreement_attach' => App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 28)->first(),
+                        'product_sharing_contract_attach' => App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 29)->first(),
+                        'joint_venture_agreement_attach' => App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 30)->first(),
+                        'joint_operation_agreement_attach' => App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 31)->first(),
+                        'transfer_agreement_attach' => App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 32)->first(),
+                    ];
+                }
             @endphp
             <h6 class="fw-bold mb-3">
                 <span class="mm">ရင်းနှီးမြှုပ်နှံမှုဆိုင်ရာ စာချုပ်များ</span>
@@ -130,7 +132,7 @@
     </div>
 </div>
 @push('scripts')
-<script>
+{{-- <script>
     $(document).ready(function () {
         $.ajaxSetup({
             headers: {
@@ -156,5 +158,5 @@
             }
         });
     }
-</script>
+</script> --}}
 @endpush
