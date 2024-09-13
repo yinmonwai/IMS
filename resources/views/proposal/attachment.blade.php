@@ -82,13 +82,37 @@
 
 
         <div class="mt-5">
+            @php
+                $group_1_attachments = [
+                    'land_lease_agreement_attach' => App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 28)->first(),
+                    'product_sharing_contract_attach' => App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 29)->first(),
+                    'joint_venture_agreement_attach' => App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 30)->first(),
+                    'joint_operation_agreement_attach' => App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 31)->first(),
+                    'transfer_agreement_attach' => App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 32)->first(),
+                ];
+            @endphp
             <h6 class="fw-bold mb-3">
                 <span class="mm">ရင်းနှီးမြှုပ်နှံမှုဆိုင်ရာ စာချုပ်များ</span>
                 <span class="en">Agreements concerning with Investment Project</span>
             </h6>
-            <div class="row gap-3 profile-attach">
+            <div class="container mt-3" hidden id="group_1_alert_div">
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                  <strong id="del_group_1_msg"></strong>
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                  </button>
+                </div>
+            </div>
+            <div class="profile-attach">
                 @foreach ($files->where('group', 1) as $item)
-                    <x-file :item="$item" />
+                    <div class="row gap-2 mt-2" id="{{$item->tag_name}}">
+                        <x-file :item="$item" />
+                    </div>
+                    @if (isset($group_1_attachments[$item->tag_name]))
+                    <button class="btn btn-danger mt-2" type="button" id="{{$item->tag_name}}_del"
+                        onclick="delete_group_1_attach({{ auth()->user()->profile->id }}, '{{ $item->tag_name }}', '{{ $item->tag_name }}_del')">
+                        Delete
+                    </button>
+                @endif
                 @endforeach
             </div>
 
@@ -99,10 +123,38 @@
 
         </div>
 
-
         <x-additional-attachments class="mt-5" name="other" :items="$more_attaches->pull('other')">
             <span class="mm">အခြားဖိုင်တွဲများ</span>
             <span class="en">Other Attachments</span>
         </x-additional-attachments>
     </div>
 </div>
+@push('scripts')
+<script>
+    $(document).ready(function () {
+        $.ajaxSetup({
+            headers: {
+            "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+            },
+        });
+    });
+
+    function delete_group_1_attach(id, attach, ele){
+        $.ajax({
+            method: 'DELETE',
+            url: 'group_1_attach_del/',
+            data: {profile_id : id, tag_name: attach},
+            success: function (res){
+                console.log(res);
+                $('#group_1_alert_div').removeAttr('hidden');
+                $('#del_group_1_msg').html(res.message);
+                $(`#${ele}`).attr('hidden', true);
+                $(`#${attach}`).find('a').attr('hidden', true);
+            },
+            error: function(error){
+                console.log(error);
+            }
+        });
+    }
+</script>
+@endpush
