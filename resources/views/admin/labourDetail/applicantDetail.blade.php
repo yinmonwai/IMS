@@ -97,9 +97,8 @@
                         <br>ရှိ/မရှိ</span></label>
                 <select name="maritalStatus" id="maritalStatus" class="form-control" disabled>
                     <option>Choose</option>
-                    <option value="0" {{ $applicant->MaritalStatus == '0' ? 'selected' : '' }}>Married</option>
-                    <option value="1" {{ $applicant->MaritalStatus == '1' ? 'selected' : '' }}>Unmarried</option>
-                    <option value="2" {{ $applicant->MaritalStatus == '2' ? 'selected' : '' }}>Divorced</option>
+                    <option value="0" {{ $applicant->MaritalStatus == '0' ? 'selected' : '' }}>Unmarried</option>
+                    <option value="1" {{ $applicant->MaritalStatus == '1' ? 'selected' : '' }}>Married</option>
                 </select>
             </div>
 
