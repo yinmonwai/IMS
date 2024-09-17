@@ -4359,15 +4359,15 @@
                     <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Machine Total - {{ $machineTaxExempts->merge($machineTax)->merge($localMachines)->sum('proposal_total') }} $</span>
                     <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Tax Exempt Machine Total - {{ $machineTaxExempts->sum('   proposal_total') }} $</span>
 
-                    <x-yes-no-file class="mt-3" name="amend_machinery_list">
+                    <x-yes-no-file class="mt-3" name="updated_machinery_list">
                         <span class="en">Have you ever amended Machinery List?</span>
                         <span class="mm">စက်ပစ္စည်းစာရင်းအား ပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
                     </x-yes-no-file>
 
-                    <x-yes-no-file class="mt-3" name="updated_machinery_list">
+                    {{-- <x-yes-no-file class="mt-3" name="updated_machinery_list">
                         <span class="en">Have you ever updated Machinery List?</span>
                         <span class="mm">နောက်ဆုံးပြင်ဆင်ခွင့်ပြုခဲ့သည့် စက်ပစ္စည်းစာရင်းရှိပါသလား</span>
-                    </x-yes-no-file>
+                    </x-yes-no-file> --}}
 
                     <div class="row mt-2">
                         <x-file class="col" :item="$files->pull('machinery_list_attach')" />
@@ -4379,15 +4379,15 @@
 
                     <br>
 
-                    <x-yes-no-file class="mt-3" name="amend_constrction_list">
+                    <x-yes-no-file class="mt-3" name="updated_construction_list">
                         <span class="en">Have you ever amended Construction Material List?</span>
                         <span class="mm">ဆောက်လုပ်ရေးပစ္စည်းစာရင်းအား ပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
                     </x-yes-no-file>
 
-                    <x-yes-no-file class="mt-3" name="updated_construction_list">
+                    {{-- <x-yes-no-file class="mt-3" name="updated_construction_list">
                         <span class="en">Have you ever updated Construction Material List?</span>
                         <span class="mm">နောက်ဆုံးပြင်ဆင်ခွင့်ပြုခဲ့သည့် ဆောက်လုပ်ရေးပစ္စည်းစာရင်းရှိပါသလား</span>
-                    </x-yes-no-file>
+                    </x-yes-no-file> --}}
 
                     <div class="row mt-2">
                         <x-file class="col" :item="$files->pull('construction_list_attach')" />
