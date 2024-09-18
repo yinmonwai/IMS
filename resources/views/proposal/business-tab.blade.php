@@ -335,6 +335,7 @@
     @include('proposal.shareholder-modal')
 @endpush
 @push('scripts')
+    <script src="{{ mix('js/customJSFiles/util.js') }}"></script>
     <script src="{{ mix('js/customJSFiles/profile/InvPeriod.js') }}"></script>
     <script src="{{ mix('js/customJSFiles/profile/constructionPeriod.js') }}"></script>
     <script src="{{ mix('js/customJSFiles/profile/director.js') }}"></script>
