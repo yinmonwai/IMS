@@ -2410,9 +2410,9 @@
                                                 မူပိုင်ခွင့်
                                                 စသည်တို့အပါအဝင်ဥပဒေများအရအသိဉာဏ်ဆိုင်ရာပစ္စည်းများကိုတန်ဖိုးဖြတ်နိုင်သောအခွင့်အရေးများ
                                                 (intellectual property rights) ၏ တန်ဖိုးပမာဏ </td>
-                                            <td>{{ $profile->capital?->intellectualUSD }}</td>
-                                            <td>{{ $profile->capital->localIntellectualUSD }}</td>
                                             <td>{{ $profile->capital?->intellectualMMK }}</td>
+                                            <td>{{ $profile->capital->localIntellectualUSD }}</td>
+                                            <td>{{ $profile->capital?->intellectualUSD }}</td>
                                             </td>
                                         </tr>
                                         @if ($profile->other_capital != null)
