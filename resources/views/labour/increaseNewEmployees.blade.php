@@ -227,7 +227,7 @@
                     <div>
                         <p class="required">
                             <span class="en">Local Employee or Foregin Employee ? </span>
-                            <span class="mm">ပြည်တွင်းအလုပ်သမား (ဒါမှမဟုတ်) ပြည်ပအလုပ်သမား </span>
+                            <span class="mm">ပြည်တွင်းအလုပ်သမား (သို့မဟုတ်) ပြည်ပအလုပ်သမား </span>
                         </p>
                         @foreach ($labourType as $result)
                             <div class="form-check">
@@ -663,7 +663,7 @@
             //     }
             // }).click();
 
-           
+
 
             // if ( isFinalYes && isBlacklistNo) {
             //     $("#BO17").addClass('d-none');
@@ -672,11 +672,11 @@
             //     $('input[name="blacklist"]').click(function() {
             //     hideApplyBo17.toggleClass('d-none', this.id === 'Bo17BlacklistYes');
             // });
-                
-                
-            // } 
 
-           
+
+            // }
+
+
 
 
             // $('input[name="final"]').click(function() {
@@ -688,7 +688,7 @@
             // });
 
 
-           
+
 
             // // Retrieve data from session storage and set form values
             // $('input[type="radio"]').each(function() {
@@ -699,7 +699,7 @@
             //     }
             // });
 
-           
+
 
             // // Save data to session storage on change
             // $('input[type="radio"]').change(function() {
@@ -745,7 +745,7 @@
 
             $('input[name="final"]').click(updateButtons);
             $('input[name="blacklist"]').click(updateButtons);
-            
+
             // Initial check on page load
             updateButtons();
         });

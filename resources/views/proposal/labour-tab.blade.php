@@ -428,19 +428,19 @@
                 maxTotalLocal = Math.max.apply(Math, localArr);
             });
             // console.log(maxTotalLocal);
-            if (local < maxTotalLocal || local > maxTotalLocal) {
-                error =
-                    `<span class="text-danger ms-3">* ၁၀နှစ်အတွင်းခန့်ထားသည့် ပြည်တွင်းလူအရေအတွက်ထက်${local < maxTotalLocal ? 'များ' : 'နဲ'}နေပါသည် ။</span>`;
-                $('.errorMsg').removeClass('d-none');
-                $('.errorMsg').addClass('alert alert-danger');
-                $('.errorMsg').html(error);
-                $('#btnSubmit').attr('disabled', 'disabled');
-                $('.btnDraft').attr('disabled', 'disabled');
-            } else if (local == maxTotalLocal) {
-                $('.errorMsg').addClass('d-none');
-                $('#btnSubmit').removeAttr('disabled');
-                $('.btnDraft').removeAttr('disabled');
-            }
+            // if (local < maxTotalLocal || local > maxTotalLocal) {
+            //     error =
+            //         `<span class="text-danger ms-3">* ၁၀နှစ်အတွင်းခန့်ထားသည့် ပြည်တွင်းလူအရေအတွက်ထက်${local < maxTotalLocal ? 'များ' : 'နဲ'}နေပါသည် ။</span>`;
+            //     $('.errorMsg').removeClass('d-none');
+            //     $('.errorMsg').addClass('alert alert-danger');
+            //     $('.errorMsg').html(error);
+            //     $('#btnSubmit').attr('disabled', 'disabled');
+            //     $('.btnDraft').attr('disabled', 'disabled');
+            // } else if (local == maxTotalLocal) {
+            //     $('.errorMsg').addClass('d-none');
+            //     $('#btnSubmit').removeAttr('disabled');
+            //     $('.btnDraft').removeAttr('disabled');
+            // }
             $("#avgLocal").val(sum / 10);
         });
 

@@ -182,15 +182,15 @@
                     <td class="com_name">{{$company->companyname}}</td>
 
                      {{-- <td>{{ $company->PermitNo }} / {{ $company->PermitDate }}</td> --}}
-                     
+
                      <td>
-                        {{ en2mm($company->PermitNo) }} 
-                        
+                        {{ en2mm($company->PermitNo) }}
+
                         {{$company->PermitDate ? '( '.en2mm(DateTime::createFromFormat('Y-m-d',  $company->PermitDate)->format('d-m-Y')).')' : ''}}
-                
-                    </td>  
+
+                    </td>
                     <td>{{ $company->sectorName }}</td>
-                    <td>{{ $company->businessType }} , {{ $company->BusinessTypeDes }}</td> 
+                    <td>{{ $company->businessType }} , {{ $company->BusinessTypeDes }}</td>
                     <td>{{ $company->LandName }}</td>
                     {{-- <td>{{ $company->businessZone }}</td> --}}
 
@@ -226,19 +226,19 @@
                         {{$company->certificateNo ? $company->certificateNo. ', ' : ''}}
                         {{$company->InstitutionName  ? $company->InstitutionName : ''}}
                     </td>
-                    
-                    <td class="passportdate">{{ \Carbon\Carbon::parse($company->PassportExpireDate)->format('d-m-Y').' အထိ' }}</td>
 
-                    
-                    <td class="stay">{{ \Carbon\Carbon::parse($company->StayExpireDate)->format('d-m-Y').' အထိ' }}</td>
+                    <td class="passportdate">{{ en2mm(\Carbon\Carbon::parse($company->PassportExpireDate)->format('d-m-Y')).' အထိ' }}</td>
 
-                    
 
-                    <td class="arrive">{{ \Carbon\Carbon::parse($company->ArrivalDate)->format('d-m-Y') }}</td>
+                    <td class="stay">{{ en2mm(\Carbon\Carbon::parse($company->StayExpireDate)->format('d-m-Y')).' အထိ' }}</td>
 
-                   
 
-                    <td class="first_apply">{{ \Carbon\Carbon::parse($company->FirstApplyDate)->format('d-m-y') }}</td>
+
+                    <td class="arrive">{{ en2mm(\Carbon\Carbon::parse($company->ArrivalDate)->format('d-m-Y')) }}</td>
+
+
+
+                    <td class="first_apply">{{ en2mm(\Carbon\Carbon::parse($company->FirstApplyDate)->format('d-m-y')) }}</td>
 
                     <td class="local">{{$proposal_local_labours[$company->profile_id]}}</td>
                     <td class="foreign">{{$proposal_foreign_labours[$company->profile_id]}}</td>

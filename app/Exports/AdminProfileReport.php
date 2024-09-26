@@ -26,6 +26,7 @@ class AdminProfileReport implements FromCollection,WithHeadings,WithStyles
         return[
             'စဉ်',
             'ကုမ္ပဏီအမည်',
+            'ပါမစ်နံပတ်',
             'လျှောက်ထားသည့်ရက်စွဲ',
         ];
     }
@@ -36,6 +37,7 @@ class AdminProfileReport implements FromCollection,WithHeadings,WithStyles
             $report->push([
                 ++$index,
                 $data->CompanyName,
+                $data->PermitNo,
                 $data->apply_date ? \Carbon\Carbon::parse($data->apply_date)->format('d-m-Y') : '-',
             ]);
         }
