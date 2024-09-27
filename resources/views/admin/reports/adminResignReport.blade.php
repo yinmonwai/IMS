@@ -69,20 +69,25 @@
                 <tr>
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $resign->CompanyName }}</td>
-                    <td>{{ $resign->PermitNo }} / {{ $resign->PermitDate }}</td>
+                    <td>{{ $resign->PermitNo }} / {{ '('.en2mm(Carbon\Carbon::parse($resign->PermitDate)->format('d-m-y')).')' }}</td>
                     <td>{{ $resign->LabourName }}</td>
                     <td>{{ $resign->NationalityName }}</td>
                     <td>{{ $resign->PassportNo }}</td>
                     <td>{{ $resign->PositionName }}</td>
                     <td>
-                        {{$resign->working_year ? $resign->working_year.' နှစ် ' : ''}}
-                        {{$resign->working_month? $resign->working_month.' လ' : ''}}
+                        @php
+                            $startDate = Carbon\Carbon::parse($resign->StartWorkingDate);
+                            $endDate = Carbon\Carbon::parse($resign->EndWorkingDate);
+                            $diff = $startDate->diff($endDate);
+                            $diffString = ($diff->y ? $diff->y .' နှစ် ' : '') . ($diff->m ? $diff->m .' လ ' : '') . ($diff->d ? $diff->d .' ရက် ' : '');
+                        @endphp
+                        {{ $diffString }}
                     </td>
-                    <td>{{ $resign->approvedLetterNo }} and {{ $resign->approvedDate }}</td>
+                    <td>{{ $resign->approvedLetterNo }} , {{ en2mm(Carbon\Carbon::parse($resign->approvedDate)->format('d-m-y')) }}</td>
                     <td>{{ $resign->StayExtensionTime? $resign->StayExtensionTime : '-'}}</td>
-                    <td>{{ $resign->stayExpireDate }}</td>
-                    <td>{{ $resign->CompanyResignDate }}</td>
-                    <td>{{ $resign->departure_date }}</td>
+                    <td>{{ en2mm(Carbon\Carbon::parse($resign->stayExpireDate)->format('d-m-y')) }}</td>
+                    <td>{{ en2mm(Carbon\Carbon::parse($resign->CompanyResignDate)->format('d-m-y')) }}</td>
+                    <td>{{ en2mm(Carbon\Carbon::parse($resign->departure_date)->format('d-m-y')) }}</td>
                     <td class="text-center">
                         <a data-toggle="modal" id="attachBtn" data-target="#attachModal"
                             data-attr="{{ route('resignAttach',['id'=>$resign->resignId,'tbl'=>$resign->tbl]) }}" title="show"

@@ -799,8 +799,8 @@ class AdminController extends Controller
                     NationalityName,
                     PassportNo,
                     PositionName,
-                    TIMESTAMPDIFF(YEAR, StartWorkingDate, EndWorkingDate) AS working_year,
-                    TIMESTAMPDIFF(MONTH, StartWorkingDate, EndWorkingDate) % 12 AS working_month,
+                    StartWorkingDate,
+                    EndWorkingDate,
                     alo.ApproveLetterNo as approvedLetterNo,
                     alo.ApproveDate as approvedDate,
                     StayExtensionTime,
@@ -814,7 +814,6 @@ class AdminController extends Controller
                 ->join('nationalities as n','n.id','=','alo.nationality_id')
                 ->join('positions as pst','pst.id','=','alo.position_id')
                 ->where('ResignStatus','yes')
-
                 ->get()
             ;
             // table from applyForms
@@ -826,8 +825,8 @@ class AdminController extends Controller
                     NationalityName,
                     PassportNo,
                     PositionName,
-                    working_year,
-                    working_month,
+                    StartWorkingDate,
+                    EndWorkingDate,
                     ah.ApprovedLetterNo as approvedLetterNo,
                     ah.ApprovedDate as approvedDate,
                     StayExtensionTime,
