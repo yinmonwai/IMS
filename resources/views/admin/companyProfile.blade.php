@@ -3100,7 +3100,7 @@
                                             </td>
                                             <td>
                                                 @forelse ($result->media as $m)
-                                                    <a href="{{route('file', $m->getFullUrl()) }}" target="_blank"
+                                                    <a href="{{ route('file', str_replace('/storage', '', $m->getUrl())) }}" target="_blank"
                                                         class="btn btn-primary m-1"> {{ $m->name }} </a>
                                                 @empty
                                                     -
