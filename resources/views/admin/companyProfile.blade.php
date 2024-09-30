@@ -3049,6 +3049,7 @@
                                         <th>ကော်မရှင်ခွင့်ပြုစာ အမှတ်</th>
                                         <th>ကော်မရှင်ခွင့်ပြု ရက်</th>
                                         <th>နေထိုင်ခွင့်သက်တမ်းတိုးအကြိမ်ရေ</th>
+                                        <th>Resign</th>
                                         <th>MIC မှ ခန့်အပ်စာ</th>
                                         <th>ဝန်ထမ်းဓာတ်ပုံ</th>
                                         <th>နိုင်ငံကူးလက်မှတ် မိတ္တူ</th>
@@ -3082,6 +3083,7 @@
                                             <td>{{ $result->ApproveLetterNo }}</td>
                                             <td>{{ formatDateMM($result->ApproveDate) }}</td>
                                             <td>{{ $result->StayExtensionTime }}</td>
+                                            <td>{{ $result->ResignStatus }}</td>
                                             <td><a href="{{ route('file', $result->MICPermitAttach) }}" target="_blank"
                                                     class="btn btn-primary ">View</a></td>
                                             <td><a href="{{ route('file', $result->LabourPhotoAttach) }}" target="_blank"
@@ -3131,6 +3133,7 @@
                                             <td> - </td>
                                             <td>{{ formatDateMM($result->ApproveDate) }}</td>
                                             <td>{{ $result->StayExtensionTime ? $result->stayExtensionTime : 0 }}</td>
+                                            <td>{{ $result->ResignStatus }}</td>
                                             <td>
                                                 @if ($result->MICPermitAttach)
                                                     <a href="{{ route('file', $result->MICPermitAttach) }}" target="_blank"
