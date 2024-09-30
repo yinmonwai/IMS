@@ -190,7 +190,10 @@
 
                     </td>
                     <td>{{ $company->sectorName }}</td>
-                    <td>{{ $company->businessType }} , {{ $company->BusinessTypeDes }}</td>
+                    <td>
+                        {{-- {{ $company->businessType }},  --}}
+                        {{ $company->BusinessTypeDes }}
+                    </td>
                     <td>{{ $company->LandName }}</td>
                     {{-- <td>{{ $company->businessZone }}</td> --}}
 
@@ -412,7 +415,7 @@
                                         <td>${ company.companyname}</td>
                                         <td>${ company.PermitNo} (${en2mm_date(company.PermitDate)})</td>
                                         <td>${ company.sectorName} </td>
-                                        <td>${ company.businessType}</td>
+                                        <td>${ company.BusinessTypeDes}</td>
                                         <td>${ company.LandName}</td>
                                         <td>${ investmentType }</td>
                                         <td>${ company.labourname}</td>
