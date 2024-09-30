@@ -1978,7 +1978,8 @@ class AdminController extends Controller
         $actual_services = ActualService::where('profile_id', $request->id)->with(['currency','hs_code'])->get()->groupBy('export_type');
         $machine_types = MachineType::all();
         $incomeTaxFreePeriods = IncomeTaxFreePeriod::all();
-
+        $BO16_application_head_ids = ApplicationHead::where('profile_id', $request->id)->where('applicationType_id', 1)->where('section_id', 2)->where('status_id', 9)->pluck('id');
+        $BO16_approved_labours =ApplicationDetailLabour::whereIn('applicationHead_id', $BO16_application_head_ids)->get();
         //assignAdmins
         $admins = Admin::where('rank_id', '>', 1)->where('rank_id', '<', 6)->where('permitType_id', Auth::user()->permitType_id)->get();
 
@@ -1991,6 +1992,7 @@ class AdminController extends Controller
         ]);
 
         return view('admin.companyProfile', compact(
+            'BO16_approved_labours',
             'profile',
             'companyType',
             'companyStatus',

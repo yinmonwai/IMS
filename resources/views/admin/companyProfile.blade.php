@@ -3108,6 +3108,61 @@
                                             </td>
                                         </tr>
                                     @endforeach
+                                    @foreach ($BO16_approved_labours as $result)
+                                        <tr>
+                                            <td>{{ $i++ }}</td>
+                                            <td>{{ $result->LabourName }}</td>
+                                            <td>{{ $result->phone }}</td>
+                                            <td>{{ $result->email }}</td>
+                                            <td>{{ $result->PassportNo }}</td>
+                                            <td>{{ formatDateMM($result->DateOfBirth) }}</td>
+                                            <td>{{ $result->gender == 1 ? 'ကျား' : 'မ' }}</td>
+                                            <td>{{ $result->nationality?->NationalityName }}</td>
+                                            <td>{{ ($result->working_year ? $result->working_year . ' နှစ် ' : '').($result->working_month ? $result->working_month.' လ ' : '') }}</td>
+                                            <td>{{ formatDateMM($result->StartWorkingDate) }}</td>
+                                            <td>{{ formatDateMM($result->EndWorkingDate) }}</td>
+                                            <td>{{ $result->MartialStatus == 1 ? 'အိမ်ထောင်ရှိ' : 'အိမ်ထောင်မရှိ' }}</td>
+                                            <td>{{ $result->country?->CountryName }}</td>
+                                            <td>{{ $result->position?->PositionName }}</td>
+                                            <td>{{ $result->CurrentSalary }}{{ $result->currency_id == 1 ? '$' : 'MMK' }}
+                                            </td>
+                                            <td>{{ $result->LocalAddress }}</td>
+                                            <td>{{ $result->ForeignAddress }}</td>
+                                            <td> - </td>
+                                            <td>{{ formatDateMM($result->ApproveDate) }}</td>
+                                            <td>{{ $result->StayExtensionTime ? $result->stayExtensionTime : 0 }}</td>
+                                            <td>
+                                                @if ($result->MICPermitAttach)
+                                                    <a href="{{ route('file', $result->MICPermitAttach) }}" target="_blank"
+                                                        class="btn btn-primary ">View</a>
+                                                @else
+                                                    -
+                                                @endif
+                                            </td>
+                                            <td>
+                                                <a href="{{ route('file', $result->LabourPhotoAttach) }}" target="_blank"
+                                                    class="btn btn-primary ">View</a>
+                                            </td>
+                                            <td>
+                                                <a href="{{ route('file', $result->PassportCopyAttach) }}" target="_blank"
+                                                    class="btn btn-primary ">View</a>
+                                            </td>
+                                            <td>
+                                                <a href="{{ route('file', $result->PledgeAllegianceAttach) }}" target="_blank"
+                                                    class="btn btn-primary ">View</a></td>
+                                            <td>
+                                                -
+                                            </td>
+                                            <td>
+                                                @forelse ($result->other_attachment as $m)
+                                                    <a href="{{ route('file', $m->attachment) }}" target="_blank"
+                                                        class="btn btn-primary m-1"> {{ $m->title }} </a>
+                                                @empty
+                                                    -
+                                                @endforelse
+                                            </td>
+                                        </tr>
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
