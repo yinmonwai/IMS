@@ -167,6 +167,7 @@ use App\Models\FormRankManagement;
 use App\Models\IncomeTaxFreePeriod;
 use App\Models\ProfileAttatchment;
 use App\Models\ProfileConditionRemark;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
@@ -1206,8 +1207,7 @@ class AdminController extends Controller
             ->whereMonth($columnName,'=', $month)
         ;
     }
-    public function reportZeroQuery($startDate,$endDate,$country_id,$sector_id,$nationality_id,$zone_id,$businessType_id,$search){
-
+    public function reportZeroQuery($startDate,$endDate,$sector_id,$nationality_id,$businessType_id,$search){
         $companies = DB::table('application_detail_labours')
             ->join('application_heads', 'application_heads.id', 'application_detail_labours.applicationHead_id')
             ->join('profiles', 'application_heads.profile_id', 'profiles.id')
@@ -1230,7 +1230,7 @@ class AdminController extends Controller
                 'ba.name as businessType',
                 'pl.LandName',
                 'application_heads.ApprovedLetterNo',
-                'application_heads.ApprovedDate',
+                'application_heads.ApprovedDate AS approve_date',
                 'bs.name as sectorName',
                 // 'bz.name as businessZone',
                 'profiles.InvestmentType',
@@ -1254,10 +1254,10 @@ class AdminController extends Controller
                 'profiles.id AS profile_id',
             )
             ->when($startDate,function($q,$date){
-                $q->where('application_heads.ApprovedDate','>=',$date);
+                $q->where('application_heads.FirstApplyDate','>=',$date);
             })
             ->when($endDate,function($q,$date){
-                $q->where('application_heads.ApprovedDate','<=',$date);
+                $q->where('application_heads.FirstApplyDate','<=',$date);
             })
             ->when($search, function($q, $s) {
                 $q->where(function($query) use ($s) {
@@ -1268,9 +1268,9 @@ class AdminController extends Controller
                     ;
                 });
             })
-            ->when($country_id,function($q,$id){
-                $q->where('countries.id','=',$id);
-            })
+            // ->when($country_id,function($q,$id){
+            //     $q->where('countries.id','=',$id);
+            // })
             ->when($sector_id,function($q,$id){
                 $q->where('bs.id','=',$id);
             })
@@ -1285,8 +1285,8 @@ class AdminController extends Controller
             })
             ->whereNotIn('application_heads.status_id', [8, 9])
             ->distinct()
-            ->get()->unique('id');
-        // dd($companies);
+            ->get()->unique('id')->values();
+            Log::info($companies);
         $proposal_local_labours = [];
         $proposal_foreign_labours = [];
         $actual_local_labours = [];
@@ -1464,15 +1464,15 @@ class AdminController extends Controller
             $endDate = $request->toDate;
             $search = $request->search;
 
-            $country_id = $request->country_id;
+            // $country_id = $request->country_id;
             $sector_id = $request->sector_id;
             $nationality_id = $request->nationality_id;
-            $zone_id = $request->zone_id;
+            // $zone_id = $request->zone_id;
             $businessType_id = $request->businessType_id;
 
             // dd($request->all());
 
-            $data = $this->reportZeroQuery($startDate,$endDate,$country_id,$sector_id,$nationality_id,$zone_id,$businessType_id,$search);
+            $data = $this->reportZeroQuery($startDate,$endDate,$sector_id,$nationality_id,$businessType_id,$search);
 
             return response()->json([
                 'companies' => $data['companies'],

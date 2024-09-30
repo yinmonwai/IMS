@@ -34,14 +34,14 @@
                             <label class="w-5 m-2">To:</label>
                             <input type="date" class="form-control w-15" id="toDate" name="toDate" style="border-radius:7px;"/>
 
-                            <div class="w-20">
+                            {{-- <div class="w-20">
                                 <select name="country_id" id="country_id" class="form-select">
                                     <option value="">Select Country</option>
                                     @foreach ($countries as $country)
                                         <option value="{{ $country->id }}">{{ $country->CountryName }}</option>
                                     @endforeach
                                 </select>
-                            </div>
+                            </div> --}}
                             <div class="w-15">
                                 <select name="sector_id" id="sector_id" class="form-select">
                                     <option value="">Select Sector</option>
@@ -72,7 +72,7 @@
                                     <option value="">Select Zone</option>
                                 </select>
                             </div> --}}
-                            <div class="w-20 m-2">
+                            <div class="w-20 mt-2">
                                 <select name="businessType_id" id="businessType_id" class="form-select">
                                     <option value="">Select BusinessType</option>
                                     @foreach ($businessTypes as $businessType)
@@ -337,10 +337,10 @@
                     let fromDate = $('#fromDate').val();
                     let toDate = $('#toDate').val();
                     let search = $('#searchData').val();
-                    let country_id = $('#country_id').val();
+                    // let country_id = $('#country_id').val();
                     let sector_id = $('#sector_id').val();
                     let nationality_id = $('#nationality_id').val();
-                    let zone_id = $('#zone_id').val();
+                    // let zone_id = $('#zone_id').val();
                     let businessType_id = $('#businessType_id').val();
 
                     adminForeignLabourTable.clear().destroy();
@@ -354,7 +354,7 @@
                             {title: 'Business Sector'},
                             { title : 'Business Type' },
                             { title : 'Investment location' },
-                            { title : 'Business Zone' },
+                            // { title : 'Business Zone' },
                             { title : 'Form of Investment' },
                             { title : 'Labour Name' },
                             { title : 'Nationality' },
@@ -383,10 +383,10 @@
                             'year_month': year_month,
                             'fromDate' : fromDate,
                             'toDate' : toDate,
-                            'country_id': country_id,
+                            // 'country_id': country_id,
                             'sector_id': sector_id,
                             'nationality_id': nationality_id,
-                            'zone_id': zone_id,
+                            // 'zone_id': zone_id,
                             'businessType_id': businessType_id,
                             'search': search
                         },
@@ -407,15 +407,13 @@
                                     let investmentType = company.InvestmentType == 1 ? 'Wholly Myanmar Citizen Investment' :
                                         (company.InvestmentType == 2 ? 'Wholly Foreign Owned' :
                                         (company.InvestmentType == 3 ? 'Myanmar Citizen Investment' : 'Joint Venture'));
-
                                     body = `<tr>
                                         <td>${ ++index}</td>
                                         <td>${ company.companyname}</td>
-                                        <td>${ company.PermitNo} / ${company.PermitDate}</td>
+                                        <td>${ company.PermitNo} (${en2mm_date(company.PermitDate)})</td>
                                         <td>${ company.sectorName} </td>
                                         <td>${ company.businessType}</td>
                                         <td>${ company.LandName}</td>
-                                        <td>${ company.businessZone }</td>
                                         <td>${ investmentType }</td>
                                         <td>${ company.labourname}</td>
                                         <td>${ company.NationalityName}</td>
@@ -425,10 +423,10 @@
                                         <td> ${ year + month }</td>
 
                                         <td>${ education}</td>
-                                        <td>${ company.PassportExpireDate} အထိ</td>
-                                        <td>${ company.StayExpireDate} အထိ</td>
-                                        <td>${ company.ArrivalDate}</td>
-                                        <td>${ company.FirstApplyDate}</td>
+                                        <td>${ en2mm_date(company.PassportExpireDate)} အထိ</td>
+                                        <td>${ en2mm_date(company.StayExpireDate)} အထိ</td>
+                                        <td>${ en2mm_date(company.ArrivalDate)}</td>
+                                        <td>${ en2mm_date(company.FirstApplyDate)}</td>
                                         <td>${ res.proposal_local_labours[company.profile_id]}</td>
                                         <td>${ res.proposal_foreign_labours[company.profile_id]}</td>
                                         <td>${ res.actual_local_labours[company.profile_id]}</td>
@@ -611,10 +609,10 @@
             let fromDate = $('#fromDate').val();
             let toDate = $('#toDate').val();
             let search = $('#searchData').val();
-            let country_id = $('#country_id').val();
+            // let country_id = $('#country_id').val();
             let sector_id = $('#sector_id').val();
             let nationality_id = $('#nationality_id').val();
-            let zone_id = $('#zone_id').val();
+            // let zone_id = $('#zone_id').val();
             let businessType_id = $('#businessType_id').val();
 
             let inputData = {
@@ -623,10 +621,10 @@
                 'toDate' : toDate,
                 'search' : search,
                 'columns' : exportColumns,
-                'country_id' : country_id,
+                // 'country_id' : country_id,
                 'sector_id' : sector_id,
                 'nationality_id' : nationality_id,
-                'zone_id' : zone_id,
+                // 'zone_id' : zone_id,
                 'businessType_id' : businessType_id
             };
             $.ajax({

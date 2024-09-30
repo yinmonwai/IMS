@@ -14,6 +14,7 @@
 
     {{-- JS File to handle language change --}}
     {{-- load eagerly --}}
+    <script src="{{ mix('js/customJSFiles/util.js') }}"></script>
     <script src="{{ mix('js/customJSFiles/engMya.js') }}"></script>
     <link rel="stylesheet" href="{{ asset('css/lang.css') }}">
     <link rel="stylesheet" href="{{ asset('css/main.css') }}">
