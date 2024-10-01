@@ -117,18 +117,22 @@
                   </button>
                 </div>
             </div>
-            @php
-                $land_lease_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 28)->first();
-                $land_increase_decrease_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 43)->first();
-                $land_evidence_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 2)->first();
-            @endphp
+                @php
+                    $land_lease_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 28)->first();
+                    // $land_increase_decrease_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 43)->first();
+                    // $land_evidence_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 2)->first();
+                @endphp
                 <div class="row gap-2 mt-2" id="land_lease_agreement_attach">
                     <x-file class="col" :item="$files->pull('land_lease_agreement_attach')" />
                 </div>
                 @if ($land_lease_att)
                     <button class="btn btn-danger mt-2" id="land_lease_agreement_attach_del" type="button" onclick="delete_land_att({{auth()->user()->profile->id}}, 'land_lease_agreement_attach', 'land_lease_agreement_attach_del')">Delete</button>
                 @endif
-                <div class="row gap-2 mt-2" id="land_increase_decrease_approve_attach">
+                <div class="row gap-2 mt-2">
+                    <x-files class="col" :item="$files->pull('land_increase_decrease_approve_attach')" />
+                    <x-files class="col" :item="$files->pull('land_evidence_attach')" />
+                </div>
+                {{-- <div class="row gap-2 mt-2" id="land_increase_decrease_approve_attach">
                     <x-file class="col" :item="$files->pull('land_increase_decrease_approve_attach')" />
                 </div>
                 @if ($land_increase_decrease_att)
@@ -139,7 +143,7 @@
                 </div>
                 @if ($land_evidence_att)
                     <button class="btn btn-danger mt-2" id="land_evidence_attach_del" type="button" onclick="delete_land_att({{auth()->user()->profile->id}}, 'land_evidence_attach', 'land_evidence_attach_del')">Delete</button>
-                @endif
+                @endif --}}
             </div>
         </div>
     </div>
