@@ -117,7 +117,7 @@
                                 for="empPosition" class="mm mb-2 required"> ဝန်ထမ်းရာထူး </label>
                             <select required id="empPosition" class="form-control" name="position_id">
                                 <option value="">Choose</option>
-                                @foreach ($position as $p)
+                                @foreach ($f_positions as $p)
                                     <option value="{{ $p->id }}">{{ $p->PositionName }}</option>
                                 @endforeach
                             </select>

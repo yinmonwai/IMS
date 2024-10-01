@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Proposal;
 
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Proposal\Traits\Submit;
+use App\Models\Position;
 use App\Models\ProfileAttachDescription;
 use App\Models\ProfileAttatchment;
+use App\Models\ProposalEmployee;
 use App\Models\ProposalEmploymentPlan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -25,7 +27,11 @@ class LabourController extends Controller
 
     public function index()
     {
-        return view('proposal.labour-tab');
+        $position_ids = ProposalEmployee::where('user_id', auth()->user()->id)->where('labourType_id', 1)->pluck('position_id');
+        $f_positions = Position::whereIn('id', $position_ids)->get();
+        return view('proposal.labour-tab', [
+            'f_positions' => $f_positions,
+        ]);
     }
 
     public function save(Request $request)
