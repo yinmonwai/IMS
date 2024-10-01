@@ -115,12 +115,12 @@ trait ProfileValidator
                 'totalUSD',
                 'Approved Foreign Total does not match Foreign Capital Amount'
             )
-            ->addIf(
+            // ->addIf(
                 // 1 => Wholly Myanmar Citizen Investment
-                $profile->InvestmentType != 1 && ! $profile->proposal_inv_period()->count(),
-                'investment_period',
-                'Investment Period is required'
-            )->addIf(
+                // $profile->InvestmentType != 1 && ! $profile->proposal_inv_period()->count(),
+                // 'investment_period',
+                // 'Investment Period is required')
+            ->addIf(
                 $profile->machines()->where('IsTaxExempted', 1)->sum('ImportAmount') > $profile->machines()->where('IsTaxExempted', 1)->sum('TotalPrice'),
                 'imported_exempt_machine_total',
                 'Total Imported Exempt Machines Amount must be less than or equal to Total Exempt Machines Amount'

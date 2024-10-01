@@ -1573,9 +1573,22 @@
                 <x-file class="col" :item="$files->pull('commission_approve_attach')" />
             </div>
         </div>
-        <div class="row mt-2">
+        <div class="container mt-3" hidden id="investor_passport_copy_alert_div">
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                <strong id="del_investor_passport_copy_msg"></strong>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                </button>
+            </div>
+        </div>
+        @php
+            $investor_passport_copy = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 37)->first();
+        @endphp
+        <div class="row mt-2" id="investor_passport_copy">
             <x-file class="col" :item="$files->pull('investor_passport_copy')" />
         </div>
+        @if ($investor_passport_copy)
+            <button class="btn btn-danger mt-2" id="investor_passport_copy_attach_del" type="button" onclick="delete_investor_att({{auth()->user()->profile->id}}, 'investor_passport_copy', 'investor_passport_copy_attach_del')">Delete</button>
+        @endif
     </div>
 </div>
 @endsection
@@ -1585,6 +1598,27 @@
 @push('scripts')
 <script src="{{ mix('js/customJSFiles/profile/affiliateCompany.js') }}"></script>
 <script>
+    $.ajaxSetup({
+        headers: {
+        "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+        },
+    });
+    function delete_investor_att(id, attach, ele){
+        $.ajax({
+            method: 'DELETE',
+            url: 'investor_passport_copy_del/',
+            data: {profile_id : id, tag_name: attach},
+            success: function (res){
+                $('#investor_passport_copy_alert_div').removeAttr('hidden');
+                $('#del_investor_passport_copy_msg').html(res.message);
+                $(`#${ele}`).attr('hidden', true);
+                $(`#${attach}`).find('a').attr('hidden', true);
+            },
+            error: function(error){
+                console.log(error);
+            }
+        });
+    }
     $(document).ready(function() {
         let investor_type = "{{ $profile->main_investor_type }}";
             // console.log(investor_type);
@@ -1605,6 +1639,7 @@
                 $('#inv_individual').hide();
                 $('#inv_company').hide();
             }
+
             $('#investor_type').on('change', function() {
                 let inv_type = $(this).val();
                 let individual = document.querySelectorAll('#individual_field');
@@ -1946,7 +1981,6 @@
                     $('.current_ultimate_company_country').val(null).trigger('change');
                 }
             }).change();
-
         });
 </script>
 @endpush

@@ -84,19 +84,21 @@ Route::post('/apiFormShow', [App\Http\Controllers\PaymentController::class, 'api
 Route::middleware(['auth', 'approve'])->prefix('profile')->name('proposal.')->group(function () {
     Route::resource('/', Proposal\ProfileController::class)->only(['index', 'store']);
     Route::resource('investor', Proposal\InvestorController::class)->only(['index', 'store']);
+    Route::delete('investor_passport_copy_del', [Proposal\InvestorController::class, 'delete_attach'])->name('investor_passport_copy_del');
     Route::resource('business', Proposal\BusinessController::class)->only(['index', 'store']);
     Route::resource('location', Proposal\LocationController::class)->only(['index', 'store']);
     Route::delete('land_attach_del', [Proposal\LocationController::class, 'delete_attach'])->name('land_attach_del');
     Route::resource('capital', Proposal\CapitalController::class)->only(['index', 'store']);
     Route::delete('capital_attach_del/', [Proposal\CapitalController::class, 'delete_attaches'])->name('capital_attach_del');
     Route::resource('labour', Proposal\LabourController::class)->only(['index', 'store']);
+    Route::delete('labour_attach_del/', [Proposal\LabourController::class, 'delete_attaches'])->name('labour_attach_del');
     Route::resource('machine', Proposal\MachineController::class)->only(['index', 'store']);
     Route::delete('machine_attach_del', [Proposal\MachineController::class, 'delete_attach'])->name('machine_attach_del');
     Route::resource('raw', Proposal\RawController::class)->only(['index', 'store']);
     Route::delete('raw_attach_del', [Proposal\RawController::class, 'delete_attach'])->name('raw_attach_del');
     Route::resource('production', Proposal\ProductionController::class)->only(['index', 'store']);
     Route::resource('attachment', Proposal\AttachmentController::class)->only(['index', 'store']);
-    Route::delete('group_1_attach_del', [Proposal\AttachmentController::class, 'delete_attach'])->name('group_1_attach_del');
+    Route::delete('group_attach_del', [Proposal\AttachmentController::class, 'delete_attach'])->name('group_attach_del');
     Route::delete('invest_plan_del/{id}', [Proposal\CapitalController::class, 'delete_attach'])->name('invest_plan_del');
     Route::delete('production_attach_del', [Proposal\ProductionController::class, 'delete_attach'])->name('production_attach_del');
 });

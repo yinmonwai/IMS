@@ -327,10 +327,31 @@
             </table>
         </div>
     </div>
-
-    <div class="row mt-2">
+    <div class="modal fade" id="labourAlertModal" tabindex="-1" aria-labelledby="labourAlertModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="labourAlertModalLabel">Alert</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <strong id="del_labour_msg"></strong>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    @php
+        $employment_list_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 25)->first();
+    @endphp
+    <div class="row gap-2 mt-2" id="employment_list_attach">
         <x-file class="col" :item="$files->pull('employment_list_attach')" />
     </div>
+    @if ($employment_list_att)
+        <button class="btn btn-danger mt-2" id="employment_list_attach_del" type="button" onclick="delete_labour_att({{auth()->user()->profile->id}}, 'employment_list_attach', 'employment_list_attach_del')">Delete</button>
+    @endif
     <div class="row mt-2">
         <x-files class="col" :item="$files->pull('appointed_employment_list_attach')" />
         <x-files class="col" :item="$files->pull('increased_employment_list_attach')" />
@@ -344,6 +365,30 @@
 @push('scripts')
     <script src="{{ mix('js/customJSFiles/proposal/employee.js') }}"></script>
     <script src="{{ mix('js/customJSFiles/profile/AppointedList.js') }}"></script>
+    <script>
+        $.ajaxSetup({
+            headers: {
+                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+            },
+        });
+        function delete_labour_att(id, attach, ele) {
+            $.ajax({
+                method: 'DELETE',
+                url: 'labour_attach_del/',
+                data: { profile_id: id, tag_name: attach },
+                success: function (res) {
+                    $('#del_labour_msg').html(res.message);
+                    var labourAlertModal = new bootstrap.Modal(document.getElementById('labourAlertModal'));
+                    labourAlertModal.show();
+                    $(`#${ele}`).attr('hidden', true);
+                    $(`#${attach}`).find('a').attr('hidden', true);
+                },
+                error: function (error) {
+                    console.log(error);
+                }
+            });
+        }
+    </script>
     <script async>
         /**
          * Appointed Labour's MIC Approve Date From To Base on Work Permit

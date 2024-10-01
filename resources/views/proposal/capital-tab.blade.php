@@ -547,11 +547,21 @@
 
                                 </tbody>
                             </table>
-                            <div class="container mt-3" hidden id="capital_alert_div">
-                                <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                                  <strong id="del_capital_msg"></strong>
-                                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
-                                  </button>
+                            <!-- Modal -->
+                            <div class="modal fade" id="capitalAlertModal" tabindex="-1" aria-labelledby="capitalAlertModalLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="capitalAlertModalLabel">Alert</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <strong id="del_capital_msg"></strong>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             @php
@@ -732,7 +742,15 @@
 
                 </tbody>
             </table>
-            <x-file class="col mb-3" :item="$files->pull('reinvest_permission_attach')"/>
+            @php
+                $reinvest_permission_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 41)->first();
+            @endphp
+            <div class="row gap-2 mt-2" id="reinvest_permission_attach">
+                <x-file class="col" :item="$files->pull('reinvest_permission_attach')" />
+            </div>
+            @if ($reinvest_permission_att)
+                <button class="btn btn-danger mt-2" id="reinvest_permission_attach_del" type="button" onclick="delete_capital_att({{auth()->user()->profile->id}}, 'reinvest_permission_attach', 'reinvest_permission_attach_del')">Delete</button>
+            @endif
         </div>
         {{-- Tranfer Currency --}}
         <div>
@@ -793,11 +811,25 @@
 
                 </tbody>
             </table>
-            <x-file class="col mb-3" :item="$files->pull('transferred_foreign_currency_permission_attach')"/>
+            @php
+                $transferred_foreign_currency_permission_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 42)->first();
+                $investment_plan_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 3)->first();
+            @endphp
+            <div class="row gap-2 mt-2" id="transferred_foreign_currency_permission_attach">
+                <x-file class="col" :item="$files->pull('transferred_foreign_currency_permission_attach')" />
+            </div>
+            @if ($transferred_foreign_currency_permission_att)
+                <button class="btn btn-danger mt-2" id="transferred_foreign_currency_permission_attach_del" type="button" onclick="delete_capital_att({{auth()->user()->profile->id}}, 'transferred_foreign_currency_permission_attach', 'transferred_foreign_currency_permission_attach_del')">Delete</button>
+            @endif
         </div>
 
         <div class="mt-2">
-            <x-file class="col" :item="$files->pull('investment_plan_attach')" />
+            <div class="row gap-2 mt-2" id="investment_plan_attach">
+                <x-file class="col" :item="$files->pull('investment_plan_attach')" />
+            </div>
+            @if ($transferred_foreign_currency_permission_att)
+                <button class="btn btn-danger mt-2" id="investment_plan_attach_del" type="button" onclick="delete_capital_att({{auth()->user()->profile->id}}, 'investment_plan_attach', 'investment_plan_attach_del')">Delete</button>
+            @endif
                 <div class="mt-2 mb-2">
                     <p class="text-danger">
                         <span class="en">Do you have Revised Investment Plan approved by MIC?</span>
@@ -1033,21 +1065,23 @@
             });
         });
 
-        function delete_capital_att(id, attach, ele){
+        function delete_capital_att(id, attach, ele) {
             $.ajax({
                 method: 'DELETE',
                 url: 'capital_attach_del/',
-                data: {profile_id : id, tag_name: attach},
-                success: function (res){
-                    $('#capital_alert_div').removeAttr('hidden');
+                data: { profile_id: id, tag_name: attach },
+                success: function (res) {
                     $('#del_capital_msg').html(res.message);
+                    var capitalAlertModal = new bootstrap.Modal(document.getElementById('capitalAlertModal'));
+                    capitalAlertModal.show();
                     $(`#${ele}`).attr('hidden', true);
                     $(`#${attach}`).find('a').attr('hidden', true);
                 },
-                error: function(error){
+                error: function (error) {
                     console.log(error);
                 }
             });
         }
+
     </script>
 @endpush
