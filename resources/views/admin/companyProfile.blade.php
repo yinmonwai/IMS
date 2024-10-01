@@ -3120,7 +3120,7 @@
                                             <td>{{ formatDateMM($result->DateOfBirth) }}</td>
                                             <td>{{ $result->gender == 1 ? 'ကျား' : 'မ' }}</td>
                                             <td>{{ $result->nationality?->NationalityName }}</td>
-                                            <td>{{ ($result->working_year ? $result->working_year . ' နှစ် ' : '').($result->working_month ? $result->working_month.' လ ' : '') }}</td>
+                                            <td>{{ $result->application_head->stay_extension ? $result->application_head->stay_extension->StayExtensionMM : '' }}</td>
                                             <td>{{ formatDateMM($result->StartWorkingDate) }}</td>
                                             <td>{{ formatDateMM($result->EndWorkingDate) }}</td>
                                             <td>{{ $result->MartialStatus == 1 ? 'အိမ်ထောင်ရှိ' : 'အိမ်ထောင်မရှိ' }}</td>

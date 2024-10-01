@@ -187,14 +187,35 @@ class AdminController extends Controller
         return DB::table('application_types')
                 ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
                 ->where('application_heads.status_id', $status)
-                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                // ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+                    return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+                })
                 ->count();
     }
 
     public function notificationCount(){
         $section = collect(Auth::user()->sections);
         $admin_id = Auth::user()->id;
-        $all_cases = ApplicationHead::whereNotNull('status_id')->where('permitType_id', Auth::user()->permitType_id)->count();
+        $all_cases = DB::table('application_heads')
+                    ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+                    ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+                    ->join('sections', 'application_types.section_id', '=', 'sections.id')
+                    ->join('status', 'application_heads.status_id', '=', 'status.id')
+                    ->leftjoin('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
+                    ->leftjoin('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
+                    ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
+                    ->whereNotNull('application_heads.status_id')
+                    // ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                    ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+                        return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+                    })->count();
+        // $all_cases = ApplicationHead::whereNotNull('status_id')
+        //             ->where('permitType_id', Auth::user()->permitType_id)
+        //             ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+        //                 return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+        //             })
+        //             ->count();
         if (Auth::user()->sections->isEmpty()) {
             $newcase = ApplicationHead::where('status_id', 1)->count();
             $assign = ApplicationHead::where('status_id', 2)->count();
@@ -230,13 +251,19 @@ class AdminController extends Controller
             $assign1 = DB::table('application_types')
                 ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
                 ->where('application_heads.status_id', 2)
-                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                // ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+                    return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+                })
                 ->where('application_heads.caseOfficer_id', '=', $admin_id)
                 ->whereIn('application_types.section_id', $section->pluck('id')->all())->count();
             $assign2 = DB::table('application_types')
                 ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
                 ->where('application_heads.status_id', 2)
-                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                // ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+                    return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+                })
                 ->where('application_heads.caseAssignOfficer_id', '=', $admin_id)
                 ->whereIn('application_types.section_id', $section->pluck('id')->all())->count();
 
@@ -245,7 +272,10 @@ class AdminController extends Controller
             $inbox1 = DB::table('remarks')
                 ->join('application_heads', 'remarks.applicationHead_id', '=', 'application_heads.id')
                 ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
-                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                // ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+                    return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+                })
                 ->where([
                     ['remarks.toAdmin_id', '=', $admin_id],
                     ['application_heads.status_id', '>=', 3],
@@ -257,7 +287,10 @@ class AdminController extends Controller
             $inbox2 = DB::table('application_heads')
                 ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
                 ->where('application_heads.status_id', '=', 10)
-                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                // ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+                    return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+                })
                 ->where('application_heads.caseOfficer_id', '=', $admin_id)
                 ->whereIn('application_types.section_id', $section->pluck('id')->all())->count();
 
@@ -266,7 +299,10 @@ class AdminController extends Controller
             $outbox = DB::table('application_heads')
                 ->join('remarks', 'application_heads.id', '=', 'remarks.applicationHead_id')
                 ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
-                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                // ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+                    return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+                })
                 ->where([
                     ['remarks.fromAdmin_id', '=', $admin_id],
                     ['application_heads.status_id', '>=', 3],
@@ -441,7 +477,12 @@ class AdminController extends Controller
                     ->join('status', 'application_heads.status_id', '=', 'status.id')
                     ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name')
                     ->where('application_heads.status_id', 1)
-                    ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                    // ->when(auth()->user()->permitType_id == 1 || auth()->user()->permitType_id == 2, function($q){
+                    //     return $q->whereIn('application_heads.permitType_id', [1, 2, 16, 13]);
+                    // })
+                    ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+                        return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+                    });
 
                 // AD, DD, SO, DSO with section
                 if (! Auth::user()->sections->isEmpty()) {
@@ -449,7 +490,7 @@ class AdminController extends Controller
                 }
 
                 $application_heads = $heads->orderBy('created_at', 'desc')
-                    ->paginate(20);
+                    ->get();
             }
             return view('admin.showApplication', compact('application_heads', 'id'));
         }
@@ -465,7 +506,10 @@ class AdminController extends Controller
                 ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
                 ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
                 ->where('application_heads.status_id', '=', 2)
-                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                // ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+                    return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+                })
                 ->where('application_heads.caseOfficer_id', '=', $admin_id);
 
             // AD, DD, SO, DSO with section
@@ -487,7 +531,10 @@ class AdminController extends Controller
                 ->join('admins as a2', 'application_heads.caseOfficer_id', '=', 'a2.id')
                 ->join('admins as a3', 'application_heads.caseAssignOfficer_id', '=', 'a3.id')
                 ->select('remarks.*', 'a1.UserName', 'a2.UserName as caseofficer', 'a3.UserName as caseAssignOfficer', 'profiles.CompanyName', 'application_heads.ReferenceID', 'application_heads.FirstApplyDate', 'status.name', 'application_heads.subject', 'sections.SectionName', 'application_heads.id', 'application_heads.applicationType_id')
-                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                // ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+                    return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+                })
                 ->where([
                     ['remarks.toAdmin_id', '=', $admin_id],
                     ['application_heads.status_id', '>=', 3],
@@ -514,7 +561,10 @@ class AdminController extends Controller
                 ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
                 ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
                 ->where('application_heads.status_id', '=', 10)
-                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                // ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+                    return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+                })
                 ->where('application_heads.caseOfficer_id', '=', $admin_id);
 
             // AD, DD, SO, DSO with section
@@ -539,7 +589,10 @@ class AdminController extends Controller
                 ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
                 ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
                 ->select('application_heads.*', 'profiles.CompanyName', 'status.name', 'sections.SectionName', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
-                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                // ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+                    return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+                })
                 ->where([
                     ['remarks.fromAdmin_id', '=', $admin_id],
                     ['application_heads.status_id', '>=', 3],
@@ -553,7 +606,7 @@ class AdminController extends Controller
 
             $application_heads = $heads->distinct()
                 ->orderby('created_at', 'desc')
-                ->paginate(20);
+                ->get();
 
             return view('admin.showApplication', compact('application_heads', 'id'));
         }
@@ -569,7 +622,10 @@ class AdminController extends Controller
                 ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
                 ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
                 ->where('application_heads.status_id', '=', 3)
-                ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                // ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+                    return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+                });
 
             // AD, DD, SO, DSO with section
             if (! Auth::user()->sections->isEmpty()) {
@@ -577,7 +633,7 @@ class AdminController extends Controller
             }
 
             $application_heads = $heads->orderBy('created_at', 'desc')
-                ->paginate(20);
+                ->get();
 
             return view('admin.showApplication', compact('application_heads', 'id'));
         }
@@ -593,7 +649,10 @@ class AdminController extends Controller
                 ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
                 ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
                 ->where('application_heads.status_id', '=', 8)
-                ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                // ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+                    return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+                });
 
             // AD, DD, SO, DSO with section
             if (! Auth::user()->sections->isEmpty()) {
@@ -601,7 +660,7 @@ class AdminController extends Controller
             }
 
             $application_heads = $heads->orderBy('created_at', 'desc')
-                ->paginate(20);
+                ->get();
 
             return view('admin.showApplication', compact('application_heads', 'id'));
         }
@@ -617,7 +676,10 @@ class AdminController extends Controller
                 ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
                 ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
                 ->where('application_heads.status_id', '=', 9)
-                ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                // ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+                    return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+                });
 
             // AD, DD, SO, DSO with section
             if (! Auth::user()->sections->isEmpty()) {
@@ -625,7 +687,7 @@ class AdminController extends Controller
             }
 
             $application_heads = $heads->orderBy('created_at', 'desc')
-                ->paginate(20);
+                ->get();
 
             return view('admin.showApplication', compact('application_heads', 'id'));
         }
@@ -643,7 +705,10 @@ class AdminController extends Controller
                 ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
                 ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
                 ->where('application_heads.status_id', '=', 7)
-                ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                // ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+                    return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+                });
 
             // AD, DD, SO, DSO with section
             if (! Auth::user()->sections->isEmpty()) {
@@ -651,7 +716,7 @@ class AdminController extends Controller
             }
 
             $application_heads = $heads->orderBy('created_at', 'desc')
-                ->paginate(20);
+                ->get();
 
             return view('admin.showApplication', compact('application_heads', 'id'));
         }
@@ -668,14 +733,17 @@ class AdminController extends Controller
                 ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
                 ->where('application_heads.status_id', '=', 11)
                 ->orWhere('application_heads.status_id', '=', 12)
-                ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                // ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+                    return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+                });
 
             if (! Auth::user()->sections->isEmpty()) {
                 $heads->whereIn('application_heads.section_id', $section->pluck('id')->all());
             }
 
             $application_heads = $heads->orderBy('created_at', 'desc')
-                ->paginate(20);
+                ->get();
 
             return view('admin.showApplication', compact('application_heads', 'id'));
         }
@@ -690,7 +758,10 @@ class AdminController extends Controller
             ->leftjoin('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
             ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
             ->whereNotNull('application_heads.status_id')
-            ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+            // ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+            ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+                return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+            });
 
             // AD, DD, SO, DSO with section
             if (! Auth::user()->sections->isEmpty()) {
@@ -698,7 +769,7 @@ class AdminController extends Controller
             }
 
             $application_heads = $heads->orderBy('created_at', 'desc')
-                ->paginate(20);
+                ->get();
 
             return view('admin.showApplication', compact('application_heads', 'id'));
         }
@@ -753,7 +824,10 @@ class AdminController extends Controller
                 ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
                 ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
                 ->where('application_heads.status_id', '=', 2)
-                ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                // ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+                    return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+                });
                 // ->where('application_heads.caseOfficer_id', '=', $admin_id);
         if($id == 1){
             return $heads->where('application_heads.caseAssignOfficer_id', '=', $admin_id);

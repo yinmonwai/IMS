@@ -114,12 +114,12 @@
                 <div class="row">
                     <!-- <div class="col-md-2">
                       </div> -->
-                    <div class="col-md-12">
+                    {{-- <div class="col-md-12">
                         <p style="display:inline-block;">ရည် ညွှန်း ချက်။</p>
 
                         <p style="display:inline-block;margin-left:40px;">ကုမ္ပဏီ၏ <span class="finalApplyDate"></span>
                             ရက်စွဲပါစာ {{ $application_head->ReferenceID }}</p>
-                    </div>
+                    </div> --}}
                 </div>
 
                 <p style="display: inline-block;">၁။</p>
