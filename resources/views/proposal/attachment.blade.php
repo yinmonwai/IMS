@@ -84,6 +84,7 @@
         </div>
     </div>
     @php
+        $group_0_attachments = [];
         if (admin() == null) {
             $group_0_attachments = [
                 "permit_attach" => App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 1)->first(),
@@ -130,7 +131,10 @@
     @endphp
     <div class="container my-5">
         @php
-            $permit_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 1)->first();
+            $permit_att = null;
+            if (admin() == null) {
+                $permit_att = App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 1)->first();
+            }
         @endphp
         <div class="row gap-2 mt-2 profile-attach" id="permit_attach">
             <x-file class="col" :item="$files->pull('permit_attach')" />
@@ -158,6 +162,7 @@
 
         <div class="mt-5">
             @php
+                $group_1_attachments = [];
                 if (admin() == null) {
                     $group_1_attachments = [
                         'land_lease_agreement_attach' => App\Models\ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 28)->first(),
