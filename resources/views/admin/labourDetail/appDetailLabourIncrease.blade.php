@@ -345,12 +345,12 @@
                     </div>
                 </div>
                 <div class="row mt-3">
-                    <div class="d-flex mt-2" style="width: 95%; margin-left: auto;">
+                    {{-- <div class="d-flex mt-2" style="width: 95%; margin-left: auto;">
                         <span class="me-2">(ဂ)</span>
                         <p class="me-2 d-inline">တင်ပြလာသော ဝန်ထမ်းအရေအတွက်တိုးမြှင့်ခွင့်ကို
                             ဆန့်ကျင်ဘက်သတင်းစောင့်ကြည့်လေ့လာရေး အဖွဲ့မှ စီစစ်ပြီးဖြစ်ပါကြောင်းနှင့်
                             ပြည်ထောင်စုဝန်ကြီးရုံးသို့ စိစစ်တင်ပြခဲ့ရာ ဆက်လက်ဆောင်ရွက်ရန် မှတ်ချက်ပြုထားပါသည်။</p>
-                    </div>
+                    </div> --}}
                 </div>
                 <div class="mt-4" style="width: full; margin-left: auto;">
                     @foreach ($custom_remarks as $custom_remark)

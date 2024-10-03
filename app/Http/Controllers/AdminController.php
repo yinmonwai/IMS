@@ -206,16 +206,12 @@ class AdminController extends Controller
                     ->leftjoin('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
                     ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
                     ->whereNotNull('application_heads.status_id')
-                    // ->where('application_heads.permitType_id', Auth::user()->permitType_id);
                     ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
                         return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+                    })
+                    ->when(auth()->user()->permitType_id == 1 || auth()->user()->permitType_id == 2, function($q){
+                        return $q->whereIn('application_heads.permitType_id', [1, 2]);
                     })->count();
-        // $all_cases = ApplicationHead::whereNotNull('status_id')
-        //             ->where('permitType_id', Auth::user()->permitType_id)
-        //             ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
-        //                 return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
-        //             })
-        //             ->count();
         if (Auth::user()->sections->isEmpty()) {
             $newcase = ApplicationHead::where('status_id', 1)->count();
             $assign = ApplicationHead::where('status_id', 2)->count();
