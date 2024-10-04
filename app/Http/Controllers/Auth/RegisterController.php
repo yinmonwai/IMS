@@ -169,7 +169,7 @@ class RegisterController extends Controller
             }
         }
 
-        // Mail::to($user_data['email'])->cc($user_data['secondary_email'])->send(new RegisterMail($user_data));
+        Mail::to($user_data['email'])->cc($user_data['secondary_email'])->send(new RegisterMail($user_data));
         return $user;
     }
 }
