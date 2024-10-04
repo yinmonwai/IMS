@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class RegisterController extends Controller
 {
@@ -105,7 +106,12 @@ class RegisterController extends Controller
         return Validator::make($data, [
             'registration_no' => ['required'],
             'permit_type' => ['required'],
-            'permit_no' => ['required', 'unique:users,permit_no'],
+            'permit_no' => [
+                                'required',
+                                Rule::unique('users')->where(function ($query) {
+                                    return $query->where('permit_type', request('permit_type'));
+                                }),
+                            ],
             'company_name' => ['required'],
             'name' => ['required', 'string', 'max:255'],
             'phone' => ['required', 'regex:/^([0-9\s\-\+\(\)]*)$/', 'min:6'],
@@ -163,7 +169,7 @@ class RegisterController extends Controller
             }
         }
 
-        Mail::to($user_data['email'])->cc($user_data['secondary_email'])->send(new RegisterMail($user_data));
+        // Mail::to($user_data['email'])->cc($user_data['secondary_email'])->send(new RegisterMail($user_data));
         return $user;
     }
 }
