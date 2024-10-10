@@ -514,7 +514,7 @@ class AdminController extends Controller
             }
 
             $app_head_assign = $heads->orderBy('created_at', 'desc')
-                ->paginate(20);
+                ->get();
             //dd($app_head_assign);
 
             $heads = DB::table('remarks')
@@ -545,7 +545,7 @@ class AdminController extends Controller
             }
 
             $app_head_inprocess = $heads->orderBy('created_at', 'desc')
-                ->paginate(20);
+                ->get();
             //dd($app_head_inprocess);
 
             $heads = DB::table('application_heads')
@@ -569,7 +569,7 @@ class AdminController extends Controller
             }
 
             $app_head_reapply = $heads->orderBy('created_at', 'desc')
-                ->paginate(20);
+                ->get();
 
             return view('admin.showApplication', compact('app_head_assign', 'app_head_inprocess', 'app_head_reapply', 'id'));
         }
