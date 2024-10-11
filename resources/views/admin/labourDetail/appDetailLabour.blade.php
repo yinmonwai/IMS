@@ -355,8 +355,14 @@
                                             <td class="foreignProposal"></td>
                                             <td class="foreignIncrease"></td>
                                             <td class="foreignTotal"></td>
-                                            <td> <a href="" class="foreignAppointed" data-bs-toggle="modal"
-                                                    data-bs-target="#modal-appointed"></a></td>
+                                            <td>
+                                                @if ($application_head->status_id == 9)
+                                                    <span class="foreignAppointed"></span>
+                                                @else
+                                                    <a href="" class="foreignAppointed" data-bs-toggle="modal"
+                                                    data-bs-target="#modal-appointed"></a>
+                                                @endif
+                                            </td>
                                             <td class="foreignAppointedLeft"></td>
                                             <td class='foreignRatio'></td>
                                         </tr>
@@ -366,8 +372,13 @@
                                             <td class="localProposal"></td>
                                             <td class="localIncrease"></td>
                                             <td class="localTotal"></td>
-                                            <td><a href="" class="localAppointed" data-bs-toggle="modal"
-                                                    data-bs-target="#local-modal-appointed"></a></td>
+                                            <td>
+                                                @if ($application_head->status_id == 9)
+                                                    <span class="localAppointed"></span>
+                                                @else
+                                                    <a href="" class="localAppointed" data-bs-toggle="modal"
+                                                    data-bs-target="#local-modal-appointed"></a>
+                                                @endif
                                             <td class="localAppointedLeft"></td>
                                             <td class="localRatio"></td>
                                         </tr>
@@ -1467,45 +1478,61 @@
 
     <script>
         $(document).ready(function() {
-            let finishLabour = {{ $finishLabour }};
-            let permitList = {{ $permitList }};
-            let total = finishLabour + permitList;
-            let forRatio = ((finishLabour / total) * 100).toFixed(0);
-            let localRatio = ((permitList / total) * 100).toFixed(0);
-            localRatio = myanmarNumToWord.convertToBurmeseNumber(localRatio) + '%';
-            forRatio = myanmarNumToWord.convertToBurmeseNumber(forRatio) + '%';
+            let application_head_id = {{ $application_head->status_id }};
 
-
-            let totalForeignInc = {{ $totalForeignInc }};
+            //increase labour apphead
+            let inc_local_approved = {{ $application_head->inc_local_approved ?? 0 }};
+            let inc_foreign_approved = {{ $application_head->inc_foreign_approved ?? 0 }};
+            //increase labour
             let localIncrease = {{ $totalLocalInc }};
+            let totalForeignInc = {{ $totalForeignInc }};
 
-            if (localIncrease == 0) {
-                $('.localIncrease').text('-');
-            } else {
-                $('.localIncrease').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalLocalInc }}) + ' ဦး');
+            //appointed labour apphead
+            let appointed_local_approved = {{ $application_head->appointed_local_approved ?? 0 }};
+            let appointed_foreign_approved = {{ $application_head->appointed_foreign_approved ?? 0 }};
+            //appointed labour
+            let finishLabour = {{ $finishLabour }}; //foreign
+            let permitList = {{ $permitList }}; //local
 
-            }
-            if (totalForeignInc == 0) {
-                $('.foreignIncrease').text('-');
-            } else {
-                $('.foreignIncrease').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalForeignInc }}) +
-                    ' ဦး');
-            }
-
+            //proposal
             $('.foreignProposal').text(myanmarNumToWord.convertToBurmeseNumber({{ $proposalForeign }}) + ' ဦး');
-            $('.foreignTotal').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalForeign }}) + ' ဦး');
-            $('.foreignAppointed').text(myanmarNumToWord.convertToBurmeseNumber({{ $finishLabour }}) + ' ဦး ');
-            $('.foreignAppointedLeft').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalForeign }} -
-                {{ $finishLabour }}) + ' ဦး');
-            $('.foreignRatio').text(myanmarNumToWord.convertToBurmeseNumber(forRatio));
-
             $('.localProposal').text(myanmarNumToWord.convertToBurmeseNumber({{ $proposalLocal }}) + ' ဦး');
 
-            $('.localTotal').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalLocal }}) + ' ဦး');
-            $('.localAppointed').text(myanmarNumToWord.convertToBurmeseNumber({{ $permitList }}) + ' ဦး ');
-            $('.localAppointedLeft').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalLocal }} -
-                {{ $permitList }}) + ' ဦး');
-            $('.localRatio').text(myanmarNumToWord.convertToBurmeseNumber(localRatio));
+            if (application_head_id == 9 && (inc_local_approved || inc_foreign_approved || appointed_local_approved || appointed_foreign_approved)) {
+                let total_apphead = appointed_local_approved + appointed_foreign_approved;
+                let apphead_foreign_ratio = ((appointed_foreign_approved / total_apphead) * 100).toFixed(0);
+                let apphead_local_ratio = ((appointed_local_approved / total_apphead) * 100).toFixed(0);
+                apphead_foreign_ratio = myanmarNumToWord.convertToBurmeseNumber(apphead_foreign_ratio) + '%';
+                apphead_local_ratio = myanmarNumToWord.convertToBurmeseNumber(apphead_local_ratio) + '%';
+                $('.foreignIncrease').text(myanmarNumToWord.convertToBurmeseNumber(inc_foreign_approved == 0 ? '-' : inc_foreign_approved + ' ဦး'));
+                $('.localIncrease').text(myanmarNumToWord.convertToBurmeseNumber(inc_local_approved == 0 ? '-' : inc_local_approved + ' ဦး'));
+                $('.foreignTotal').text(myanmarNumToWord.convertToBurmeseNumber({{ $proposalForeign }} + inc_foreign_approved) + ' ဦး');
+                $('.foreignAppointed').text(myanmarNumToWord.convertToBurmeseNumber(appointed_foreign_approved) + ' ဦး');
+                $('.foreignAppointedLeft').text(myanmarNumToWord.convertToBurmeseNumber(({{ $proposalForeign }} + inc_foreign_approved) - appointed_foreign_approved) + ' ဦး');
+                $('.foreignRatio').text(myanmarNumToWord.convertToBurmeseNumber(apphead_foreign_ratio));
+                $('.localTotal').text(myanmarNumToWord.convertToBurmeseNumber({{ $proposalLocal }} + inc_local_approved) + ' ဦး');
+                $('.localAppointed').text(myanmarNumToWord.convertToBurmeseNumber(appointed_local_approved) + ' ဦး');
+                $('.localAppointedLeft').text(myanmarNumToWord.convertToBurmeseNumber(({{ $proposalLocal }} + inc_local_approved) - appointed_local_approved) + ' ဦး');
+                $('.localRatio').text(myanmarNumToWord.convertToBurmeseNumber(apphead_local_ratio));
+            } else {
+                let total = finishLabour + permitList;
+                let forRatio = ((finishLabour / total) * 100).toFixed(0);
+                let localRatio = ((permitList / total) * 100).toFixed(0);
+                localRatio = myanmarNumToWord.convertToBurmeseNumber(localRatio) + '%';
+                forRatio = myanmarNumToWord.convertToBurmeseNumber(forRatio) + '%';
+                $('.foreignIncrease').text(myanmarNumToWord.convertToBurmeseNumber(totalForeignInc == 0 ? '-' : totalForeignInc + ' ဦး'));
+                $('.localIncrease').text(myanmarNumToWord.convertToBurmeseNumber(localIncrease == 0 ? '-' : localIncrease + ' ဦး'));
+                $('.foreignTotal').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalForeign }}) + ' ဦး');
+                $('.foreignAppointed').text(myanmarNumToWord.convertToBurmeseNumber({{ $finishLabour }}) + ' ဦး');
+                $('.foreignAppointedLeft').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalForeign }} -
+                    {{ $finishLabour }}) + ' ဦး');
+                $('.foreignRatio').text(myanmarNumToWord.convertToBurmeseNumber(forRatio));
+                $('.localTotal').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalLocal }}) + ' ဦး');
+                $('.localAppointed').text(myanmarNumToWord.convertToBurmeseNumber({{ $permitList }}) + ' ဦး ');
+                $('.localAppointedLeft').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalLocal }} -
+                    {{ $permitList }}) + ' ဦး');
+                $('.localRatio').text(myanmarNumToWord.convertToBurmeseNumber(localRatio));
+            }
         });
     </script>
     <script>

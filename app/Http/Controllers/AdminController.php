@@ -2050,6 +2050,17 @@ class AdminController extends Controller
         $incomeTaxFreePeriods = IncomeTaxFreePeriod::all();
         $BO16_application_head_ids = ApplicationHead::where('profile_id', $request->id)->where('applicationType_id', 1)->where('section_id', 2)->where('status_id', 9)->pluck('id');
         $BO16_approved_labours =ApplicationDetailLabour::whereIn('applicationHead_id', $BO16_application_head_ids)->get();
+        $BO16_approved_labours_count = ApplicationDetailLabour::whereIn('applicationHead_id', $BO16_application_head_ids)
+                                        ->where('ResignStatus', 'no')
+                                        ->select('position_id', DB::raw('count(*) as total'))
+                                        ->groupBy('position_id')
+                                        ->get();
+        $appointedEmployeeCount = AppointedLabourOpening::where('profile_id', $profile->id)
+                                    ->where('finish', 'no')
+                                    ->where('ResignStatus', 'yes')
+                                    ->select('position_id', DB::raw('count(*) as total'))
+                                    ->groupBy('position_id')
+                                    ->get();
         //assignAdmins
         $admins = Admin::where('rank_id', '>', 1)->where('rank_id', '<', 6)->where('permitType_id', Auth::user()->permitType_id)->get();
 
@@ -2062,6 +2073,8 @@ class AdminController extends Controller
         ]);
 
         return view('admin.companyProfile', compact(
+            'appointedEmployeeCount',
+            'BO16_approved_labours_count',
             'BO16_approved_labours',
             'profile',
             'companyType',
@@ -2424,7 +2437,9 @@ class AdminController extends Controller
             ->select(DB::raw('count(*) as qty'))
             ->where('appHead.user_id', $application_head->user_id)
             ->where('appHead.status_id', 9)
+            ->where('appHead.id', '!=', $id)
             ->where('appLabour.ResignStatus', 'no')
+            ->where('appHead.applicationType_id', 1)
             ->first();
 
         $appointedLabour = AppointedLabourOpening::where('user_id', $application_head->user_id)
@@ -2479,8 +2494,8 @@ class AdminController extends Controller
             ->where('appHead.profile_id', $application_head->profile_id)
             ->where('appHead.status_id', 9)
             ->where('appLabour.ResignStatus', 'no')
+            ->where('appHead.id', '!=', $id)
             ->get();
-
         $proposalLocalAppointed = ProposalEmployee::where('profile_id', $application_head->profile_id)
             ->where('labourType_id', 2)->get();
         // dd($proposalLocalAppointed);
@@ -3750,11 +3765,45 @@ class AdminController extends Controller
         $application_head = ApplicationHead::find($id);
         $user_id = $application_head->user_id;
         $profile_id = $application_head->profile_id;
-        // dd($application_head);
+
         // apply labour
         if ($application_head->applicationType_id == 1) {
+            $detailLabour = DB::table('application_heads as appHead')
+                ->join('application_detail_labours as appLabour', 'appHead.id', '=', 'appLabour.applicationHead_id')
+                ->select(DB::raw('count(*) as qty'))
+                ->where('appHead.user_id', $user_id)
+                ->where('appHead.id', '!=', $id)
+                ->where('appHead.applicationType_id', 1)
+                ->where('appLabour.ResignStatus', 'no')
+                ->first();
+
+            $appointedLabour = AppointedLabourOpening::where('user_id', $application_head->user_id)
+                ->where('finish', 'no')
+                ->where('ResignStatus', 'no')->count();
+
+            $finishLabour = 0;
+            if ($detailLabour || $appointedLabour) {
+                $finishLabour = $detailLabour->qty + $appointedLabour;
+            }
+            $foreign = LabourIncreaseOpening::Labouropening($application_head->profile_id, 1);
+            $local = LabourIncreaseOpening::Labouropening($application_head->profile_id, 2);
+            //application_heads application_detail_labour_increases and labour id=1
+            $labourIncreaseForeign = ApplicationHead::PreviousLabourIncrease($id, $application_head->user_id, 1);
+            //application_heads and  application_detail_labour_increases and labour id=2
+            $labourIncreaseLocal = ApplicationHead::PreviousLabourIncrease($id, $application_head->user_id, 2);
+            $totalLocalInc = $local + $labourIncreaseLocal;
+            $totalForeignInc = $foreign + $labourIncreaseForeign;
+
+            $localProposal = ProposalEmployee::ProposalLabour($application_head->profile_id)->where('labourType_id', 2)->first();
+            $permitList = $localProposal == null ? 0 : $localProposal->list;
             $stayExtension = $request->stay_extension;
-            $application_head->update(['stayExtension_id' => $stayExtension]);
+            $application_head->update([
+                'stayExtension_id' => $stayExtension,
+                'appointed_foreign_approved' => $finishLabour,
+                'inc_foreign_approved' => $totalForeignInc,
+                'appointed_local_approved' => $permitList,
+                'inc_local_approved' => $totalLocalInc,
+            ]);
         }
 
         // increase labour

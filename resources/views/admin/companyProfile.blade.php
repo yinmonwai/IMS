@@ -2827,39 +2827,45 @@
                                                             @foreach ($localEmp as $local)
                                                                 @foreach ($foreignIncrease as $foreignInc)
                                                                     @foreach ($localIncrease as $localInc)
-                                                                        @if (
-                                                                            $local->position_id == $foreign->position_id &&
-                                                                                $local->position_id == $localInc->position_id &&
-                                                                                $local->position_id == $foreignInc->position_id)
-                                                                            <tr>
-                                                                                <td>{{ $i++ }}</td>
-                                                                                <td>{{ $foreign->position?->PositionName }}
-                                                                                </td>
-                                                                                <td colspan="1">
-                                                                                    {{ $local->quantity }}</td>
-                                                                                <td colspan="1">
-                                                                                    {{ $local->PermittedList }}</td>
-                                                                                <td colspan="1">
-                                                                                    {{ $localInc->quantity }}</td>
-                                                                                <td colspan="1">
-                                                                                    {{ $foreign->quantity }}</td>
-                                                                                <td colspan="1">
-                                                                                    {{ $foreign->PermittedList }}</td>
-                                                                                <td colspan="1">
-                                                                                    {{ $foreignInc->quantity }}</td>
-                                                                            </tr>
-                                                                            @php
-                                                                                $mmTotal += intval($local->quantity);
-                                                                                $mmSalary += intval($local->amount);
-                                                                                $mmPermit += intval($local->PermittedList);
-                                                                                $mmIncrease += intval($localInc->quantity);
+                                                                        @foreach ($BO16_approved_labours_count as $approve)
+                                                                            @foreach ($appointedEmployeeCount as $appointed)
+                                                                                @if (
+                                                                                        $local->position_id == $foreign->position_id &&
+                                                                                        $local->position_id == $localInc->position_id &&
+                                                                                        $approve->position_id == $foreign->position_id &&
+                                                                                        $appointed->position_id == $foreign->position_id &&
+                                                                                        $local->position_id == $foreignInc->position_id)
+                                                                                    <tr>
+                                                                                        <td>{{ $i++ }}</td>
+                                                                                        <td>{{ $foreign->position?->PositionName }}
+                                                                                        </td>
+                                                                                        <td colspan="1">
+                                                                                            {{ $local->quantity }}</td>
+                                                                                        <td colspan="1">
+                                                                                            {{ $local->PermittedList }}</td>
+                                                                                        <td colspan="1">
+                                                                                            {{ $localInc->quantity }}</td>
+                                                                                        <td colspan="1">
+                                                                                            {{ $foreign->quantity }}</td>
+                                                                                        <td colspan="1">
+                                                                                            {{ ($foreign->PermittedList + $approve->total) - $appointed->total }}</td>
+                                                                                        <td colspan="1">
+                                                                                            {{ $foreignInc->quantity }}</td>
+                                                                                    </tr>
+                                                                                    @php
+                                                                                        $mmTotal += intval($local->quantity);
+                                                                                        $mmSalary += intval($local->amount);
+                                                                                        $mmPermit += intval($local->PermittedList);
+                                                                                        $mmIncrease += intval($localInc->quantity);
 
-                                                                                $forTotal += intval($foreign->quantity);
-                                                                                $forSalary += intval($foreign->amount);
-                                                                                $forPermit += intval($foreign->PermittedList);
-                                                                                $forIncrease += intval($foreignInc->quantity);
-                                                                            @endphp
-                                                                        @endif
+                                                                                        $forTotal += intval($foreign->quantity);
+                                                                                        $forSalary += intval($foreign->amount);
+                                                                                        $forPermit += intval(($foreign->PermittedList + $approve->total) - $appointed->total);
+                                                                                        $forIncrease += intval($foreignInc->quantity);
+                                                                                    @endphp
+                                                                                @endif
+                                                                            @endforeach
+                                                                        @endforeach
                                                                     @endforeach
                                                                 @endforeach
                                                             @endforeach
