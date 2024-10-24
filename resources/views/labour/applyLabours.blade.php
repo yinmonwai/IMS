@@ -122,7 +122,7 @@
             <a href="{{ route('quarterlyReportList') }}">here</a>
         </label> --}}
     </div>
-    <div class="text-center mt-3  {{ $totalProposal != $totalNow ? 'd-none' : '' }}">
+    <div class="text-center mt-3  {{ $totalProposal > $totalNow ? 'd-none' : '' }}">
         <label
             class="text-danger">မူလအဆိုပြုချက်တွင်ဖော်ပြထားသောလူအရေအတွက်ကျော်လွန်၍မရပါ။ထက်မံလျှောက်ထားလိုပါကလူအရေအတွက်တိုးမြှင့်ပြီးမှသာပြန်လည်လျှောက်ထားပါရန်။</label>
     </div>
@@ -143,7 +143,7 @@
 
         {{-- Backend Modify - * Add url to to employee form --}}
         <a href="{{ route('applyNewLabours') }}"
-            class="btn btn-outline-green {{ $totalProposal == $totalNow ? 'd-none' : '' }}">Create New Form</a>
+            class="btn btn-outline-green {{ $totalProposal <= $totalNow ? 'd-none' : '' }}">Create New Form</a>
     </div>
     <div id="data-table-section" class="mx-auto my-5" style="width: 80%; max-width:1200px;">
         @if ($errors->any())
