@@ -96,7 +96,7 @@ class LabourApplicationController extends Controller
         $detailLabourDraft = ApplicationDetailLabourDraft::where('user_id', Auth::user()->id)
             ->count();
         $appointedLabour = AppointedLabourOpening::where('user_id', Auth::user()->id)
-            ->where('finish', 'yes')
+            // ->where('finish', 'yes')
             ->where('ResignStatus', 'no')->count();
         if ($foreign != null) {
             $foreign = $foreign->qty;
