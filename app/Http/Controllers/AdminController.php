@@ -757,6 +757,9 @@ class AdminController extends Controller
             // ->where('application_heads.permitType_id', Auth::user()->permitType_id);
             ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
                 return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+            })
+            ->when(auth()->user()->permitType_id == 1 || auth()->user()->permitType_id == 2, function($q){
+                return $q->whereIn('application_heads.permitType_id', [1, 2]);
             });
 
             // AD, DD, SO, DSO with section
