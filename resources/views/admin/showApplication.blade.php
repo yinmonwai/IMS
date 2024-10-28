@@ -80,6 +80,45 @@
                     </div>
             </form>
         @endif
+        @if ($id == 8)
+            <form action="{{route('filingHistorySearch')}}" method="post" enctype="multipart/form-data">
+                @csrf
+                <div class="form-group row">
+                    <div class="col-9" class="text-right">
+                        <div class="d-flex flex-row bd-highlight mb-3">
+                            <div class="p-2 bd-highlight">
+                                <select class="form-select w-80" id="select_status" name="status">
+                                    <option value="all" {{ $status == 'all' ? 'selected' : '' }}>All</option>
+                                    @foreach ($status_lists as $list)
+                                        <option value="{{ $list->id }}" {{ $status == $list->id ? 'selected' : '' }}>{{ $list->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="p-2 bd-highlight mt-2">
+                                <label for="">Start Date</label>
+                            </div>
+                            <div class="p-2 bd-highlight">
+                                <input type="date" class="form-control" id="first_apply_start" name="startDate"
+                                value="{{ $startDate ?? ''}}"/>
+                            </div>
+                            <div class="p-2 bd-highlight mt-2"><label for="">End Date</label></div>
+                            <div class="p-2 bd-highlight">
+                                <input type="date" class="form-control" id="first_apply_end" name="endDate"
+                                value="{{ $endDate ?? ''}}"/>
+                            </div>
+                            <div class="col-md mt-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fa fa-solid fa-search"></i> Search
+                                </button>
+                            </div>
+                            <div class="col-md mt-2">
+                                <button id="filingHistoryExcelReport" type="button" class="btn btn-success"><i class="fa fa-solid fa-download"></i>  Export Excel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        @endif
         <table class="table w-100 table-bordered text-center" id="admin">
             @if ($id == 10)
                 <ul class="nav nav-pills mb-2">
@@ -873,7 +912,42 @@
             }
             $('#admin').DataTable();
 
+            //filing history excel report
+            $(document).on('click','#filingHistoryExcelReport', function(e){
+                e.preventDefault();
+                let data = null;
+                let startDate = $('#first_apply_start').val();
+                let endDate = $('#first_apply_end').val();
+                let status = $('#select_status').val();
+
+                data = {
+                    'start_date': startDate,
+                    'end_date': endDate,
+                    'status': status,
+                };
+
+                $.ajax({
+                    method: 'GET',
+                    url: route('filing_history_export'),
+                    data: data,
+                    xhrFields: {
+                        responseType: 'blob'
+                    },
+                    success: function (blob) {
+                        var url = URL.createObjectURL(blob);
+                        var a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'filing-history-report.xlsx';
+                        a.style.display = 'none';
+                        document.body.appendChild(a);
+                        a.click();
+                        URL.revokeObjectURL(url);
+                        document.body.removeChild(a);
+                    },
+                });
+            });
         });
+
         document.addEventListener('DOMContentLoaded', function () {
             const selectElement = document.getElementById('selectedAssign');
             const noDataHTML = '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';

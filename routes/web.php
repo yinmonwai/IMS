@@ -1310,6 +1310,7 @@ Route::get('/user_status/{status}', [AdminController::class, 'user_status'])->na
 Route::post('/userStatusSearch', [AdminController::class, 'userStatusSearch'])->name('userStatusSearch');
 
 Route::get('/filingHistoryProfile', [App\Http\Controllers\AdminController::class, 'filingHistory'])->name('filingHistoryProfile');
-
+Route::post('/filingHistorySearch', [AdminController::class, 'filingHistorySearch'])->name('filingHistorySearch');
+Route::get('/filing_history_export', [AdminController::class, 'filing_history_export'])->name('filing_history_export');
 // Route::get('/deleteProfileAtt/{id}', [ProfileController::class, 'deleteProfileAtt'])->name('deleteProfileAtt');
 env('DEV') && Route::prefix('dev')->group(fn () => require __DIR__.'/dev.php');

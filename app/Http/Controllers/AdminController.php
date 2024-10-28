@@ -120,6 +120,7 @@ use RealRashid\SweetAlert\Facades\Alert;
 use App\Exports\AdminForeignLabourExport;
 use App\Exports\AdminProfileReport;
 use App\Exports\AdminResignReport;
+use App\Exports\FilingHistoryExport;
 use App\Mail\ApproveMail;
 use App\Mail\RejectMail;
 use App\Models\AppDetailAnnualRawBalance;
@@ -167,6 +168,7 @@ use App\Models\FormRankManagement;
 use App\Models\IncomeTaxFreePeriod;
 use App\Models\ProfileAttatchment;
 use App\Models\ProfileConditionRemark;
+use App\Models\Status;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
@@ -745,6 +747,9 @@ class AdminController extends Controller
         }
         //filing history
         elseif($id == 8){
+            $status = 'all';
+            $startDate = null;
+            $endDate = null;
             $heads = DB::table('application_heads')
             ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
             ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
@@ -769,8 +774,8 @@ class AdminController extends Controller
 
             $application_heads = $heads->orderBy('created_at', 'desc')
                 ->get();
-
-            return view('admin.showApplication', compact('application_heads', 'id'));
+            $status_lists = DB::table('status')->whereIn('id', [1, 2, 3, 6, 7, 8, 9, 10])->get();
+            return view('admin.showApplication', compact('application_heads', 'id', 'status', 'startDate', 'endDate', 'status_lists'));
         }
         //report
         elseif ($id == 9) {
@@ -8091,6 +8096,59 @@ class AdminController extends Controller
             $users = User::where('approve', false)->orderBy('created_at','desc')->get();
         }
         return view('admin.showApplication', compact('users', 'id', 'approved_users', 'registered_users', 'status'));
+    }
+
+    public function filingHistorySearch(Request $request){
+        $id = 8;
+        $section = collect(Auth::user()->sections);
+        $startDate = request()->startDate;
+        $endDate = request()->endDate;
+        $status = $request->status;
+        $status_lists = DB::table('status')->whereIn('id', [1, 2, 3, 6, 7, 8, 9, 10])->get();
+
+        $heads = DB::table('application_heads')
+        ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+        ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+        ->join('sections', 'application_types.section_id', '=', 'sections.id')
+        ->join('status', 'application_heads.status_id', '=', 'status.id')
+        ->leftjoin('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
+        ->leftjoin('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
+        ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
+        ->whereNotNull('application_heads.status_id')
+        // ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+        ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+            return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+        })
+        ->when(auth()->user()->permitType_id == 1 || auth()->user()->permitType_id == 2, function($q){
+            return $q->whereIn('application_heads.permitType_id', [1, 2]);
+        })
+        ->when($status != 'all' && $status != null, function($q) use($status){
+            return $q->where('application_heads.status_id', $status);
+        })
+        ->when($startDate, function($q) use($startDate){
+            $q->where('FirstApplyDate', '>=', $startDate);
+        })
+        ->when($endDate, function($q) use($endDate){
+            $q->where('FirstApplyDate', '<=', $endDate);
+        });
+
+        // AD, DD, SO, DSO with section
+        if (! Auth::user()->sections->isEmpty()) {
+            $heads->whereIn('application_heads.section_id', $section->pluck('id')->all());
+        }
+
+        $application_heads = $heads->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('admin.showApplication',compact('status_lists', 'startDate', 'endDate', 'id', 'status', 'application_heads'));
+    }
+
+    public function filing_history_export(Request $request){
+        $startDate = $request->start_date;
+        $endDate = $request->end_date;
+        $status = $request->status;
+
+        return Excel::download(new FilingHistoryExport($startDate, $endDate, $status), 'admin-filing-history.xlsx');
     }
 
     public function userStatusSearch(Request $request){
