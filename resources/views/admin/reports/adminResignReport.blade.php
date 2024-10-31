@@ -79,10 +79,18 @@
                             $startDate = Carbon\Carbon::parse($resign->StartWorkingDate);
                             $endDate = Carbon\Carbon::parse($resign->EndWorkingDate);
                             $diff = $startDate->diff($endDate);
-                            $diffString = ($diff->y ? $diff->y .' နှစ် ' : '') . ($diff->m ? $diff->m .' လ ' : '') . ($diff->d ? $diff->d .' ရက် ' : '');
+
+                            // Adjust month count if days are near a full month
+                            $months = $diff->m;
+                            if ($diff->d >= 27) {
+                                $months += 1;
+                            }
+
+                            $diffString = ($diff->y ? $diff->y .' နှစ် ' : '') . ($months ? $months .' လ ' : '') . ($diff->d < 27 ? $diff->d .' ရက် ' : '');
                         @endphp
                         {{ $diffString }}
                     </td>
+
                     <td>{{ $resign->approvedLetterNo }} , {{ en2mm(Carbon\Carbon::parse($resign->approvedDate)->format('d-m-y')) }}</td>
                     <td>{{ $resign->StayExtensionTime? $resign->StayExtensionTime : '-'}}</td>
                     <td>{{ en2mm(Carbon\Carbon::parse($resign->stayExpireDate)->format('d-m-y')) }}</td>
