@@ -404,7 +404,7 @@
                                     class="btn btn-outline-green">View</a>
                             </div>
                             <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
-                                <p><span class="en">Company Extract Attachment</span><span class="mm">ကုမ္ပဏီ အချက်အလက် အကျဉ်းချုပ်</span></p>
+                                <p><span class="en">Extract Form</span><span class="mm">Extract Form</span></p>
                                 <a href="{{ route('file', $labourDetail?->CompanyExtractAttach) }}"
                                     class="btn btn-outline-green">View</a>
                             </div>

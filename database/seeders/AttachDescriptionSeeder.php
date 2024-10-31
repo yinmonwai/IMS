@@ -180,8 +180,8 @@ class AttachDescriptionSeeder extends Seeder
                 'group' => '1',
                 'tag_name' => 'transfer_agreement_attach',
             ], [
-                'name' => 'Company Extract',
-                'nameMM' => 'ကုမ္ပဏီ အချက်အလက် အကျဉ်းချုပ်',
+                'name' => 'Extract Form',
+                'nameMM' => 'Extract Form',
                 'group' => '0',
                 'tag_name' => 'company_extract_attach',
             ], [
