@@ -51,13 +51,13 @@
     <div class="row mt-2" id="raw_list_attach">
         <x-file class="col" :item="$files->pull('raw_list_attach')" />
     </div>
-    @if ($raw_list_att)
+    @if ($raw_list_att && !$profile->freezed)
         <button class="btn btn-danger mt-2" id="raw_list_attach_del" type="button" onclick="delete_raw_att({{auth()->user()->profile->id}}, 'raw_list_attach', 'raw_list_attach_del')">Delete</button>
     @endif
     <div class="row mt-2" id="balance_raw_list_attach">
         <x-file class="col" :item="$files->pull('balance_raw_list_attach')" />
     </div>
-    @if ($balance_raw_list_att)
+    @if ($balance_raw_list_att && !$profile->freezed)
         <button class="btn btn-danger mt-2" id="balance_raw_list_attach_del" type="button" onclick="delete_raw_att({{auth()->user()->profile->id}}, 'balance_raw_list_attach', 'balance_raw_list_attach_del')">Delete</button>
     @endif
 </div>

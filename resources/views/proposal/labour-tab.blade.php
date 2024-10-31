@@ -349,7 +349,7 @@
     <div class="row gap-2 mt-2" id="employment_list_attach">
         <x-file class="col" :item="$files->pull('employment_list_attach')" />
     </div>
-    @if ($employment_list_att)
+    @if ($employment_list_att && !$profile->freezed)
         <button class="btn btn-danger mt-2" id="employment_list_attach_del" type="button" onclick="delete_labour_att({{auth()->user()->profile->id}}, 'employment_list_attach', 'employment_list_attach_del')">Delete</button>
     @endif
     <div class="row mt-2">

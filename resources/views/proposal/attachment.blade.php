@@ -139,14 +139,14 @@
         <div class="row gap-2 mt-2 profile-attach" id="permit_attach">
             <x-file class="col" :item="$files->pull('permit_attach')" />
         </div>
-        @if ($permit_att)
+        @if ($permit_att && !$profile->freezed)
             <button class="btn btn-danger" id="permit_attach_del" type="button" :requiredClass="'required'" onclick="delete_group_attach({{auth()->user()->profile->id}}, 'permit_attach', 'permit_attach_del')">Delete</button>
         @endif
         @foreach ($files->where('group', 0) as $item)
             <div class="row gap-2 mt-2" id="{{$item->tag_name}}">
                 <x-file :item="$item" />
             </div>
-            @if (isset($group_0_attachments[$item->tag_name]))
+            @if (isset($group_0_attachments[$item->tag_name]) && !$profile->freezed)
                 <button class="btn btn-danger mt-2" type="button" id="{{$item->tag_name}}_del"
                     onclick="delete_group_attach({{ auth()->user()->profile->id }}, '{{ $item->tag_name }}', '{{ $item->tag_name }}_del')">
                     Delete
@@ -189,7 +189,7 @@
                     <div class="row gap-2 mt-2" id="{{$item->tag_name}}">
                         <x-file :item="$item" />
                     </div>
-                    @if (isset($group_1_attachments[$item->tag_name]))
+                    @if (isset($group_1_attachments[$item->tag_name]) && !$profile->freezed)
                         <button class="btn btn-danger mt-2" type="button" id="{{$item->tag_name}}_del"
                             onclick="delete_group_attach({{ auth()->user()->profile->id }}, '{{ $item->tag_name }}', '{{ $item->tag_name }}_del')">
                             Delete

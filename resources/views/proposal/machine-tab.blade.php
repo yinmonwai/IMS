@@ -109,13 +109,13 @@
     <div class="row mt-2" id="machinery_list_attach">
         <x-file class="col" :item="$files->pull('machinery_list_attach')" />
     </div>
-    @if ($machinery_list_att)
+    @if ($machinery_list_att && !$profile->freezed)
         <button class="btn btn-danger mt-2" id="machinery_list_attach_del" type="button" onclick="delete_machine_att({{auth()->user()->profile->id}}, 'machinery_list_attach', 'machinery_list_attach_del')">Delete</button>
     @endif
     <div class="row mt-2" id="balance_machinery_list_attach">
         <x-file class="col" :item="$files->pull('balance_machinery_list_attach')" />
     </div>
-    @if ($balance_machinery_list_att)
+    @if ($balance_machinery_list_att && !$profile->freezed)
         <button class="btn btn-danger mt-2" id="balance_machinery_list_attach_del" type="button" onclick="delete_machine_att({{auth()->user()->profile->id}}, 'balance_machinery_list_attach', 'balance_machinery_list_attach_del')">Delete</button>
     @endif
     <br>
@@ -128,13 +128,13 @@
     <div class="row mt-2" id="construction_list_attach">
         <x-file class="col" :item="$files->pull('construction_list_attach')" />
     </div>
-    @if ($construction_list_att)
+    @if ($construction_list_att && !$profile->freezed)
         <button class="btn btn-danger mt-2" id="construction_list_attach_del" type="button" onclick="delete_machine_att({{auth()->user()->profile->id}}, 'construction_list_attach', 'construction_list_attach_del')">Delete</button>
     @endif
     <div class="row mt-2" id="balance_construction_list_attach">
         <x-file class="col" :item="$files->pull('balance_construction_list_attach')" />
     </div>
-    @if ($balance_construction_list_att)
+    @if ($balance_construction_list_att && !$profile->freezed)
         <button class="btn btn-danger mt-2" id="balance_construction_list_attach_del" type="button" onclick="delete_machine_att({{auth()->user()->profile->id}}, 'balance_construction_list_attach', 'balance_construction_list_attach_del')">Delete</button>
     @endif
 </div>

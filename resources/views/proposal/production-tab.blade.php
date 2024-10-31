@@ -1100,14 +1100,14 @@
             <div class="row mt-2" id="production_list_attach">
                 <x-file class="col" :item="$files->pull('production_list_attach')" />
             </div>
-            @if ($prod_list_att)
+            @if ($prod_list_att && !$profile->freezed)
                 <button class="btn btn-danger mt-2" id="production_list_attach_del" type="button" onclick="delete_prod_serv_attach({{auth()->user()->profile->id}}, 'production_list_attach', 'production_list_attach_del')">Delete</button>
             @endif
 
             <div class="row mt-2" id="service_list_attach">
                 <x-file class="col" :item="$files->pull('service_list_attach')" />
             </div>
-            @if ($serv_list_att)
+            @if ($serv_list_att && !$profile->freezed)
                 <button class="btn btn-danger mt-2" id="service_list_attach_del" type="button" onclick="delete_prod_serv_attach({{auth()->user()->profile->id}}, 'service_list_attach', 'service_list_attach_del')" >Delete</button>
             @endif
         </div>

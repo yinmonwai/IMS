@@ -125,7 +125,7 @@
                 <div class="row gap-2 mt-2" id="land_lease_agreement_attach">
                     <x-file class="col" :item="$files->pull('land_lease_agreement_attach')" />
                 </div>
-                @if ($land_lease_att)
+                @if ($land_lease_att && !$profile->freezed)
                     <button class="btn btn-danger mt-2" id="land_lease_agreement_attach_del" type="button" onclick="delete_land_att({{auth()->user()->profile->id}}, 'land_lease_agreement_attach', 'land_lease_agreement_attach_del')">Delete</button>
                 @endif
                 <div class="row gap-2 mt-2">

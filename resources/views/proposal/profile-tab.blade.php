@@ -1570,7 +1570,28 @@
                 </div>
             </div>
             <div class="row mt-2">
-                <x-file class="col" :item="$files->pull('commission_approve_attach')" />
+                @php
+                    $item = $files->pull('commission_approve_attach');
+                    $file ??= $attach($item?->tag_name);
+                    $parts = ['file', $item->tag_name];
+                    $file && array_push($parts, $file->id);
+                    $input_id = implode('_', $parts);
+                    $name = $item->tag_name . ($file?->id ? "[$file->id]" : '');
+                @endphp
+                <div class="col">
+                    <label for="{{ $input_id }}" class="form-label">
+                        <span class="mm">ရင်းနှီးမြှုပ်နှံသူ အမည်ပြောင်းခွင့်ပြုစာ</span>
+                        <span class="en">Investor Name change approve letter</span>
+                    </label>
+                    <div class="d-flex gap-2">
+                        @unless($profile->freezed)
+                            <input type="hidden" name="{{ $item->tag_name }}_id[]" value="{{ $file?->id }}" />
+                            <input id="{{ $input_id }}" type="file" accept="application/pdf" class="form-control"
+                                name="{{ $item->tag_name }}[]">
+                        @endunless
+                        <x-attach :file="$file" />
+                    </div>
+                </div>
             </div>
         </div>
         <div class="container mt-3" hidden id="investor_passport_copy_alert_div">
@@ -1586,7 +1607,7 @@
         <div class="row mt-2" id="investor_passport_copy">
             <x-file class="col" :item="$files->pull('investor_passport_copy')" />
         </div>
-        @if ($investor_passport_copy)
+        @if ($investor_passport_copy && !$profile->freezed)
             <button class="btn btn-danger mt-2" id="investor_passport_copy_attach_del" type="button" onclick="delete_investor_att({{auth()->user()->profile->id}}, 'investor_passport_copy', 'investor_passport_copy_attach_del')">Delete</button>
         @endif
     </div>
