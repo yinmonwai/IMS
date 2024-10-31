@@ -32,7 +32,7 @@
                     <p class="col-6"><span class="en">Passport No</span><span
                             class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</span></p>
                     {{-- Backend Modify - * Add Employee Passport No. --}}
-                    <p class="col-6 text-center">{{ $appointLabourOpening->PassportName }}3</p>
+                    <p class="col-6 text-center">{{ $appointLabourOpening->PassportNo }}</p>
                 </div>
                 <div class="row">
                     <p class="col-6"><span class="en">Position</span><span class="mm">ရာထူး</span></p>
