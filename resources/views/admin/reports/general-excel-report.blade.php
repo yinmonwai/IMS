@@ -8,7 +8,7 @@
                         <th>ကုမ္ပဏီအမည်</th>
                     @endif
                     @if ($header == '2')
-                         <th>ခွင့်ပြုမိန့်/အတည်ပြုမိန့်အမှတ်နှင့် ရက်စွဲ</th>  
+                        <th>ခွင့်ပြုမိန့်/အတည်ပြုမိန့်အမှတ်နှင့် ရက်စွဲ</th>
                     @endif
                     @if ($header == '3')
                         <th>လုပ်ငန်းအမျိုးအစား</th>
@@ -36,7 +36,7 @@
                     @endif
                      @if ($header == '11')
                         <th>ကော်မရှင်ခွင့်ပြုစာအမှတ်နှင့် ရက်စွဲ</th>
-                    @endif 
+                    @endif
 
                     @if ($header == '12')
                         <th>ပညာရေး</th>
@@ -65,6 +65,9 @@
                     @if ($header == '20')
                         <th>ခန့်ထားပြီးစာရင်း (ပြည်ပ)</th>
                     @endif
+                    @if ($header == '21')
+                        <th>လက်ခံသည့်နေ့</th>
+                    @endif
                 @endforeach
             </tr>
         </thead>
@@ -77,24 +80,21 @@
                         <td>{{ $row->companyname }}</td>
                     @endif
                     {{-- @if ($header == '2')
-                         
+
                         <td>{{ $row->PermitNo }} / {{ \Carbon\Carbon::parse($row->PermitDate)->format('d-m-Y') }}</td>
 
                     @endif --}}
                     @if ($header == '2')
                         <td>
-                            {{ en2mm($row->PermitNo) }} 
-                            
+                            {{ en2mm($row->PermitNo) }}
+
                             {{$row->PermitDate ? '( '.en2mm(DateTime::createFromFormat('Y-m-d',  $row->PermitDate)->format('d-m-Y')).')' : ''}}
 
-                        </td> 
-@endif
+                        </td>
+                    @endif
                     @if ($header == '3')
                     <td>{{ $row->businessType }},
-                            {{ $row->BusinessTypeDes }} 
-                    </td>
-                    @endif
-                    @if ($header == '4')
+                            {{ $row->BusinessTypeDes }}
                         <td>{{ $row->LandName }}</td>
                     @endif
                     @if ($header == '5')
@@ -119,7 +119,7 @@
                         </td>
                     @endif
                     @if ($header == '11')
-                        <td>{{ $row->ApprovedLetterNo }} / {{ \Carbon\Carbon::parse($row->ApprovedDate)->format('d-m-y') }}</td>
+                        <td>{{ $row->ApprovedLetterNo }} / {{ \Carbon\Carbon::parse($row->approve_date)->format('d-m-y') }}</td>
                     @endif
                     @if ($header == '12')
                         <td>
@@ -153,6 +153,9 @@
                     @endif
                     @if ($header == '20')
                         <td>{{ $data['actual_foreign_labours'][$row->profile_id]}}</td>
+                    @endif
+                    @if ($header == '21')
+                        <td>{{ $row->approve_date ? \Carbon\Carbon::parse($row->approve_date)->format('d-m-y') : '-' }}</td>
                     @endif
                 @endforeach
             </tr>

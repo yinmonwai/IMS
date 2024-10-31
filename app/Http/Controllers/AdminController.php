@@ -859,7 +859,6 @@ class AdminController extends Controller
             $proposal_foreign_labours = $data['proposal_foreign_labours'];
             $actual_local_labours = $data['actual_local_labours'];
             $actual_foreign_labours = $data['actual_foreign_labours'];
-
             return view('admin.adminForeignLabourReport', compact('companies', 'i', 'proposal_local_labours',
                 'proposal_foreign_labours', 'actual_local_labours', 'actual_foreign_labours', 'key','countries','nationalities',
                 'businessTypes','sectors','regions'
@@ -1047,7 +1046,6 @@ class AdminController extends Controller
         return response()->json(['data' => $profiles]);
     }
 
-
     public function exportReport($key, Request $request){
         if($key == 1){
             $report_no = $request->report_no;
@@ -1060,6 +1058,8 @@ class AdminController extends Controller
 
                 $startDate = $request->fromDate;
                 $endDate = $request->toDate;
+                $approveStartDate = $request->approveFromDate;
+                $approveEndDate = $request->approveToDate;
                 $search = $request->search;
 
                 $country_id = $request->country_id;
@@ -1072,7 +1072,7 @@ class AdminController extends Controller
                 $month = '';
                 $columns = $request->columns;
                 // dd($columns);
-                $data = $this->reportZeroQuery($startDate,$endDate,$country_id,$sector_id,$nationality_id,$zone_id,$businessType_id,$search);
+                $data = $this->reportZeroQuery($startDate,$endDate,$country_id,$sector_id,$nationality_id,$zone_id,$businessType_id,$search, $approveStartDate, $approveEndDate);
                 return Excel::download(new AdminForeignLabourExport($year,$month,$report_no,$data,$columns),'admin-foreign-labour.xlsx');
             }
             if($report_no == 1){
@@ -1285,7 +1285,7 @@ class AdminController extends Controller
             ->whereMonth($columnName,'=', $month)
         ;
     }
-    public function reportZeroQuery($startDate,$endDate,$sector_id,$nationality_id,$businessType_id,$search){
+    public function reportZeroQuery($startDate,$endDate,$sector_id,$nationality_id,$businessType_id,$search,$approveStartDate, $approveEndDate){
         $companies = DB::table('application_detail_labours')
             ->join('application_heads', 'application_heads.id', 'application_detail_labours.applicationHead_id')
             ->join('profiles', 'application_heads.profile_id', 'profiles.id')
@@ -1337,6 +1337,12 @@ class AdminController extends Controller
             ->when($endDate,function($q,$date){
                 $q->where('application_heads.FirstApplyDate','<=',$date);
             })
+            ->when($approveStartDate,function($q,$date){
+                $q->where('application_heads.ApprovedDate','>=',$date);
+            })
+            ->when($approveEndDate,function($q,$date){
+                $q->where('application_heads.ApprovedDate','<=',$date);
+            })
             ->when($search, function($q, $s) {
                 $q->where(function($query) use ($s) {
                     $query->where('profiles.companyname', 'like', '%' . $s . '%')
@@ -1361,10 +1367,10 @@ class AdminController extends Controller
             ->when($businessType_id, function($q,$id){
                 $q->where('ba.id','=',$id);
             })
-            ->whereNotIn('application_heads.status_id', [8, 9])
+            ->whereNotIn('application_heads.status_id', [8])
             ->distinct()
             ->get()->unique('id')->values();
-            Log::info($companies);
+
         $proposal_local_labours = [];
         $proposal_foreign_labours = [];
         $actual_local_labours = [];
@@ -1540,8 +1546,11 @@ class AdminController extends Controller
 
             $startDate = $request->fromDate;
             $endDate = $request->toDate;
-            $search = $request->search;
 
+            $approveStartDate = $request->approveFromDate;
+            $approveEndDate = $request->approveToDate;
+
+            $search = $request->search;
             // $country_id = $request->country_id;
             $sector_id = $request->sector_id;
             $nationality_id = $request->nationality_id;
@@ -1550,7 +1559,7 @@ class AdminController extends Controller
 
             // dd($request->all());
 
-            $data = $this->reportZeroQuery($startDate,$endDate,$sector_id,$nationality_id,$businessType_id,$search);
+            $data = $this->reportZeroQuery($startDate,$endDate,$sector_id,$nationality_id,$businessType_id,$search, $approveStartDate, $approveEndDate);
 
             return response()->json([
                 'companies' => $data['companies'],

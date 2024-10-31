@@ -29,9 +29,9 @@
                     </div>
                     <div class="col-sm-10">
                         <div class="row" id="defaultLayout" style="background-color: white;">
-                            <label class="w-5 m-2">From:</label>
+                            <label class="w-10 m-2">Apply From:</label>
                             <input type="date" class="form-control w-15" id="fromDate" name="fromDate" style="border-radius:7px;"/>
-                            <label class="w-5 m-2">To:</label>
+                            <label class="w-10 m-2">Apply To:</label>
                             <input type="date" class="form-control w-15" id="toDate" name="toDate" style="border-radius:7px;"/>
 
                             {{-- <div class="w-20">
@@ -81,6 +81,11 @@
                                 </select>
                             </div>
 
+                            <label class="w-10 m-2">Approve From:</label>
+                            <input type="date" class="form-control w-15" id="approveFromDate" name="approveFromDate" style="border-radius:7px;"/>
+                            <label class="w-10 m-2">Approve To:</label>
+                            <input type="date" class="form-control w-15" id="approveToDate" name="ApproveToDate" style="border-radius:7px;"/>
+
                             <input type="text" class="form-control w-20 mt-2" id="searchData" name="searchData" placeholder="Search(Company Name,Permit No)" style="border-radius:7px;margin:0px 0px 3px 2px;"/>
 
                             <div class="w-15">
@@ -88,6 +93,7 @@
                                     <i class="fa fa-solid fa-search"></i> Search
                                 </button>
                             </div>
+
                         </div>
 
                         <div class="row d-none" id="customYearMonth">
@@ -168,6 +174,7 @@
                     <th scope="col">Stay Duration</th>
                     <th scope="col">Arrival Date to Myanmar</th>
                     <th scope="col">Apply Date</th>
+                    <th scope="col">Approve Date</th>
 
                     <th scope="col">Proposal Appointed Local Labours</th>
                     <th scope="col">Proposal Appointed Foreign Labours</th>
@@ -242,6 +249,7 @@
 
 
                     <td class="first_apply">{{ en2mm(\Carbon\Carbon::parse($company->FirstApplyDate)->format('d-m-y')) }}</td>
+                    <td class="approve">{{ $company->approve_date ? en2mm(\Carbon\Carbon::parse($company->approve_date)->format('d-m-y')) : '-' }}</td>
 
                     <td class="local">{{$proposal_local_labours[$company->profile_id]}}</td>
                     <td class="foreign">{{$proposal_foreign_labours[$company->profile_id]}}</td>
@@ -287,7 +295,8 @@
             { label: "အဆိုပြုချက်ပါစာရင်း (ပြည်တွင်း)", value: "17"},
             { label: "အဆိုပြုချက်ပါစာရင်း (ပြည်ပ)", value: "18"},
             { label: "ခန့်ထားပြီးစာရင်း (ပြည်တွင်း)", value: "19"},
-            { label: "ခန့်ထားပြီးစာရင်း (ပြည်ပ)", value: "20"}
+            { label: "ခန့်ထားပြီးစာရင်း (ပြည်ပ)", value: "20"},
+            { label: "လက်ခံသည့်နေ့", value: "21"}
         ];
 
         const checkboxContainer = $("#checkboxContainer");
@@ -307,7 +316,7 @@
             const selectedValue = $(this).val();
             if ($(this).is(":checked")) {
                 exportColumns.push(selectedValue);
-                // console.log('Export Columns number:',exportColumns);
+                console.log('Export Columns number:',exportColumns);
             }else{
                 const index = exportColumns.indexOf(selectedValue);
                 if (index !== -1) {
@@ -339,6 +348,8 @@
 
                     let fromDate = $('#fromDate').val();
                     let toDate = $('#toDate').val();
+                    let approveFromDate = $('#approveFromDate').val();
+                    let approveToDate = $('#approveToDate').val();
                     let search = $('#searchData').val();
                     // let country_id = $('#country_id').val();
                     let sector_id = $('#sector_id').val();
@@ -371,6 +382,7 @@
                             { title : 'Stay Duration' },
                             { title : 'Arrival Date to Myanmar' },
                             { title : 'Apply Date' },
+                            { title : 'Approve Date' },
                             { title : 'Proposal Appointed Local Labours' },
                             { title : 'Proposal Appointed Foreign Labours' },
                             { title : 'Actual Appointed Local Labours' },
@@ -386,6 +398,8 @@
                             'year_month': year_month,
                             'fromDate' : fromDate,
                             'toDate' : toDate,
+                            'approveFromDate': approveFromDate,
+                            'approveToDate' : approveToDate,
                             // 'country_id': country_id,
                             'sector_id': sector_id,
                             'nationality_id': nationality_id,
@@ -430,6 +444,7 @@
                                         <td>${ en2mm_date(company.StayExpireDate)} အထိ</td>
                                         <td>${ en2mm_date(company.ArrivalDate)}</td>
                                         <td>${ en2mm_date(company.FirstApplyDate)}</td>
+                                        <td>${ company.approve_date ? en2mm_date(company.approve_date) : '-'}</td>
                                         <td>${ res.proposal_local_labours[company.profile_id]}</td>
                                         <td>${ res.proposal_foreign_labours[company.profile_id]}</td>
                                         <td>${ res.actual_local_labours[company.profile_id]}</td>
@@ -611,6 +626,8 @@
             let report_no = $('#foreign_report_no').val();
             let fromDate = $('#fromDate').val();
             let toDate = $('#toDate').val();
+            let approveFromDate = $('#approveFromDate').val();
+            let approveToDate = $('#approveToDate').val();
             let search = $('#searchData').val();
             // let country_id = $('#country_id').val();
             let sector_id = $('#sector_id').val();
@@ -622,6 +639,8 @@
                 'report_no' : report_no,
                 'fromDate' : fromDate,
                 'toDate' : toDate,
+                'approveFromDate' : approveFromDate,
+                'approveToDate' : approveToDate,
                 'search' : search,
                 'columns' : exportColumns,
                 // 'country_id' : country_id,
