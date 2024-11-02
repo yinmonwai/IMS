@@ -34,4 +34,8 @@ class Admin extends Authenticatable
     {
         return $this->hasMany(Profile::class, 'assign_id', 'id');
     }
+
+    public function application_heads(){
+        return $this->hasMany(ApplicationHead::class, 'caseAssignOfficer_id', 'id');
+    }
 }

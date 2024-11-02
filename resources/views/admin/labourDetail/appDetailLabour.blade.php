@@ -639,7 +639,7 @@
                                     required>
                                     <option value="">Choose</option>
                                     @foreach ($admins as $ad)
-                                        <option value="{{ $ad->id }}">{{ $ad->UserName }}</option>
+                                        <option value="{{ $ad->id }}">{{ $ad->UserName }} - {{ $ad->application_heads->count() }} Case</option>
                                     @endforeach
                                 </select>
                             </div>
