@@ -314,7 +314,7 @@ Route::get('labourApprove/{id}', [App\Http\Controllers\HomeController::class, 'l
 Route::get('labourIncreaseApprove/{id}', [App\Http\Controllers\HomeController::class, 'labourIncreaseApprove'])->name('labourIncreaseApprove');
 
 Route::get('labourShow/{id}', [App\Http\Controllers\HomeController::class, 'labourShow'])->name('labourShow');
-Route::get('printLabourReply/{id}', [App\Http\Controllers\FormController::class, 'printLabourReply'])->name('labour.print');
+Route::patch('printLabourReply/{id}', [App\Http\Controllers\FormController::class, 'printLabourReply'])->name('labour.print');
 
 //labour incrase show home blade
 Route::get('labourSendBack/{id}', [App\Http\Controllers\HomeController::class, 'labourSendBack'])->name('labourSendBack');

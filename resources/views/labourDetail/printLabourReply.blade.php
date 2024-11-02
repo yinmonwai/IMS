@@ -332,8 +332,9 @@
             </div>
             <div class="margin_l_1">
                 <span>မိတ္တူကို</span><br>
-                <span class="margin_left">ရန်ကုန်တိုင်းဒေသကြီးဦးစီးမှူးရုံး၊ ရင်းနှီးမြှုပ်နှံမှုနှင့်
-                    ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</span><br>
+                <div class="margin_left">
+                    {!! $application_head->reply_letter_copy_desc ? $application_head->reply_letter_copy_desc : 'ရန်ကုန်တိုင်းဒေသကြီးဦးစီးမှူးရုံး၊ ရင်းနှီးမြှုပ်နှံမှုနှင့် ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန' !!}
+                </div>
                 @if ($application_head->status_id != 9)
                     <span class="margin_left">{{ $application_head->profile->CompanyName }}</span><br>
                 @else

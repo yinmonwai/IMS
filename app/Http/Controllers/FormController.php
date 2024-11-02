@@ -56,14 +56,19 @@ use App\Models\ShareTransfer;
 use App\Models\ShareTransferHistory;
 use App\Models\TypeofBusinessAmendHistory;
 use App\Models\Country;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class FormController extends Controller
 {
-    public function printLabourReply($id)
+    public function printLabourReply(Request $request, $id)
     {
         $micInfo = MICInformation::first();
         $application_head = ApplicationHead::find($id);
+
+        $application_head->update([
+            'reply_letter_copy_desc' => $request->reply_letter_copy,
+        ]);
 
         $approveLetter = ApplicationType::where('id', $application_head->applicationType_id)->first();
 

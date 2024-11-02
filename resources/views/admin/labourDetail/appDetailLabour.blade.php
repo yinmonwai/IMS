@@ -1341,31 +1341,36 @@
                     </div>
                 </div>
             </div>
-            <div class="my-5">
-                <div class="row mt-3 ms-2">
-                    <div class="col">
-                        <p>မိတ္တူကို</p>
-                        <p class="ms-5">ရန်ကုန်တိုင်းဒေသကြီးဦးစီးမှူးရုံး၊ ရင်းနှီးမြှုပ်နှံမှုနှင့်
-                            ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</p>
-                        @if ($application_head->status_id != 9)
-                            <p class="ms-5">{{ $application_head->profile->CompanyName }}</p>
-                        @else
-                            <p class="ms-5">{{ $application_head->CompanyName }}</p>
-                        @endif
-                        <p class="ms-5">ရုံးလက်ခံ</p>
-                        <p class="ms-5">မျှောစာတွဲ</p>
-
+            <form action="{{ route('labour.print', $application_head->id) }}" method="POST">
+                @csrf
+                @method('PATCH')
+                <div class="my-5">
+                    <div class="row mt-3 ms-2">
+                        <div class="col">
+                            <p>မိတ္တူကို</p>
+                            <textarea name="reply_letter_copy" id="reply_letter_copy"></textarea>
+                            @if ($application_head->status_id != 9)
+                                <p class="ms-5">{{ $application_head->profile->CompanyName }}</p>
+                            @else
+                                <p class="ms-5">{{ $application_head->CompanyName }}</p>
+                            @endif
+                            <p class="ms-5">ရုံးလက်ခံ</p>
+                            <p class="ms-5">မျှောစာတွဲ</p>
+                        </div>
                     </div>
-
                 </div>
-            </div>
+                <button style="margin-left:60px;" target="blank" type="submit" class="btn btn-primary my-5">Print</button>
+            </form>
         </div>
-        <a href="{{ route('labour.print', $application_head->id) }}" class="btn btn-primary my-5 "
-            style="margin-left:60px;" target="blank">Print</a>
     </div>
     <script>
         tinymce.init({
             selector: '#custom_remark',
+            branding: false,
+        });
+
+        tinymce.init({
+            selector: '#reply_letter_copy',
             branding: false,
         });
     </script>
