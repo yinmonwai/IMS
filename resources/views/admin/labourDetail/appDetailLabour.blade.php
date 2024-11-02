@@ -530,10 +530,26 @@
 
                                         </div>
                                         <div class="col-md-4">
-                                            <p style="text-decoration: underline;">ရေးသွင်းသူ</p>
+                                            <p style="text-decoration: underline;">
+                                                @if ($loop->first || $r->fromRank_id == 2)
+                                                    ရေးသွင်းသူ
+                                                @elseif ($r->fromRank_id != 2 && $r->fromRank_id < 5)
+                                                    ကြီးကြပ်သူ
+                                                @elseif ($r->fromRank_id == 5)
+                                                    စိစစ်သူ
+                                                @endif
+                                            </p>
                                         </div>
                                         <div class="col-md-4">
-                                            <p style="text-decoration: underline;">ကြီးကြပ်သူ</p>
+                                            <p style="text-decoration: underline;">
+                                                @if ($r->toRank_id == 5)
+                                                    စိစစ်သူ
+                                                @elseif ($r->toRank_id != 2 && $r->toRank_id < 5)
+                                                    ကြီးကြပ်သူ
+                                                @else
+                                                    ရေးသွင်းသူ
+                                                @endif
+                                            </p>
                                         </div>
                                     </div>
 
