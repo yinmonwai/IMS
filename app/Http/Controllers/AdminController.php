@@ -121,6 +121,7 @@ use App\Exports\AdminForeignLabourExport;
 use App\Exports\AdminProfileReport;
 use App\Exports\AdminResignReport;
 use App\Exports\FilingHistoryExport;
+use App\Exports\ForeignLabourExport;
 use App\Mail\ApproveMail;
 use App\Mail\RejectMail;
 use App\Models\AppDetailAnnualRawBalance;
@@ -2542,6 +2543,13 @@ class AdminController extends Controller
             ->where('admins.id', $request->get('id'))->get();
 
         return response()->json($toname);
+    }
+
+    public function foreignLabourExport(Request $request){
+        $appointed = $request->appointed;
+        $headAppointed = $request->headAppointed;
+
+        return Excel::download(new ForeignLabourExport($appointed, $headAppointed),'foreign_labour_export.xlsx');
     }
 
     // application detail labour increase

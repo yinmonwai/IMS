@@ -4,6 +4,7 @@
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalLabel">ခန့်ထားပြီးနိုင်ငံခြားသားကျွမ်းကျင်သူဆိုင်ရာအချက်အလက်များ
                 </h5>
+                <button id="foreignLabourExport" class="btn btn-success ms-2"><i class="fa fa-solid fa-download"></i>  Export Excel</button>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -94,6 +95,32 @@
             $(".headAppoint").html(headList);
         }
 
+        $(document).on('click','#foreignLabourExport', function(e){
+            let inputData = null;
+            inputData = {
+                'appointed': appointed,
+                'headAppointed': headAppointed,
+            };
 
+            $.ajax({
+                method: 'GET',
+                url: '/foreign_labour_export',
+                data: inputData,
+                xhrFields: {
+                    responseType: 'blob'
+                },
+                success: function (blob) {
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'foreign_labour_export.xlsx';
+                    a.style.display = 'none';
+                    document.body.appendChild(a);
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+                },
+            });
+        });
     });
 </script>

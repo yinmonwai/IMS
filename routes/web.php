@@ -905,6 +905,7 @@ Route::get('/adminProfile', function () {
 
 // Admin application detail
 Route::get('/appDetail/labour/{id}/{formId}', [App\Http\Controllers\AdminController::class, 'appDetailLabour'])->name('appDetailLabour');
+Route::get('/foreign_labour_export', [App\Http\Controllers\AdminController::class, 'foreignLabourExport'])->name('foreign_labour_export');
 Route::get('/appDetail/labourIncrease/{id}/{formId}', [App\Http\Controllers\AdminController::class, 'appDetailLabourIncrease'])->name('appDetailLabourIncrease');
 
 Route::get('/appDetailLabourAttach/{id}', [App\Http\Controllers\AdminController::class, 'appDetailLabourAttach'])->name('appDetailLabourAttach');
