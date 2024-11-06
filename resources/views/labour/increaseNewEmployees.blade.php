@@ -94,21 +94,6 @@
                 No
             </label>
         </div>
-        <div class="mt-2 mb-4">
-            <p class="mb-1 fw-bold text-secondary">
-                <span class="en">Blacklist?</span>
-                <span class="mm">အမည်မည်းစာရင်းတွင်ပါဝင်ခြင်း ရှိ/မရှိ။</span>
-            </p>
-
-            <input type="radio" id="Bo17BlacklistYes" name="blacklist" value="1">
-            <label for="blacklistYes" style="margin-right: 20px;">
-                Yes
-            </label>
-            <input checked type="radio" id="Bo17BlacklistNo" name="blacklist" value="0">
-            <label for="blacklistNo">
-                No
-            </label>
-        </div>
         {{-- <p class="fst-italic d-none" style="color: red;" id="quarterAlert">Note: You can submit the Quarterly Report online
             in the Reporting section of the Investor Portal <a href="{{ route('quarterlyReportList') }}">here</a> .</p> --}}
     </div>
