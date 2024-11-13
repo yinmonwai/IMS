@@ -182,7 +182,7 @@
         </div>
 
         <x-tablinks class="mt-2 bg-light" />
-        @if ($profile->status == 1 || $profile->status == 4 || $profile->status == 5 || $profile->status == 6 || $profile->status == 7)
+        @if ($profile->status == 1 || $profile->status == 4 || $profile->status == 5 || $profile->status == 6 || $profile->status == 7 || $profile->status == 8)
             <div style="margin-top: 100px;!important">
                 <h4 class="text-danger mt-4 text-center">Company Profile
                     အားကော်မရှင်သို့တင်ပြထားဆဲဖြစ်ပါသည်။ကော်မရှင်ခွင့်ပြုချက်ကိုစောင့်ဆိုင်းပါ။</h4>

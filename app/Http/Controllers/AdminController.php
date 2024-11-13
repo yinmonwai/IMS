@@ -1915,6 +1915,7 @@ class AdminController extends Controller
             ->when($status == 'resubmit', fn($query) => $query
             // ->where('formOfInvestment', admin()->permitType_id)
             ->where('status', 7))
+            ->when($status == 'savedraft', fn($q) => $q->where('status', 8))
             ->when($company, fn($query, $company) => $query
             // ->where('formOfInvestment', admin()->permitType_id)
             ->where('CompanyName', 'LIKE', '%'. $company .'%'))
