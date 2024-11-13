@@ -274,6 +274,8 @@ Route::post('/applyLabour/update/{id}', [App\Http\Controllers\LabourApplicationC
 Route::delete('/delete-other-attachment', [App\Http\Controllers\LabourApplicationController::class, 'other_attach_delete'])->name('applyLabour.otherattachdelete');
 Route::delete('/applyLabour/delete/{id}', [App\Http\Controllers\LabourApplicationController::class, 'delete'])->name('applyLabour.delete');
 Route::post('/applyLabour/storeAllForm/{id}', [App\Http\Controllers\LabourApplicationController::class, 'storeAllForm'])->name('applyLabour.storeAllForm');
+Route::post('/applyLabour/draftFiles', [App\Http\Controllers\LabourApplicationController::class, 'draftFiles'])->name('applyLabour.draftFiles');
+Route::post('/reapplyLabour/draftFiles', [App\Http\Controllers\LabourApplicationController::class, 'reapplyDraftFiles'])->name('reapplyLabour.draftFiles');
 Route::delete('applyLabour/education/{id}', [App\Http\Controllers\LabourApplicationController::class, 'educationDelete'])->name('education.delete');
 
 Route::get('/applyOpeningLabour', [App\Http\Controllers\LabourApplicationController::class, 'applyOpeningLabour'])->name('applyOpeningLabour');
@@ -889,6 +891,7 @@ Route::post('/adminProfileSearch', [App\Http\Controllers\AdminController::class,
 Route::get('/adminProfileRegChart', [App\Http\Controllers\AdminController::class, 'adminProfileRegChartFetch'])->name('fetch_company_reg_chart');
 
 Route::get('/export_excel/{key}', [App\Http\Controllers\AdminController::class, 'exportReport'])->name('export-excel');
+Route::get('/profile_foreign_labour_export_admin/{profile_id}', [App\Http\Controllers\AdminController::class, 'profile_foreign_labour_excel'])->name('profile_foreign_labour_export_admin');
 Route::get('/foreign_labour_filter', [App\Http\Controllers\AdminController::class, 'foreign_labour_filter'])->name('foreign_labour_filter');
 Route::prefix('profiles')->name('profiles.')->group(function () {
     Route::get('/', [AdminController::class, 'profiles'])->name('index');

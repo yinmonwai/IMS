@@ -99,23 +99,72 @@
                 <input type="date" id="permit_expire_date" class="form-control" style="width: 12%" name="date"/>
                 <p style="color: red;" class="mt-1 mb-2" id="permit_exp_error">ခွင့်ပြုမိန့်၊အတည်ပြုမိန့်သက်တမ်းအနည်းဆုံး၇လရှိရပါမည်။</p>
             </div>
-            {{-- <div class="mt-2 mb-4">
-                <p class="mb-1 fw-bold text-secondary">
-                    <span class="en">လက်ရှိခန့်ထားပြီး ပြည်တွင်းဝန်ထမ်းဦးရေ ပြောင်းလဲထားခြင်းရှိ/မရှိ။</span>
-                    <span class="mm">လက်ရှိခန့်ထားပြီး ပြည်တွင်းဝန်ထမ်းဦးရေ ပြောင်းလဲထားခြင်းရှိ/မရှိ။</span>
-                </p>
-
-                <input type="radio" id="empYes" name="emp" value="1">
-                <label for="empYes" style="margin-right: 20px;">
-                    Yes
-                </label>
-                <input checked type="radio" id="empNo" name="emp" value="0">
-                <label for="empNo">
-                    No
-                </label>
-            </div> --}}
+            @php
+                $draft = $details->first();
+            @endphp
+            @if (count($details) != 0)
+                <form action="{{ route('applyLabour.draftFiles') }}" enctype="multipart/form-data" method="POST">
+                    @csrf
+                    <input type="hidden" value="{{$draft->LastQuarterlyReportAttach ?: null}}" name="LastQuarterlyReportAttach">
+                    <input type="hidden" value="{{$draft->CompanyExtractAttach ?: null}}" name="CompanyExtractAttach">
+                    <input type="hidden" value="{{$draft->CurrentAppointedLabourLocal ?: null}}" name="CurrentAppointedLabourLocal">
+                    <input type="hidden" value="{{$draft->delegate_att ?: null}}" name="delegate_att">
+                    <div class="mt-2">
+                        <h5 style="font-weight: bold;">
+                            <span class="mm">ဖိုင်တွဲများ</span>
+                            <span class="en">Attachments</span>
+                        </h5>
+                    </div>
+                    <div class="mt-3">
+                        <label class="required" for="last_quarter">
+                            <span class="en">Last Quarterly Report </span>
+                            <span class="mm">နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်အစီရင်ခံစာ </span>
+                        </label>
+                        <input class="mt-2 form-control" accept="application/pdf" id="last_quarter" name="LastQuarter" type="file"/>
+                        @if ($draft->LastQuarterlyReportAttach)
+                            <a href="{{route('file', $draft->LastQuarterlyReportAttach)}}" class="mt-2 btn btn-outline-green">View</a>
+                        @endif
+                    </div>
+                    <div class="mt-3">
+                        <label class="required" for="company_letter">
+                            <span class="en">Company Extract Attachment </span>
+                            <span class="mm">ကုမ္ပဏီ အချက်အလက် အကျဉ်းချုပ် </span>
+                        </label>
+                        <input class="mt-2 form-control" accept="application/pdf" id="company_extract" name="CompanyExtract" type="file" />
+                        @if ($draft->CompanyExtractAttach)
+                            <a href="{{route('file', $draft->CompanyExtractAttach)}}" class="mt-2 btn btn-outline-green">View</a>
+                        @endif
+                    </div>
+                    <div class="mt-3">
+                        <label class="required" for="local_labour">
+                            <span class="en">Current Appointed Labours List (Local) </span>
+                            <span class="mm">လက်ရှိခန့်ထားပြီးပြည်တွင်းဝန်ထမ်းစာရင်း </span>
+                        </label>
+                        <input class="mt-2 form-control" accept="application/pdf" id="local_labour" name="LocalLabour" type="file"/>
+                        @if ($draft->CurrentAppointedLabourLocal)
+                            <a href="{{route('file', $draft->CurrentAppointedLabourLocal)}}" class="mt-2 btn btn-outline-green">View</a>
+                        @endif
+                    </div>
+                    <div class="mt-3">
+                        <label for="delegate">
+                            <span class="en">Delegate Attachment</span>
+                            <span class="mm">ကိုယ်စားလှယ်လွှဲစာ</span>
+                        </label>
+                        <input class="mt-2 form-control" accept="application/pdf" id="delegate" name="delegate_att" type="file"/>
+                        @if ($draft->delegate_att)
+                            <a href="{{route('file', $draft->delegate_att)}}" class="mt-2 btn btn-outline-green">View</a>
+                        @endif
+                    </div>
+                    <a class="fw-bold" style="font-size: 14px; color: red;" target="_blank" href="{{ asset('/files/delegate.docx') }}">
+                        <span class="en">(Delegate Format Example)</span>
+                        <span class="mm">(ကိုယ်စားလှယ်လွှဲစာ နမူနာ)</span>
+                    </a>
+                    <div class="mt-3">
+                        <button type="submit" class="btn btn-success">Save Files</button>
+                    </div>
+                </form>
+            @endif
         </div>
-
 
         {{-- <label class="fst-italic d-none" style="color: red;" id="quarterAlert">
             Note: You can submit the Quarterly Report online in the Reporting section of the Investor Portal
@@ -306,43 +355,6 @@
                             </label>
                         </div>
                         <hr>
-                        <div class="mt-2">
-                            <h5 style="font-weight: bold;">
-                                <span class="mm">ဖိုင်တွဲများ</span>
-                                <span class="en">Attachments</span>
-                            </h5>
-                        </div>
-                        <div class="mt-3">
-                            <label class="required" for="last_quarter">
-                                <span class="en">Last Quarterly Report </span>
-                                <span class="mm">နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်အစီရင်ခံစာ </span>
-                            </label>
-                            <input class="mt-2 form-control" accept="application/pdf" id="last_quarter" name="LastQuarter" type="file"
-                                required />
-                        </div>
-                        <div class="mt-3">
-                            <label class="required" for="company_letter">
-                                <span class="en">Company Extract Attachment </span>
-                                <span class="mm">ကုမ္ပဏီ အချက်အလက် အကျဉ်းချုပ် </span>
-                            </label>
-                            <input class="mt-2 form-control" accept="application/pdf" id="company_extract" name="CompanyExtract" type="file"
-                                required />
-                        </div>
-                        <div class="mt-3">
-                            <label class="required" for="local_labour">
-                                <span class="en">Current Appointed Labours List (Local) </span>
-                                <span class="mm">လက်ရှိခန့်ထားပြီးပြည်တွင်းဝန်ထမ်းစာရင်း </span>
-                            </label>
-                            <input class="mt-2 form-control" accept="application/pdf" id="local_labour" name="LocalLabour" type="file"
-                                required />
-                        </div>
-                        <div class="mt-3">
-                            <label for="delegate">
-                                <span class="en">Delegate Attachment</span>
-                                <span class="mm">ကိုယ်စားလှယ်လွှဲစာ</span>
-                            </label>
-                            <input class="mt-2 form-control" accept="application/pdf" id="delegate" name="delegate_att" type="file" />
-                        </div>
                         {{-- <div class="mt-3">
                             <label class="required" for="company-letter">
                                 <span class="en">Current Appointed Labours List (Local) </span>

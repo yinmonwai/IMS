@@ -53,15 +53,16 @@
                 <span class="mm">အမည်မည်းစာရင်းတွင်ပါဝင်ခြင်း ရှိ/မရှိ။</span>
             </p>
 
-            <input type="radio" id="blacklistYes" name="blacklist" value="1">
+            <input type="radio" id="Bo17BlacklistYes" name="blacklist" value="1">
             <label for="blacklistYes" style="margin-right: 20px;">
                 Yes
             </label>
-            <input checked type="radio" id="blacklistNo" name="blacklist" value="0">
+            <input checked type="radio" id="Bo17BlacklistNo" name="blacklist" value="0">
             <label for="blacklistNo">
                 No
             </label>
         </div>
+
 
         <div class="mt-2">
             <p class="mb-1 fw-bold text-secondary">

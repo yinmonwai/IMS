@@ -2051,7 +2051,28 @@
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <x-file class="col" :item="$files->pull('commission_approve_attach')" />
+                                @php
+                                    $item = $files->pull('commission_approve_attach');
+                                    $file ??= $attach($item?->tag_name);
+                                    $parts = ['file', $item->tag_name];
+                                    $file && array_push($parts, $file->id);
+                                    $input_id = implode('_', $parts);
+                                    $name = $item->tag_name . ($file?->id ? "[$file->id]" : '');
+                                @endphp
+                                <div class="col">
+                                    <label for="{{ $input_id }}" class="form-label">
+                                        <span class="mm">ရင်းနှီးမြှုပ်နှံသူ အမည်ပြောင်းခွင့်ပြုစာ</span>
+                                        <span class="en">Investor Name change approve letter</span>
+                                    </label>
+                                    <div class="d-flex gap-2">
+                                        @unless($profile->freezed)
+                                            <input type="hidden" name="{{ $item->tag_name }}_id[]" value="{{ $file?->id }}" />
+                                            <input id="{{ $input_id }}" type="file" accept="application/pdf" class="form-control"
+                                                name="{{ $item->tag_name }}[]">
+                                        @endunless
+                                        <x-attach :file="$file" />
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="row mt-2">
@@ -2069,7 +2090,7 @@
                             <span class="en">Capital</span>
                         </h3>
                         <h5 class="my-4">
-                            <span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ</span>
+                            <span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ (ကျပ်)</span>
                             <span class="en">Capital Contribution</span>
                         </h5>
                         <div class="row mt-3">
@@ -2085,7 +2106,7 @@
                                             {{ $profile->status == 1 ? 'disabled' : '' }}>
                                     </fieldset>
                                 </div>
-                                <div class="col-2 align-self-end">
+                                {{-- <div class="col-2 align-self-end">
                                     <select class="form-control mt-2" name="total_proposal_currency_id" disabled
                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                         @foreach ($currencies as $currency)
@@ -2094,7 +2115,7 @@
                                                 {{ $currency->type }}</option>
                                         @endforeach
                                     </select>
-                                </div>
+                                </div> --}}
                             </div>
                         </div>
                         <div class="row mt-2">
@@ -3031,150 +3052,159 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-12" style="overflow-x:scroll;">
-                            <h6 class="mt-2"><b> လက်ရှိခန့်ထားပြီးနိုင်ငံခြားသားဝန်ထမ်းများ</b></h6>
-                            <table class="table table-bordered nowrap mt-2 text-center" style="width: 100%">
-                                <thead>
-                                    <tr>
-                                        <th>စဉ်</th>
-                                        <th>အမည်</th>
-                                        <th>ဖုန်းနံပါတ်</th>
-                                        <th> အီးမေးလ် </th>
-                                        <th> နိုင်ငံကူးလက်မှတ်အမှတ် </th>
-                                        <th> မွေးသက္ကရာဇ် (လရက်နှစ်) </th>
-                                        <th> ကျား/မ </th>
-                                        <th> နိုင်ငံသား </th>
-                                        <th> အလုပ်လုပ်ခွင့်ကာလ </th>
-                                        <th>ကော်မရှင့်ခွင့်ပြုသည့်ကာလ(မှ) </th>
-                                        <th>ကော်မရှင့်ခွင့်ပြုသည့်ကာလ (အထိ)</th>
-                                        <th>အိမ်ထောင် ရှိ/မရှိ</th>
-                                        <th>နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ</th>
-                                        <th>ဝန်ထမ်းရာထူး</th>
-                                        <th>လက်ရှိလစာ</th>
-                                        <th>ပြည်တွင်းနေရပ်လိပ်စာအပြည့်အစုံ</th>
-                                        <th>ပြည်ပနေရပ်လိပ်စာအပြည့်အစုံ</th>
-                                        <th>ကော်မရှင်ခွင့်ပြုစာ အမှတ်</th>
-                                        <th>ကော်မရှင်ခွင့်ပြု ရက်</th>
-                                        <th>နေထိုင်ခွင့်သက်တမ်းတိုးအကြိမ်ရေ</th>
-                                        <th>Resign</th>
-                                        <th>MIC မှ ခန့်အပ်စာ</th>
-                                        <th>ဝန်ထမ်းဓာတ်ပုံ</th>
-                                        <th>နိုင်ငံကူးလက်မှတ် မိတ္တူ</th>
-                                        <th>ကတိဝန်ခံချက် </th>
-                                        <th>အလုပ်သမားမှတ်ပုံတင်ကဒ်</th>
-                                        <th>Additional Attachments</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @php $i=1; @endphp
-                                    @foreach ($appointedEmployee as $result)
+                        <div class="col-md-12">
+                            <h6 class="mt-2"><b>လက်ရှိခန့်ထားပြီးနိုင်ငံခြားသားဝန်ထမ်းများ</b></h6>
+                            <a href="{{route('profile_foreign_labour_export_admin', $profile->id)}}" class="btn btn-success">
+                                <i class="fa fa-solid fa-download"></i> Export Excel
+                            </a>
+                            <!-- Wrapper for the table with scrolling and sticky header -->
+                            <div style="overflow-x: auto; max-height: 600px;">
+                                <!-- Main table -->
+                                <table class="table table-bordered mt-2 text-center" style="width: 100%;">
+                                    <thead style="position: sticky; top: 0; background-color: #f8f9fa; z-index: 1;">
                                         <tr>
-                                            <td>{{ $i++ }}</td>
-                                            <td>{{ $result->LabourName }}</td>
-                                            <td>{{ $result->phone }}</td>
-                                            <td>{{ $result->email }}</td>
-                                            <td>{{ $result->PassportNo }}</td>
-                                            <td>{{ formatDateMM($result->DateOfBirth) }}</td>
-                                            <td>{{ $result->gender == 1 ? 'ကျား' : 'မ' }}</td>
-                                            <td>{{ $result->nationality?->NationalityName }}</td>
-                                            <td>{{ $result->stay_extension?->StayExtensionMM }}</td>
-                                            <td>{{ formatDateMM($result->StartWorkingDate) }}</td>
-                                            <td>{{ formatDateMM($result->EndWorkingDate) }}</td>
-                                            <td>{{ $result->MartialStatus == 1 ? 'အိမ်ထောင်ရှိ' : 'အိမ်ထောင်မရှိ' }}</td>
-                                            <td>{{ $result->country?->CountryName }}</td>
-                                            <td>{{ $result->position?->PositionName }}</td>
-                                            <td>{{ $result->CurrentSalary }}{{ $result->currency_id == 1 ? '$' : 'MMK' }}
-                                            </td>
-                                            <td>{{ $result->LocalAddress }}</td>
-                                            <td>{{ $result->ForeignAddress }}</td>
-                                            <td>{{ $result->ApproveLetterNo }}</td>
-                                            <td>{{ formatDateMM($result->ApproveDate) }}</td>
-                                            <td>{{ $result->StayExtensionTime }}</td>
-                                            <td>{{ $result->ResignStatus }}</td>
-                                            <td><a href="{{ route('file', $result->MICPermitAttach) }}" target="_blank"
-                                                    class="btn btn-primary ">View</a></td>
-                                            <td><a href="{{ route('file', $result->LabourPhotoAttach) }}" target="_blank"
-                                                    class="btn btn-primary ">View</a></td>
-                                            <td><a href="{{ route('file', $result->PassportCopyAttach) }}" target="_blank"
-                                                    class="btn btn-primary ">View</a></td>
-                                            <td><a href="{{ route('file', $result->PledgeAllegianceAttach) }}" target="_blank"
-                                                    class="btn btn-primary ">View</a></td>
-                                            <td>
-                                            @if ($result->LabourCardAttach)
-                                                <a href="{{ route('file', $result->LabourCardAttach) }}" target="_blank"
-                                                    class="btn btn-primary ">View</a>
-                                            @else
-                                                -
-                                            @endif
-                                            </td>
-                                            <td>
-                                                @forelse ($result->media as $m)
-                                                    <a href="{{ route('file', str_replace('/storage', '', $m->getUrl())) }}" target="_blank"
-                                                        class="btn btn-primary m-1"> {{ $m->name }} </a>
-                                                @empty
-                                                    -
-                                                @endforelse
-                                            </td>
+                                            <th>စဉ်</th>
+                                            <th>အမည်</th>
+                                            <th>ဖုန်းနံပါတ်</th>
+                                            <th>အီးမေးလ်</th>
+                                            <th>နိုင်ငံကူးလက်မှတ်အမှတ်</th>
+                                            <th>မွေးသက္ကရာဇ် (လရက်နှစ်)</th>
+                                            <th>ကျား/မ</th>
+                                            <th>နိုင်ငံသား</th>
+                                            <th>အလုပ်လုပ်ခွင့်ကာလ</th>
+                                            <th>ကော်မရှင့်ခွင့်ပြုသည့်ကာလ(မှ)</th>
+                                            <th>ကော်မရှင့်ခွင့်ပြုသည့်ကာလ (အထိ)</th>
+                                            <th>အိမ်ထောင် ရှိ/မရှိ</th>
+                                            <th>နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ</th>
+                                            <th>ဝန်ထမ်းရာထူး</th>
+                                            <th>လက်ရှိလစာ</th>
+                                            <th>ပြည်တွင်းနေရပ်လိပ်စာအပြည့်အစုံ</th>
+                                            <th>ပြည်ပနေရပ်လိပ်စာအပြည့်အစုံ</th>
+                                            <th>ကော်မရှင်ခွင့်ပြုစာ အမှတ်</th>
+                                            <th>ကော်မရှင်ခွင့်ပြု ရက်</th>
+                                            <th>နေထိုင်ခွင့်သက်တမ်းတိုးအကြိမ်ရေ</th>
+                                            <th>Resign</th>
+                                            <th>MIC မှ ခန့်အပ်စာ</th>
+                                            <th>ဝန်ထမ်းဓာတ်ပုံ</th>
+                                            <th>နိုင်ငံကူးလက်မှတ် မိတ္တူ</th>
+                                            <th>ကတိဝန်ခံချက်</th>
+                                            <th>အလုပ်သမားမှတ်ပုံတင်ကဒ်</th>
+                                            <th>Additional Attachments</th>
                                         </tr>
-                                    @endforeach
-                                    @foreach ($BO16_approved_labours as $result)
-                                        <tr>
-                                            <td>{{ $i++ }}</td>
-                                            <td>{{ $result->LabourName }}</td>
-                                            <td>{{ $result->phone }}</td>
-                                            <td>{{ $result->email }}</td>
-                                            <td>{{ $result->PassportNo }}</td>
-                                            <td>{{ formatDateMM($result->DateOfBirth) }}</td>
-                                            <td>{{ $result->gender == 1 ? 'ကျား' : 'မ' }}</td>
-                                            <td>{{ $result->nationality?->NationalityName }}</td>
-                                            <td>{{ $result->application_head->stay_extension ? $result->application_head->stay_extension->StayExtensionMM : '' }}</td>
-                                            <td>{{ formatDateMM($result->StartWorkingDate) }}</td>
-                                            <td>{{ formatDateMM($result->EndWorkingDate) }}</td>
-                                            <td>{{ $result->MartialStatus == 1 ? 'အိမ်ထောင်ရှိ' : 'အိမ်ထောင်မရှိ' }}</td>
-                                            <td>{{ $result->country?->CountryName }}</td>
-                                            <td>{{ $result->position?->PositionName }}</td>
-                                            <td>{{ $result->CurrentSalary }}{{ $result->currency_id == 1 ? '$' : 'MMK' }}
-                                            </td>
-                                            <td>{{ $result->LocalAddress }}</td>
-                                            <td>{{ $result->ForeignAddress }}</td>
-                                            <td> - </td>
-                                            <td>{{ formatDateMM($result->ApproveDate) }}</td>
-                                            <td>{{ $result->StayExtensionTime ? $result->stayExtensionTime : 0 }}</td>
-                                            <td>{{ $result->ResignStatus }}</td>
-                                            <td>
-                                                @if ($result->MICPermitAttach)
-                                                    <a href="{{ route('file', $result->MICPermitAttach) }}" target="_blank"
-                                                        class="btn btn-primary ">View</a>
-                                                @else
-                                                    -
-                                                @endif
-                                            </td>
-                                            <td>
-                                                <a href="{{ route('file', $result->LabourPhotoAttach) }}" target="_blank"
-                                                    class="btn btn-primary ">View</a>
-                                            </td>
-                                            <td>
-                                                <a href="{{ route('file', $result->PassportCopyAttach) }}" target="_blank"
-                                                    class="btn btn-primary ">View</a>
-                                            </td>
-                                            <td>
-                                                <a href="{{ route('file', $result->PledgeAllegianceAttach) }}" target="_blank"
-                                                    class="btn btn-primary ">View</a></td>
-                                            <td>
-                                                -
-                                            </td>
-                                            <td>
-                                                @forelse ($result->other_attachment as $m)
-                                                    <a href="{{ route('file', $m->attachment) }}" target="_blank"
-                                                        class="btn btn-primary m-1"> {{ $m->title }} </a>
-                                                @empty
-                                                    -
-                                                @endforelse
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody>
+                                        <tbody>
+                                            @php $i=1; @endphp
+                                            @foreach ($appointedEmployee as $result)
+                                                <tr>
+                                                    <td>{{ $i++ }}</td>
+                                                    <td>{{ $result->LabourName }}</td>
+                                                    <td>{{ $result->phone }}</td>
+                                                    <td>{{ $result->email }}</td>
+                                                    <td>{{ $result->PassportNo }}</td>
+                                                    <td>{{ formatDateMM($result->DateOfBirth) }}</td>
+                                                    <td>{{ $result->gender == 1 ? 'ကျား' : 'မ' }}</td>
+                                                    <td>{{ $result->nationality?->NationalityName }}</td>
+                                                    <td>{{ $result->stay_extension?->StayExtensionMM }}</td>
+                                                    <td>{{ formatDateMM($result->StartWorkingDate) }}</td>
+                                                    <td>{{ formatDateMM($result->EndWorkingDate) }}</td>
+                                                    <td>{{ $result->MartialStatus == 1 ? 'အိမ်ထောင်ရှိ' : 'အိမ်ထောင်မရှိ' }}</td>
+                                                    <td>{{ $result->country?->CountryName }}</td>
+                                                    <td>{{ $result->position?->PositionName }}</td>
+                                                    <td>{{ $result->CurrentSalary }}{{ $result->currency_id == 1 ? '$' : 'MMK' }}
+                                                    </td>
+                                                    <td>{{ $result->LocalAddress }}</td>
+                                                    <td>{{ $result->ForeignAddress }}</td>
+                                                    <td>{{ $result->ApproveLetterNo }}</td>
+                                                    <td>{{ formatDateMM($result->ApproveDate) }}</td>
+                                                    <td>{{ $result->StayExtensionTime }}</td>
+                                                    <td>{{ $result->ResignStatus }}</td>
+                                                    <td><a href="{{ route('file', $result->MICPermitAttach) }}" target="_blank"
+                                                            class="btn btn-primary ">View</a></td>
+                                                    <td><a href="{{ route('file', $result->LabourPhotoAttach) }}" target="_blank"
+                                                            class="btn btn-primary ">View</a></td>
+                                                    <td><a href="{{ route('file', $result->PassportCopyAttach) }}" target="_blank"
+                                                            class="btn btn-primary ">View</a></td>
+                                                    <td><a href="{{ route('file', $result->PledgeAllegianceAttach) }}" target="_blank"
+                                                            class="btn btn-primary ">View</a></td>
+                                                    <td>
+                                                    @if ($result->LabourCardAttach)
+                                                        <a href="{{ route('file', $result->LabourCardAttach) }}" target="_blank"
+                                                            class="btn btn-primary ">View</a>
+                                                    @else
+                                                        -
+                                                    @endif
+                                                    </td>
+                                                    <td>
+                                                        @forelse ($result->media as $m)
+                                                            <a href="{{ route('file', str_replace('/storage', '', $m->getUrl())) }}" target="_blank"
+                                                                class="btn btn-primary m-1"> {{ $m->name }} </a>
+                                                        @empty
+                                                            -
+                                                        @endforelse
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                            @foreach ($BO16_approved_labours as $result)
+                                                <tr>
+                                                    <td>{{ $i++ }}</td>
+                                                    <td>{{ $result->LabourName }}</td>
+                                                    <td>{{ $result->phone }}</td>
+                                                    <td>{{ $result->email }}</td>
+                                                    <td>{{ $result->PassportNo }}</td>
+                                                    <td>{{ formatDateMM($result->DateOfBirth) }}</td>
+                                                    <td>{{ $result->gender == 1 ? 'ကျား' : 'မ' }}</td>
+                                                    <td>{{ $result->nationality?->NationalityName }}</td>
+                                                    <td>{{ $result->application_head->stay_extension ? $result->application_head->stay_extension->StayExtensionMM : '' }}</td>
+                                                    <td>{{ formatDateMM($result->StartWorkingDate) }}</td>
+                                                    <td>{{ formatDateMM($result->EndWorkingDate) }}</td>
+                                                    <td>{{ $result->MartialStatus == 1 ? 'အိမ်ထောင်ရှိ' : 'အိမ်ထောင်မရှိ' }}</td>
+                                                    <td>{{ $result->country?->CountryName }}</td>
+                                                    <td>{{ $result->position?->PositionName }}</td>
+                                                    <td>{{ $result->CurrentSalary }}{{ $result->currency_id == 1 ? '$' : 'MMK' }}
+                                                    </td>
+                                                    <td>{{ $result->LocalAddress }}</td>
+                                                    <td>{{ $result->ForeignAddress }}</td>
+                                                    <td> - </td>
+                                                    <td>{{ formatDateMM($result->ApproveDate) }}</td>
+                                                    <td>{{ $result->StayExtensionTime ? $result->stayExtensionTime : 0 }}</td>
+                                                    <td>{{ $result->ResignStatus }}</td>
+                                                    <td>
+                                                        @if ($result->MICPermitAttach)
+                                                            <a href="{{ route('file', $result->MICPermitAttach) }}" target="_blank"
+                                                                class="btn btn-primary ">View</a>
+                                                        @else
+                                                            -
+                                                        @endif
+                                                    </td>
+                                                    <td>
+                                                        <a href="{{ route('file', $result->LabourPhotoAttach) }}" target="_blank"
+                                                            class="btn btn-primary ">View</a>
+                                                    </td>
+                                                    <td>
+                                                        <a href="{{ route('file', $result->PassportCopyAttach) }}" target="_blank"
+                                                            class="btn btn-primary ">View</a>
+                                                    </td>
+                                                    <td>
+                                                        <a href="{{ route('file', $result->PledgeAllegianceAttach) }}" target="_blank"
+                                                            class="btn btn-primary ">View</a></td>
+                                                    <td>
+                                                        -
+                                                    </td>
+                                                    <td>
+                                                        @forelse ($result->other_attachment as $m)
+                                                            <a href="{{ route('file', $m->attachment) }}" target="_blank"
+                                                                class="btn btn-primary m-1"> {{ $m->title }} </a>
+                                                        @empty
+                                                            -
+                                                        @endforelse
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                     <div class="row mt-2">
@@ -4716,7 +4746,7 @@
                                 <select name="assign_id" class="form-control mt-2">
                                     <option value="">Choose officer to assign</option>
                                     @foreach ($admins as $admin)
-                                        <option value="{{$admin->id}}">{{$admin->UserName}}</option>
+                                        <option value="{{$admin->id}}">{{$admin->UserName}} ({{$admin->profiles_count}})</option>
                                     @endforeach
                                 </select>
                             </div>

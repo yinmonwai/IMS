@@ -43,4 +43,8 @@ class AppointedLabourOpening extends Model implements HasMedia
     {
         return $this->belongsTo(Currency::class, 'currency_id', 'id');
     }
+
+    public function profile(){
+        return $this->belongsTo(Profile::class);
+    }
 }

@@ -276,7 +276,7 @@
                                                 class="en">NRC/Passport</span>
                                         </th>
                                         <th class="sorting">
-                                            <span class="mm">ပြည်တွင်း/ပြည်ပလိပ်စာ</span> <span
+                                            <span class="mm">ပြည်တွင်းနှင့် ပြည်ပလိပ်စာ</span> <span
                                                 class="en">Local/Foreign Address In
                                                 Details</span>
                                         </th>

@@ -178,6 +178,10 @@
                 <a class="fw-bold fs-5" target="_blank" href="{{ asset(env('HSCODE_PATH')) }}">
                     HS Code
                 </a>
+                <a class="fw-bold fs-5" target="_blank" href="{{ asset('/files/pledge.docx') }}">
+                    <span class="en">(Pledge of Allegiance Format Example)</span>
+                    <span class="mm">(ကတိဝန်ခံချက် နမူနာ)</span>
+                </a>
             </div>
         </div>
 

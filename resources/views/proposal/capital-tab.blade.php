@@ -23,7 +23,7 @@
                             {{ $profile->status == 2 ? 'disabled' : '' }}>
                     </fieldset>
                 </div>
-                <div class="col-2 align-self-end">
+                <div class="col-2 align-self-end d-none">
                     <select class="form-control mt-2" name="total_proposal_currency_id"
                         {{ $profile->status == 2 ? 'disabled' : '' }}>
                         @foreach ($currencies as $currency)

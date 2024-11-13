@@ -49,7 +49,7 @@
                 </div>
                 <div class="col-12 form-group mt-3">
                     <fieldset class="form-group">
-                        <label><span class="mm">ပြည်တွင်း/ပြည်ပလိပ်စာအပြည့်အစုံ </span><span class="en">
+                        <label><span class="mm">ပြည်တွင်းနှင့် ပြည်ပလိပ်စာ </span><span class="en">
                                 Address In Details </span></label>
                         <textarea class="form-control directorAddress" name="‌address"></textarea>
                     </fieldset>

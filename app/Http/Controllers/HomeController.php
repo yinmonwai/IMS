@@ -443,12 +443,16 @@ class HomeController extends Controller
     public function labourSendBack($id)
     {
         $application_head = ApplicationHead::find($id);
-
+        $sendback_attachments = null;
+        if ($application_head->sendback_attachments) {
+            $sendback_attachments = explode(',', $application_head->sendback_attachments);
+        }
         $details = ApplicationDetailLabour::where('applicationHead_id', $id)
-            ->where('status_id', '=', 0)
-            ->get();
+        ->where('status_id', '=', 0)
+        ->get();
+        // dd(count($details));
 
-        return view('labourDetail.labourSendBack', compact('application_head', 'details'));
+        return view('labourDetail.labourSendBack', compact('application_head', 'details', 'sendback_attachments'));
     }
 
     //labour sendback edit

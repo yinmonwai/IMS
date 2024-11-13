@@ -122,6 +122,7 @@ use App\Exports\AdminProfileReport;
 use App\Exports\AdminResignReport;
 use App\Exports\FilingHistoryExport;
 use App\Exports\ForeignLabourExport;
+use App\Exports\ProfileForeignLabourAdminExport;
 use App\Mail\ApproveMail;
 use App\Mail\RejectMail;
 use App\Models\AppDetailAnnualRawBalance;
@@ -785,7 +786,8 @@ class AdminController extends Controller
                 '1' => 'Foreign Labour Information Report',
                 '2' => 'Resign Report',
                 '3' => 'Education Report',
-                '4' => 'Company Profile Registration Report'
+                '4' => 'Company Profile Registration Report',
+                '5' => 'Existing Foreign Labour Information Report'
             ];
             return view('admin.showAdminReport', compact('i', 'reports', 'id'));
         }
@@ -864,6 +866,13 @@ class AdminController extends Controller
                 'proposal_foreign_labours', 'actual_local_labours', 'actual_foreign_labours', 'key','countries','nationalities',
                 'businessTypes','sectors','regions'
             ));
+            //Existing Labour Information Report $key is 5
+        } else if ($key == 5) {
+            $i = 1;
+            $appointedEmployee = AppointedLabourOpening::where('finish', 'no')->where('ResignStatus', 'no')->get();
+            $BO16_application_head_ids = ApplicationHead::where('applicationType_id', 1)->where('section_id', 2)->where('status_id', 9)->pluck('id');
+            $BO16_approved_labours =ApplicationDetailLabour::whereIn('applicationHead_id', $BO16_application_head_ids)->where('ResignStatus', 'no')->get();
+            return view('admin.reports.existingForeignLabourReport', compact('appointedEmployee', 'i', 'BO16_approved_labours', 'key'));
         }
         // Resign Report is key 2
         else if ($key == 2){
@@ -1045,6 +1054,13 @@ class AdminController extends Controller
             ->get();
 
         return response()->json(['data' => $profiles]);
+    }
+
+    public function profile_foreign_labour_excel(Request $request, $profile_id){
+        $appointedEmployee = AppointedLabourOpening::where('profile_id', $profile_id)->where('finish', 'no')->get();
+        $BO16_application_head_ids = ApplicationHead::where('profile_id', $profile_id)->where('applicationType_id', 1)->where('section_id', 2)->where('status_id', 9)->pluck('id');
+        $BO16_approved_labours =ApplicationDetailLabour::whereIn('applicationHead_id', $BO16_application_head_ids)->get();
+        return Excel::download(new ProfileForeignLabourAdminExport($appointedEmployee, $BO16_approved_labours),'profile-foreign-labour-report.xlsx');
     }
 
     public function exportReport($key, Request $request){
@@ -1377,6 +1393,10 @@ class AdminController extends Controller
         $actual_local_labours = [];
         $actual_foreign_labours = [];
         foreach ($companies as $company) {
+            $appointedEmployeeCount = AppointedLabourOpening::where('profile_id', $company->profile_id)->where('ResignStatus', 'yes')->count();
+            $BO16_application_head_ids = ApplicationHead::where('profile_id', $company->profile_id)->where('applicationType_id', 1)->where('section_id', 2)->where('status_id', 9)->pluck('id');
+            $BO16_approved_labours =ApplicationDetailLabour::whereIn('applicationHead_id', $BO16_application_head_ids)->get();
+            $BO16_approved_labours_count = ApplicationDetailLabour::whereIn('applicationHead_id', $BO16_application_head_ids)->where('ResignStatus', 'no')->count();
 
             $proposal_emp_l = ProposalEmployee::where('labourType_id', 2)->where('profile_id', $company->profile_id)->sum('quantity');
             $proposal_emp_inc_l = LabourIncreaseOpening::where('labourType_id', 2)->where('profile_id', $company->profile_id)->sum('quantity');
@@ -1393,6 +1413,8 @@ class AdminController extends Controller
             $actual_foreign_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 1)
                 ->where('profile_id', $company->profile_id)
                 ->sum('PermittedList');
+
+            $actual_foreign_labours[$company->profile_id] = ($actual_foreign_labours[$company->profile_id] + ($BO16_approved_labours_count ?: 0)) - ($appointedEmployeeCount ?: 0);
         }
 
         return [
@@ -2081,7 +2103,7 @@ class AdminController extends Controller
                                     ->groupBy('position_id')
                                     ->get();
         //assignAdmins
-        $admins = Admin::where('rank_id', '>', 1)->where('rank_id', '<', 6)->where('permitType_id', Auth::user()->permitType_id)->get();
+        $admins = Admin::where('rank_id', '>', 1)->where('rank_id', '<', 6)->where('permitType_id', Auth::user()->permitType_id)->withCount('profiles')->get();
 
         View::share([
             'profile' => $profile,
@@ -5154,11 +5176,22 @@ class AdminController extends Controller
     // send back
     public function sendback(Request $request, $id)
     {
-        // dd($request->all());
         $request->validate([
             'Comment' => 'required',
         ]);
         $app_head = ApplicationHead::find($id);
+
+        $sendback_attachments = [
+            $request->last_quarterly,
+            $request->extract,
+            $request->appointed_labour_local,
+            $request->delegate,
+        ];
+
+        $sendback_attachments = implode(',', array_filter($sendback_attachments, fn($value) => $value !== null && $value !== ''));
+        $app_head->update([
+            'sendback_attachments' => $sendback_attachments,
+        ]);
 
         $apply_times = $app_head->InvestorApplyTimes;
 

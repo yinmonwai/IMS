@@ -699,12 +699,16 @@
                 </x-employee.employee-form-input-fields-layout>
 
                 <x-employee.employee-form-input-fields-layout>
-                    <x-employee.employee-form-input-field labelEng="Employee Contract"
-                        labelMM="အလုပ်ခန့်ထားမှုဆိုင်ရာသဘောတူစာချုပ်(EC စာချုပ်)" type="file" accept="application/pdf"
-                        id="company_agreement" name="company_agreement" :required="$isEdit ? false : true" />
                     <x-employee.employee-form-input-field labelEng="Pledge of Allegiance" labelMM="ကတိဝန်ခံချက်(အမည်မည်းစာရင်းနှင့်နိုင်ငံရေးကင်းရှင်းကြောင်း)"
                         type="file" accept="application/pdf" id="pledge_allegiance" name="PledgeAllegiance"
                         :required="$isEdit ? false : true" />
+                    <x-employee.employee-form-input-field labelEng="Employee Contract"
+                        labelMM="အလုပ်ခန့်ထားမှုဆိုင်ရာသဘောတူစာချုပ်(EC စာချုပ်)" type="file" accept="application/pdf"
+                        id="company_agreement" name="company_agreement" :required="$isEdit ? false : true" />
+                    <a class="fw-bold" style="font-size: 14px; color: red;" target="_blank" href="{{ asset('/files/pledge.docx') }}">
+                        <span class="en">(Pledge of Allegiance Format Example)</span>
+                        <span class="mm">(ကတိဝန်ခံချက် နမူနာ)</span>
+                    </a>
                 </x-employee.employee-form-input-fields-layout>
 
                 {{-- Note Toe --}}

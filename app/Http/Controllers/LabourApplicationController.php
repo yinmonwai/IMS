@@ -942,6 +942,168 @@ class LabourApplicationController extends Controller
         return redirect()->back();
     }
 
+    public function draftFiles(Request $request){
+        $allFiles = $request->allFiles();
+        fileValidate($allFiles, []);
+        $user_id = auth()->user()->id;
+        $labourDetailDraft = ApplicationDetailLabourDraft::where('user_id', $user_id)->get();
+        $att1 = $request->LastQuarterlyReportAttach;
+        $LastQuarterFileSize=null;
+        if ($request->file('LastQuarter')) {
+            $LastQuarter = $request->file('LastQuarter');
+            $upload_path1 = storage_path('app/upload').'/last_quarter_attach/';
+            $name1 = Str::random(40).'LastQuarter'.time().'.'.$LastQuarter->getClientOriginalExtension();
+            $LastQuarter->move($upload_path1, $name1);
+            $att1 = '/last_quarter_attach/'.$name1;
+            $LastQuarterFileSize = number_format(File::size($upload_path1.$name1) / 1048576, 1).' MB';
+        }
+
+        $att2 = $request->CompanyExtractAttach;
+        $CompanyExtractFileSize=null;
+        if ($request->file('CompanyExtract')) {
+            $CompanyExtract = $request->file('CompanyExtract');
+            $upload_path2 = storage_path('app/upload').'/company_extract_attach/';
+            $name2 = Str::random(40).'CompanyExtract'.time().'.'.$CompanyExtract->getClientOriginalExtension();
+            $CompanyExtract->move($upload_path2, $name2);
+            $att2 = '/company_extract_attach/'.$name2;
+            $CompanyExtractFileSize = number_format(File::size($upload_path2.$name2) / 1048576, 2).' MB';
+        }
+
+        $att3 = $request->CurrentAppointedLabourLocal;
+        $LocalLabourFileSize=null;
+        if ($request->file('LocalLabour')) {
+            $LocalLabourAttach = $request->file('LocalLabour');
+            $upload_path3 = storage_path('app/upload').'/current_local_labour_appointed_attach/';
+            $name3 = Str::random(40).'LocalLabour'.time().'.'.$LocalLabourAttach->getClientOriginalExtension();
+            $LocalLabourAttach->move($upload_path3, $name3);
+            $att3 = '/current_local_labour_appointed_attach/'.$name3;
+            $LocalLabourFileSize = number_format(File::size($upload_path3.$name3) / 1048576, 3).' MB';
+        }
+
+        $att4 = $request->delegate_att;
+        $delegateFileSize=null;
+        if ($request->file('delegate_att')) {
+            $delegate_att = $request->file('delegate_att');
+            $upload_path4 = storage_path('app/upload').'/delegate_attach/';
+            $name4 = Str::random(40).'delegate_att'.time().'.'.$delegate_att->getClientOriginalExtension();
+            $delegate_att->move($upload_path4, $name4);
+            $att4 = '/delegate_attach/'.$name4;
+            $delegateFileSize = number_format(File::size($upload_path4.$name4) / 1048576, 3).' MB';
+        }
+
+        foreach ($labourDetailDraft as $draft) {
+            $draft->update([
+                'LastQuarterlyReportAttach' => $att1,
+                'LastQuarterlyReportFileSize' => $LastQuarterFileSize,
+                'CompanyExtractAttach' => $att2,
+                'CompanyExtractFileSize' => $CompanyExtractFileSize,
+                'CurrentAppointedLabourLocal' => $att3,
+                'CurrentAppointedLabourLocalFileSize'=> $LocalLabourFileSize,
+                'delegate_att' => $att4,
+                'delegate_att_file_size'=> $delegateFileSize,
+            ]);
+        }
+
+        Alert::success('Congrats', 'Attachments saved successfully!.');
+
+        return redirect()->back();
+    }
+
+    public function reapplyDraftFiles(Request $request){
+        $allFiles = $request->allFiles();
+        fileValidate($allFiles, []);
+        $application_head_id = $request->application_head_id;
+        $labourDetail = ApplicationDetailLabour::where('applicationHead_id', $application_head_id)->get();
+
+        if($request->has('LastQuarterlyReportAttach_old')) {
+            $att1 = $request->LastQuarterlyReportAttach_old;
+            $LastQuarterFileSize=null;
+            if ($request->file('LastQuarterlyReportAttach')) {
+                Storage::disk('upload')->delete($att1);
+                $LastQuarter = $request->file('LastQuarterlyReportAttach');
+                $upload_path1 = storage_path('app/upload').'/last_quarter_attach/';
+                $name1 = Str::random(40).'LastQuarter'.time().'.'.$LastQuarter->getClientOriginalExtension();
+                $LastQuarter->move($upload_path1, $name1);
+                $att1 = '/last_quarter_attach/'.$name1;
+                $LastQuarterFileSize = number_format(File::size($upload_path1.$name1) / 1048576, 1).' MB';
+            }
+        }
+
+        if($request->has('CompanyExtractAttach_old')) {
+            $att2 = $request->CompanyExtractAttach_old;
+            $CompanyExtractFileSize=null;
+            if ($request->file('CompanyExtractAttach')) {
+                Storage::disk('upload')->delete($att2);
+                $CompanyExtract = $request->file('CompanyExtractAttach');
+                $upload_path2 = storage_path('app/upload').'/company_extract_attach/';
+                $name2 = Str::random(40).'CompanyExtract'.time().'.'.$CompanyExtract->getClientOriginalExtension();
+                $CompanyExtract->move($upload_path2, $name2);
+                $att2 = '/company_extract_attach/'.$name2;
+                $CompanyExtractFileSize = number_format(File::size($upload_path2.$name2) / 1048576, 2).' MB';
+            }
+        }
+
+        if ($request->has('CurrentAppointedLabourLocal_old')) {
+            $att3 = $request->CurrentAppointedLabourLocal_old;
+            $LocalLabourFileSize=null;
+            if ($request->file('CurrentAppointedLabourLocal')) {
+                Storage::disk('upload')->delete($att3);
+                $LocalLabourAttach = $request->file('CurrentAppointedLabourLocal');
+                $upload_path3 = storage_path('app/upload').'/current_local_labour_appointed_attach/';
+                $name3 = Str::random(40).'LocalLabour'.time().'.'.$LocalLabourAttach->getClientOriginalExtension();
+                $LocalLabourAttach->move($upload_path3, $name3);
+                $att3 = '/current_local_labour_appointed_attach/'.$name3;
+                $LocalLabourFileSize = number_format(File::size($upload_path3.$name3) / 1048576, 3).' MB';
+            }
+        }
+
+        if ($request->has('delegate_att_old')) {
+            $att4 = $request->delegate_att_old;
+            $delegateFileSize=null;
+            if ($request->file('delegate_att')) {
+                Storage::disk('upload')->delete($att4);
+                $delegate_att = $request->file('delegate_att');
+                $upload_path4 = storage_path('app/upload').'/delegate_attach/';
+                $name4 = Str::random(40).'delegate_att'.time().'.'.$delegate_att->getClientOriginalExtension();
+                $delegate_att->move($upload_path4, $name4);
+                $att4 = '/delegate_attach/'.$name4;
+                $delegateFileSize = number_format(File::size($upload_path4.$name4) / 1048576, 3).' MB';
+            }
+        }
+
+        foreach ($labourDetail as $detail) {
+            $updateData = [];
+
+            if ($request->has('LastQuarterlyReportAttach_old')) {
+                $updateData['LastQuarterlyReportAttach'] = $att1;
+                $updateData['LastQuarterlyReportFileSize'] = $LastQuarterFileSize;
+            }
+
+            if ($request->has('CompanyExtractAttach_old')) {
+                $updateData['CompanyExtractAttach'] = $att2;
+                $updateData['CompanyExtractFileSize'] = $CompanyExtractFileSize;
+            }
+
+            if ($request->has('CurrentAppointedLabourLocal_old')) {
+                $updateData['CurrentAppointedLabourLocal'] = $att3;
+                $updateData['CurrentAppointedLabourLocalFileSize'] = $LocalLabourFileSize;
+            }
+
+            if ($request->has('delegate_att_old')) {
+                $updateData['delegate_att'] = $att4;
+                $updateData['delegate_att_file_size'] = $delegateFileSize;
+            }
+
+            if (!empty($updateData)) {
+                $detail->update($updateData);
+            }
+        }
+
+        Alert::success('Congrats', 'Attachments saved successfully!.');
+
+        return redirect()->back();
+    }
+
     // Store all form in application_head and labour_app_detail
     public function storeAllForm($id, Request $request)
     {
@@ -1001,49 +1163,6 @@ class LabourApplicationController extends Controller
             'FirstApplyDate' => now(),
             'FinalApplyDate' => now(),
         ]);
-            $att1 = null;
-            $LastQuarterFileSize=null;
-            if ($request->file('LastQuarter')) {
-                $LastQuarter = $request->file('LastQuarter');
-                $upload_path1 = storage_path('app/upload').'/last_quarter_attach/';
-                $name1 = Str::random(40).'LastQuarter'.time().'.'.$LastQuarter->getClientOriginalExtension();
-                $LastQuarter->move($upload_path1, $name1);
-                $att1 = '/last_quarter_attach/'.$name1;
-                $LastQuarterFileSize = number_format(File::size($upload_path1.$name1) / 1048576, 1).' MB';
-            }
-
-            $att2 = null;
-            $CompanyExtractFileSize=null;
-            if ($request->file('CompanyExtract')) {
-                $CompanyExtract = $request->file('CompanyExtract');
-                $upload_path2 = storage_path('app/upload').'/company_extract_attach/';
-                $name2 = Str::random(40).'CompanyExtract'.time().'.'.$CompanyExtract->getClientOriginalExtension();
-                $CompanyExtract->move($upload_path2, $name2);
-                $att2 = '/company_extract_attach/'.$name2;
-                $CompanyExtractFileSize = number_format(File::size($upload_path2.$name2) / 1048576, 2).' MB';
-            }
-
-            $att3 = null;
-            $LocalLabourFileSize=null;
-            if ($request->file('LocalLabour')) {
-                $LocalLabourAttach = $request->file('LocalLabour');
-                $upload_path3 = storage_path('app/upload').'/current_local_labour_appointed_attach/';
-                $name3 = Str::random(40).'LocalLabour'.time().'.'.$LocalLabourAttach->getClientOriginalExtension();
-                $LocalLabourAttach->move($upload_path3, $name3);
-                $att3 = '/current_local_labour_appointed_attach/'.$name3;
-                $LocalLabourFileSize = number_format(File::size($upload_path3.$name3) / 1048576, 3).' MB';
-            }
-
-            $att4 = null;
-            $delegateFileSize=null;
-            if ($request->file('delegate_att')) {
-                $delegate_att = $request->file('delegate_att');
-                $upload_path4 = storage_path('app/upload').'/delegate_attach/';
-                $name4 = Str::random(40).'delegate_att'.time().'.'.$delegate_att->getClientOriginalExtension();
-                $delegate_att->move($upload_path4, $name4);
-                $att4 = '/delegate_attach/'.$name4;
-                $delegateFileSize = number_format(File::size($upload_path4.$name4) / 1048576, 3).' MB';
-            }
 
         foreach ($labourDetailDraft as $detail) {
             // dd($request->final);
@@ -1100,10 +1219,10 @@ class LabourApplicationController extends Controller
                 'PledgeAllegianceFileSize' => $detail->PledgeAllegianceFileSize,
                 'TaxReturnsAttach' => $detail->TaxReturnsAttach,
                 'TaxReturnsFileSize' => $detail->TaxReturnsFileSize,
-                'LastQuarterlyReportAttach' => $att1,
-                'LastQuarterlyReportFileSize' => $LastQuarterFileSize,
-                'CompanyExtractAttach' => $att2,
-                'CompanyExtractFileSize' => $CompanyExtractFileSize,
+                'LastQuarterlyReportAttach' => $detail->LastQuarterlyReportAttach,
+                'LastQuarterlyReportFileSize' => $detail->LastQuarterlyReportFileSize,
+                'CompanyExtractAttach' => $detail->CompanyExtractAttach,
+                'CompanyExtractFileSize' => $detail->CompanyExtractFileSize,
                 'cvFormAtt' => $detail->cvFormAtt,
                 'cvFormFilesize' => $detail->cvFormFilesize,
                 'position_detail' => $detail->position_detail,
@@ -1117,10 +1236,10 @@ class LabourApplicationController extends Controller
                 'receiptFileSize' => $detail->receiptFileSize,
                 'form_12a' => $detail->form_12a,
                 'form12aFileSize' => $detail->form12aFileSize,
-                'CurrentAppointedLabourLocal' => $att3,
-                'CurrentAppointedLabourLocalFileSize' => $LocalLabourFileSize,
-                'delegate_att' => $att4,
-                'delegate_att_file_size' => $delegateFileSize,
+                'CurrentAppointedLabourLocal' => $detail->CurrentAppointedLabourLocal,
+                'CurrentAppointedLabourLocalFileSize' => $detail->CurrentAppointedLabourLocalFileSize,
+                'delegate_att' => $detail->delegate_att,
+                'delegate_att_file_size' => $detail->delegate_att_file_size,
                 'blacklist' => 0,
             ]);
 

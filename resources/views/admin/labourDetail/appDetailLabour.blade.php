@@ -276,56 +276,57 @@
                                     @php
                                         $i = 1;
                                     @endphp
+                                    @if (count($application_head->application_detail_labours) != 0)
+                                        @foreach ($application_head->application_detail_labours as $ad)
+                                            <tr>
+                                                <td class="col">{{ $i++ }}</td>
+                                                <td class="col">
+                                                    <a
+                                                        href="{{ route('applicantDetail', $ad->id) }}"><u>{{ $ad->LabourName }}</u></a>
+                                                </td>
+                                                <td class="col">{{ $ad->PassportNo }}</td>
+                                                <td class="col">
+                                                    {{ en2mm(\Carbon\Carbon::parse($ad->PassportExpireDate)->format('d-m-Y')) }}</td>
+                                                <td class="col">
+                                                    {{ en2mm(\Carbon\Carbon::parse($ad->StayExpireDate)->format('d-m-Y')) }}</td>
+                                                <td class="col">
+                                                    {{-- <span>{{ $ad->education->education_background }}</span> --}}
+                                                    @foreach ($ad->education as $education)
+                                                            {{-- {{ $education->education_background?->edubackground }} of --}}
+                                                            {{ $education->degreeName }},
+                                                            {{-- {{ $education->certificateNumber }}, --}}
+                                                            {{ $education->major }},
+                                                            {{$education->InstitutionName}},
+                                                            {{-- {{ $education->certificateNo }} --}}
+                                                            @if ($loop->iteration < count($ad->education))
+                                                                <hr>
+                                                            @endif
+                                                    @endforeach
+                                                </td>
+                                                @php
+                                                    $arrivalAddOneMonth = \Carbon\Carbon::parse($ad->ArrivalDate)->addMonths(1);
+                                                    $applyDate = \Carbon\Carbon::parse($application_head->FirstApplyDate);
 
-                                    @foreach ($application_head->application_detail_labours as $ad)
-                                        <tr>
-                                            <td class="col">{{ $i++ }}</td>
-                                            <td class="col">
-                                                <a
-                                                    href="{{ route('applicantDetail', $ad->id) }}"><u>{{ $ad->LabourName }}</u></a>
-                                            </td>
-                                            <td class="col">{{ $ad->PassportNo }}</td>
-                                            <td class="col">
-                                                {{ en2mm(\Carbon\Carbon::parse($ad->PassportExpireDate)->format('d-m-Y')) }}</td>
-                                            <td class="col">
-                                                {{ en2mm(\Carbon\Carbon::parse($ad->StayExpireDate)->format('d-m-Y')) }}</td>
-                                            <td class="col">
-                                                {{-- <span>{{ $ad->education->education_background }}</span> --}}
-                                                @foreach ($ad->education as $education)
-                                                        {{-- {{ $education->education_background?->edubackground }} of --}}
-                                                        {{ $education->degreeName }},
-                                                        {{-- {{ $education->certificateNumber }}, --}}
-                                                        {{ $education->major }},
-                                                        {{$education->InstitutionName}},
-                                                        {{-- {{ $education->certificateNo }} --}}
-                                                        @if ($loop->iteration < count($ad->education))
-                                                            <hr>
-                                                        @endif
-                                                @endforeach
-                                            </td>
-                                            @php
-                                                $arrivalAddOneMonth = \Carbon\Carbon::parse($ad->ArrivalDate)->addMonths(1);
-                                                $applyDate = \Carbon\Carbon::parse($application_head->FirstApplyDate);
+                                                @endphp
 
-                                            @endphp
+                                                <td>{{ en2mm(\Carbon\Carbon::parse($ad->ArrivalDate)->format('d-m-Y')) }}
+                                                </td>
 
-                                            <td>{{ en2mm(\Carbon\Carbon::parse($ad->ArrivalDate)->format('d-m-Y')) }}
-                                            </td>
-
-                                            <td class="{{ $arrivalAddOneMonth < $applyDate ? 'text-danger' : '' }}">
-                                                {{ en2mm(\Carbon\Carbon::parse($application_head->FirstApplyDate)->format('d-m-Y')) }}
-                                            </td>
-                                            <td class="{{ $arrivalAddOneMonth < $applyDate ? 'text-danger' : '' }}">
-                                                {{$ad->working_year ? en2mm($ad->working_year). 'နှစ်' : ''}} {{$ad->working_month ? en2mm($ad->working_month).'လ' :''}}
-                                            </td>
-                                            <td>
-                                                <a data-toggle="modal" id="attachBtn" data-target="#attachModal"
-                                                    data-attr="{{ route('appDetailLabourAttach', $ad->id) }}"
-                                                    title="show" class="btn btn-sm btn-outline-primary"> ...
-                                                </a>
-                                            </td>
-                                        </tr>
-                                    @endforeach
+                                                <td class="{{ $arrivalAddOneMonth < $applyDate ? 'text-danger' : '' }}">
+                                                    {{ en2mm(\Carbon\Carbon::parse($application_head->FirstApplyDate)->format('d-m-Y')) }}
+                                                </td>
+                                                <td class="{{ $arrivalAddOneMonth < $applyDate ? 'text-danger' : '' }}">
+                                                    {{$ad->working_year ? en2mm($ad->working_year). 'နှစ်' : ''}} {{$ad->working_month ? en2mm($ad->working_month).'လ' :''}}
+                                                </td>
+                                                <td>
+                                                    <a data-toggle="modal" id="attachBtn" data-target="#attachModal"
+                                                        data-attr="{{ route('appDetailLabourAttach', $ad->id) }}"
+                                                        title="show" class="btn btn-sm btn-outline-primary"> ...
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    @endif
                                 </tbody>
                             </table>
                         </div>
@@ -398,17 +399,23 @@
                             <h6 style="font-weight: bold;">ဖိုင်တွဲများ</h6>
                         </div>
                         <div class="mt-4 row">
-                            <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
-                                <p><span class="en">Last Quarterly Report</span><span class="mm">နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်အစီရင်ခံစာ</span></p>
-                                <a href="{{ route('file', $labourDetail?->LastQuarterlyReportAttach) }}"
-                                    class="btn btn-outline-green">View</a>
-                            </div>
-                            <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
-                                <p><span class="en">Extract Form</span><span class="mm">Extract Form</span></p>
-                                <a href="{{ route('file', $labourDetail?->CompanyExtractAttach) }}"
-                                    class="btn btn-outline-green">View</a>
-                            </div>
-                            <div class="pb-3 d-flex col align-items-start justify-content-between col-md-6">
+                            @if ($labourDetail)
+                                @if ($labourDetail->LastQuarterlyReportAttach)
+                                    <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
+                                        <p><span class="en">Last Quarterly Report</span><span class="mm">နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်အစီရင်ခံစာ</span></p>
+                                        <a href="{{ route('file', $labourDetail->LastQuarterlyReportAttach) }}"
+                                            class="btn btn-outline-green">View</a>
+                                    </div>
+                                @endif
+                                @if ($labourDetail->LastQuarterlyReportAttach)
+                                    <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
+                                        <p><span class="en">Extract Form</span><span class="mm">Extract Form</span></p>
+                                        <a href="{{ route('file', $labourDetail->CompanyExtractAttach) }}"
+                                            class="btn btn-outline-green">View</a>
+                                    </div>
+                                @endif
+                            @endif
+                            {{-- <div class="pb-3 d-flex col align-items-start justify-content-between col-md-6">
                                 <p><span class="en">Permit/Endorsement/Decision(Including Previous Amendments of Permit/Endorsement)</span><span class="mm">ခွင့်ပြုမိန့်၊ အတည်ပြုမိန့် နှင့် ဆုံးဖြတ်ချက်စာရွက်စာတမ်း</span></p>
                                 @if ($file)
                                     <a class="btn btn-outline-green" href="{{route('file', $file->FilePath) }}" target="_blank">
@@ -417,22 +424,30 @@
                                 @else
                                     <span class="text-secondary">No Attachment</span>
                                 @endif
-                            </div>
+                            </div> --}}
                             <div class="pb-3 d-flex col align-items-start justify-content-between col-md-6">
                                 <p><span class="en">Delegate Attachment</span><span class="mm">ကိုယ်စားလှယ်လွှဲစာ</span></p>
-                                @if ($labourDetail->delegate_att)
-                                    <a class="btn btn-outline-green" href="{{route('file', $labourDetail->delegate_att) }}" target="_blank">
-                                        View
-                                    </a>
+                                @if ($labourDetail)
+                                    @if ($labourDetail->delegate_att)
+                                        <a class="btn btn-outline-green" href="{{route('file', $labourDetail->delegate_att) }}" target="_blank">
+                                            View
+                                        </a>
+                                    @endif
                                 @else
                                     <span class="text-secondary">No Attachment</span>
                                 @endif
                             </div>
-                            {{-- <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
+                            <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
                                 <p><span class="en">Current Appointed Labour Local Attachment</span><span class="mm">လက်ရှိခန့်ထားပြီးပြည်တွင်းဝန်ထမ်းစာရင်း</span></p>
-                                <a href="{{ route('file', $labourDetail?->CurrentAppointedLabourLocal) }}"
-                                    class="btn btn-outline-green">View</a>
-                            </div> --}}
+                                @if ($labourDetail)
+                                    @if ($labourDetail->CurrentAppointedLabourLocal)
+                                        <a href="{{ route('file', $labourDetail?->CurrentAppointedLabourLocal) }}"
+                                            class="btn btn-outline-green">View</a>
+                                    @endif
+                                @else
+                                    <span class="text-secondary">No Attachment</span>
+                                @endif
+                            </div>
                         </div>
                         @foreach ($custom_remarks as $custom_remark)
                         <div class="d-flex">
@@ -990,6 +1005,52 @@
 
                                                     </tr>
                                                 @endforeach
+                                            </tbody>
+                                        </table>
+
+                                        <small class="text-danger">ပြန်လည်ပြင်ဆင်ရမည့် fileအား ရွေးချယ်ပါ။</small>
+                                        <table class="table table-bordered table-responsive text-center mt-3">
+                                            <thead>
+                                                <tr>
+                                                    <th></th>
+                                                    <th>စဉ်</th>
+                                                    <th>အမည်</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        <input type="checkbox" name="last_quarterly"
+                                                            value="LastQuarterlyReportAttach">
+                                                    </td>
+                                                    <td>1</td>
+                                                    <td>နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်အစီရင်ခံစာ</td>
+                                                </tr>
+
+                                                <tr>
+                                                    <td>
+                                                        <input type="checkbox" name="extract"
+                                                            value="CompanyExtractAttach">
+                                                    </td>
+                                                    <td>2</td>
+                                                    <td>Extract Form</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <input type="checkbox" name="appointed_labour_local"
+                                                            value="CurrentAppointedLabourLocal">
+                                                    </td>
+                                                    <td>3</td>
+                                                    <td>ခွင့်ပြုမိန့်၊ အတည်ပြုမိန့် နှင့် ဆုံးဖြတ်ချက်စာရွက်စာတမ်း</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <input type="checkbox" name="delegate"
+                                                            value="delegate_att">
+                                                    </td>
+                                                    <td>4</td>
+                                                    <td>ကိုယ်စားလှယ်လွှဲစာ</td>
+                                                </tr>
                                             </tbody>
                                         </table>
 
