@@ -22,7 +22,7 @@ class ExistingForeignLabourExport implements FromView,WithStyles
 
     public function view(): View
     {
-        return view('admin.reports.foreign_labour_export_report',[
+        return view('admin.reports.existing_foreign_labour_report',[
             'appointed' => $this->appointed,
             'headAppointed' => $this->headAppointed,
         ]);
