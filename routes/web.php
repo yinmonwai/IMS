@@ -893,6 +893,7 @@ Route::get('/adminProfileRegChart', [App\Http\Controllers\AdminController::class
 Route::get('/export_excel/{key}', [App\Http\Controllers\AdminController::class, 'exportReport'])->name('export-excel');
 Route::get('/profile_foreign_labour_export_admin/{profile_id}', [App\Http\Controllers\AdminController::class, 'profile_foreign_labour_excel'])->name('profile_foreign_labour_export_admin');
 Route::get('/foreign_labour_filter', [App\Http\Controllers\AdminController::class, 'foreign_labour_filter'])->name('foreign_labour_filter');
+Route::get('/exist_foreign_labour_filter', [App\Http\Controllers\AdminController::class, 'exist_foreign_labour_filter'])->name('exist_foreign_labour_filter');
 Route::prefix('profiles')->name('profiles.')->group(function () {
     Route::get('/', [AdminController::class, 'profiles'])->name('index');
     Route::get('/{id}', [AdminController::class, 'profile'])->name('show');
@@ -909,6 +910,7 @@ Route::get('/adminProfile', function () {
 // Admin application detail
 Route::get('/appDetail/labour/{id}/{formId}', [App\Http\Controllers\AdminController::class, 'appDetailLabour'])->name('appDetailLabour');
 Route::get('/foreign_labour_export', [App\Http\Controllers\AdminController::class, 'foreignLabourExport'])->name('foreign_labour_export');
+Route::get('/existing_foreign_labour_export', [App\Http\Controllers\AdminController::class, 'existing_foreign_labour_export'])->name('existing_foreign_labour_export');
 Route::get('/appDetail/labourIncrease/{id}/{formId}', [App\Http\Controllers\AdminController::class, 'appDetailLabourIncrease'])->name('appDetailLabourIncrease');
 
 Route::get('/appDetailLabourAttach/{id}', [App\Http\Controllers\AdminController::class, 'appDetailLabourAttach'])->name('appDetailLabourAttach');

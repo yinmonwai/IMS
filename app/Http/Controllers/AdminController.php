@@ -120,6 +120,7 @@ use RealRashid\SweetAlert\Facades\Alert;
 use App\Exports\AdminForeignLabourExport;
 use App\Exports\AdminProfileReport;
 use App\Exports\AdminResignReport;
+use App\Exports\ExistingForeignLabourExport;
 use App\Exports\FilingHistoryExport;
 use App\Exports\ForeignLabourExport;
 use App\Exports\ProfileForeignLabourAdminExport;
@@ -1629,6 +1630,60 @@ class AdminController extends Controller
         }
     }
 
+    public function exist_foreign_labour_filter(Request $request){
+        $appointedEmployee = AppointedLabourOpening::where('finish', 'no')
+        ->where('ResignStatus', 'no')
+        ->when($request->approveFrom, function ($q) use ($request) {
+            return $q->where('ApproveDate', '>=', $request->approveFrom);
+        })
+        ->when($request->approveTo, function ($q) use ($request) {
+            return $q->where('ApproveDate', '<=', $request->approveTo);
+        })
+        ->with([
+            'profile',
+            'profile.user',
+            'profile.user.permit_type_relation',
+            'profile.businessActivity',
+            'profile.investment_type',
+            'profile.business_system',
+            'profile.permit_land',
+            'nationality',
+            'country',
+            'position',
+        ])
+        ->get();
+
+        $BO16_application_head_ids = ApplicationHead::where('applicationType_id', 1)->where('section_id', 2)->where('status_id', 9)->pluck('id');
+
+        $BO16_approved_labours =ApplicationDetailLabour::whereIn('applicationHead_id', $BO16_application_head_ids)
+        ->where('ResignStatus', 'no')
+        ->whereHas('application_head', function($q) use($request) {
+            return $q->when($request->approveFrom, function ($q) use ($request) {
+                return $q->where('ApprovedDate', '>=', $request->approveFrom);
+            })->when($request->approveTo, function ($q) use ($request) {
+                return $q->where('ApprovedDate', '<=', $request->approveTo);
+            });
+        })->with([
+            'application_head',
+            'application_head.profile',
+            'application_head.profile.businessActivity',
+            'application_head.profile.investment_type',
+            'application_head.profile.business_system',
+            'application_head.profile.permit_land',
+            'application_head.profile.user',
+            'application_head.profile.user.permit_type_relation',
+            'nationality',
+            'country',
+            'position',
+        ])
+        ->get();
+
+        return response()->json([
+            'appointedEmployee' => $appointedEmployee,
+            'BO16_approved_labours' => $BO16_approved_labours,
+        ]);
+    }
+
     public function convertMonthToAbbreviation($monthNumber,$status) {
         if($status== 1){
             $months = [
@@ -2573,6 +2628,32 @@ class AdminController extends Controller
         $headAppointed = $request->headAppointed;
 
         return Excel::download(new ForeignLabourExport($appointed, $headAppointed),'foreign_labour_export.xlsx');
+    }
+
+    public function existing_foreign_labour_export(Request $request){
+        $appointedEmployee = AppointedLabourOpening::where('finish', 'no')
+        ->where('ResignStatus', 'no')
+        ->when($request->approveFrom, function ($q) use ($request) {
+            return $q->where('ApproveDate', '>=', $request->approveFrom);
+        })
+        ->when($request->approveTo, function ($q) use ($request) {
+            return $q->where('ApproveDate', '<=', $request->approveTo);
+        })
+        ->get();
+
+        $BO16_application_head_ids = ApplicationHead::where('applicationType_id', 1)->where('section_id', 2)->where('status_id', 9)->pluck('id');
+
+        $BO16_approved_labours =ApplicationDetailLabour::whereIn('applicationHead_id', $BO16_application_head_ids)
+        ->where('ResignStatus', 'no')
+        ->whereHas('application_head', function($q) use($request) {
+            return $q->when($request->approveFrom, function ($q) use ($request) {
+                return $q->where('ApprovedDate', '>=', $request->approveFrom);
+            })->when($request->approveTo, function ($q) use ($request) {
+                return $q->where('ApprovedDate', '<=', $request->approveTo);
+            });
+        })
+        ->get();
+        return Excel::download(new ExistingForeignLabourExport($appointedEmployee, $BO16_approved_labours),'existing_foreign_labour_export.xlsx');
     }
 
     // application detail labour increase
