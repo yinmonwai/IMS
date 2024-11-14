@@ -88,7 +88,7 @@
 
                             $diffString = ($diff->y ? $diff->y .' နှစ် ' : '') . ($months ? $months .' လ ' : '') . ($diff->d < 27 ? $diff->d .' ရက် ' : '');
                         @endphp
-                        {{ $diffString }}
+                        {{ en2mm($diffString) }}
                     </td>
 
                     <td>{{ $resign->approvedLetterNo }} , {{ en2mm(Carbon\Carbon::parse($resign->approvedDate)->format('d-m-y')) }}</td>

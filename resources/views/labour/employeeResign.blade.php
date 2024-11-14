@@ -78,6 +78,14 @@
                         <span class="text-danger">{{ $message }}</span>
                     @enderror
                 </div>
+                <div class="row mt-3">
+                    <p class="col-6"><span class="en">Passport</span><span
+                            class="mm">နိုင်ငံကူးလက်မှတ်</span></p>
+                    <input accept="application/pdf" class="form-control" type="file" name="passport_attach" required />
+                    @error('passport_attach')
+                        <span class="text-danger">{{ $message }}</span>
+                    @enderror
+                </div>
                 <div class="mt-5 mb-3 d-flex justify-content-around">
                     <a href="{{ route('appointedLabour.index') }}" class="btn btn-outline-danger">Back</a>
                     <button type="submit" class="btn btn-success">Done</button>
@@ -153,6 +161,14 @@
                                 <p class="col-6"><span class="en">Airline Ticket</span><span
                                         class="mm">လေယာဉ် လက်မှတ်</span></p>
                                 <input class="form-control" type="file" name="airlineticket" required />
+                            </div>
+                            <div class="row mt-3">
+                                <p class="col-6"><span class="en">Passport</span><span
+                                        class="mm">နိုင်ငံကူးလက်မှတ်</span></p>
+                                <input accept="application/pdf" class="form-control" type="file" name="passport_attach" required />
+                                @error('passport_attach')
+                                    <span class="text-danger">{{ $message }}</span>
+                                @enderror
                             </div>
                             <div class="mt-5 mb-3 d-flex justify-content-around">
                                 <a href="{{ route('appointedLabour.index') }}" class="btn btn-outline-danger">Back</a>

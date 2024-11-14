@@ -26,5 +26,13 @@
             <td> <a href="{{ route('file', $detail->AirlineTicket) }}" class="btn btn-sm btn-info">View</a>
             </td>
         </tr>
+        @if ($detail->Passport)
+        <tr>
+            <td>4</td>
+            <td>Passport</td>
+            <td> <a href="{{route('file', $detail->Passport)}}" class="btn btn-sm btn-info">View</a>
+            </td>
+        </tr>
+        @endif
     </tbody>
 </table>
