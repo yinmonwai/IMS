@@ -25,6 +25,7 @@ class ExistingForeignLabourExport implements FromView,WithStyles
         return view('admin.reports.existing_foreign_labour_report',[
             'appointed' => $this->appointed,
             'headAppointed' => $this->headAppointed,
+            'i' => 1,
         ]);
     }
 
