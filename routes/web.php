@@ -874,6 +874,10 @@ Route::get('/quarterlyReportAdmin/{id}', [App\Http\Controllers\AdminController::
 // show application (admin | inbox, outbox, ..)
 Route::get('/showApplication/{id}', [App\Http\Controllers\AdminController::class, 'showApplication'])->name('showApplication');
 
+Route::get('/new_case_export', [App\Http\Controllers\AdminController::class, 'new_case_excel'])->name('new_case_excel');
+Route::get('/approve_export', [App\Http\Controllers\AdminController::class, 'approve_excel'])->name('approve_excel');
+
+Route::get('/reject_export',[App\Http\Controllers\AdminController::class, 'reject_excel'])->name('reject_excel');
 Route::get('/relatedAssign', [App\Http\Controllers\AdminController::class, 'relatedAssign'])->name('relatedAssign');
 
 Route::get('/showAdminReport/{key}', [App\Http\Controllers\AdminController::class, 'showAdminReport'])->name('showAdminReport');

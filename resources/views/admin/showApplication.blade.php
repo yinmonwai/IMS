@@ -23,7 +23,7 @@
 
     @if (session('approve'))
         <div class="alert alert-success alert-dismissible fade show w-100" role="alert">
-            <strong>{{session('approve')}}</strong>
+            <strong>{{ session('approve') }}</strong>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
             </button>
         </div>
@@ -31,57 +31,57 @@
 
     @if (session('reject'))
         <div class="alert alert-warning alert-dismissible fade show w-100" role="alert">
-            <strong>{{session('reject')}}</strong>
+            <strong>{{ session('reject') }}</strong>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
             </button>
         </div>
     @endif
 
     <div class="mb-5">
-        @if ($id ==2)
+        @if ($id == 2)
             <div class="form-group col-sm-2">
                 <select class="form-select w-80" id="selectedAssign">
                     <option value="">All Assigned</option>
                     <option value="1">Assigned to other</option>
                     <option value="2">Assigned by other</option>
-                  </select>
+                </select>
             </div>
         @endif
         @if ($id == 10)
-            <form action="{{route('userStatusSearch')}}" method="post" enctype="multipart/form-data">
+            <form action="{{ route('userStatusSearch') }}" method="post" enctype="multipart/form-data">
                 @csrf
-                <input type="hidden" name="status" value="{{$status}}">
-                    <div class="form-group row">
-                        <div class="col-8" class="text-right">
-                            <div class="d-flex flex-row bd-highlight mb-3">
-                                <div class="p-2 bd-highlight mt-2">
-                                    <label for="">Start Date</label>
-                                </div>
-                                <div class="p-2 bd-highlight">
-                                    <input type="date" class="form-control" id="startDate" name="startDate"
-                                    value="{{ $startDate ?? ''}}"/>
-                                </div>
-                                <div class="p-2 bd-highlight mt-2"><label for="">End Date</label></div>
-                                <div class="p-2 bd-highlight">
-                                    <input type="date" class="form-control" id="endDate" name="endDate"
-                                    value="{{ $endDate ?? ''}}"/>
-                                </div>
-                                <div class="col-md mt-2">
-                                    <button type="submit" class="btn btn-primary">
-                                        <i class="fa fa-solid fa-search"></i> Search
-                                    </button>
-                                </div>
+                <input type="hidden" name="status" value="{{ $status }}">
+                <div class="form-group row">
+                    <div class="col-8" class="text-right">
+                        <div class="d-flex flex-row bd-highlight mb-3">
+                            <div class="p-2 bd-highlight mt-2">
+                                <label for="">Start Date</label>
+                            </div>
+                            <div class="p-2 bd-highlight">
+                                <input type="date" class="form-control" id="startDate" name="startDate"
+                                    value="{{ $startDate ?? '' }}" />
+                            </div>
+                            <div class="p-2 bd-highlight mt-2"><label for="">End Date</label></div>
+                            <div class="p-2 bd-highlight">
+                                <input type="date" class="form-control" id="endDate" name="endDate"
+                                    value="{{ $endDate ?? '' }}" />
+                            </div>
+                            <div class="col-md mt-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fa fa-solid fa-search"></i> Search
+                                </button>
                             </div>
                         </div>
-                        {{-- <div class="col-4">
+                    </div>
+                    {{-- <div class="col-4">
                             <div style="display:flex;justify-content:end;" class="mt-4">
                             </div>
                         </div> --}}
-                    </div>
+                </div>
             </form>
         @endif
         @if ($id == 8)
-            <form action="{{route('filingHistorySearch')}}" method="post" enctype="multipart/form-data">
+            <form action="{{ route('filingHistorySearch') }}" method="post" enctype="multipart/form-data">
                 @csrf
                 <div class="form-group row">
                     <div class="col-9" class="text-right">
@@ -90,7 +90,8 @@
                                 <select class="form-select w-80" id="select_status" name="status">
                                     <option value="all" {{ $status == 'all' ? 'selected' : '' }}>All</option>
                                     @foreach ($status_lists as $list)
-                                        <option value="{{ $list->id }}" {{ $status == $list->id ? 'selected' : '' }}>{{ $list->name }}</option>
+                                        <option value="{{ $list->id }}" {{ $status == $list->id ? 'selected' : '' }}>
+                                            {{ $list->name }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -99,12 +100,12 @@
                             </div>
                             <div class="p-2 bd-highlight">
                                 <input type="date" class="form-control" id="first_apply_start" name="startDate"
-                                value="{{ $startDate ?? ''}}"/>
+                                    value="{{ $startDate ?? '' }}" />
                             </div>
                             <div class="p-2 bd-highlight mt-2"><label for="">End Date</label></div>
                             <div class="p-2 bd-highlight">
                                 <input type="date" class="form-control" id="first_apply_end" name="endDate"
-                                value="{{ $endDate ?? ''}}"/>
+                                    value="{{ $endDate ?? '' }}" />
                             </div>
                             <div class="col-md mt-2">
                                 <button type="submit" class="btn btn-primary">
@@ -112,7 +113,8 @@
                                 </button>
                             </div>
                             <div class="col-md mt-2">
-                                <button id="filingHistoryExcelReport" type="button" class="btn btn-success"><i class="fa fa-solid fa-download"></i>  Export Excel</button>
+                                <button id="filingHistoryExcelReport" type="button" class="btn btn-success"><i
+                                        class="fa fa-solid fa-download"></i> Export Excel</button>
                             </div>
                         </div>
                     </div>
@@ -123,10 +125,14 @@
             @if ($id == 10)
                 <ul class="nav nav-pills mb-2">
                     <li class="nav-item">
-                        <a class="nav-link  @if ( $status === 'registered' ) active @endif" href="{{ route('user_status', ['status' => 'registered']) }}">Applied <span class="badge badge-danger">{{$registered_users}}</span></a>
+                        <a class="nav-link  @if ($status === 'registered') active @endif"
+                            href="{{ route('user_status', ['status' => 'registered']) }}">Applied <span
+                                class="badge badge-danger">{{ $registered_users }}</span></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link  @if ( $status === 'approved' ) active @endif" href="{{ route('user_status', ['status' => 'approved']) }}">Approved <span class="badge badge-danger">{{$approved_users}}</span></a>
+                        <a class="nav-link  @if ($status === 'approved') active @endif"
+                            href="{{ route('user_status', ['status' => 'approved']) }}">Approved <span
+                                class="badge badge-danger">{{ $approved_users }}</span></a>
                     </li>
                 </ul>
 
@@ -150,6 +156,20 @@
                     </tr>
                 </thead>
             @else
+                @if ($id == 0)
+                    <a href="{{ route('new_case_excel') }}" class="btn btn-success">
+                        Export Excel
+                    </a>
+                @elseif ($id == 6)
+                    <a href="{{ route('approve_excel') }}" class="btn btn-success">
+                        Export Excel
+                    </a>
+                @elseif($id == 5)
+                    <a href="{{ route('reject_excel') }}" class="btn btn-success">
+                        Export Excel
+                    </a>
+                @endif
+
                 <thead class="text-center">
                     <tr class="bg-light">
                         <th scope="col">No</th>
@@ -633,11 +653,14 @@
                                 <td>{{ $user->approve_date ? dmy($user->approve_date) : '-' }}</td>
                                 <td>{{ $user->approve_by ? $user->approve_by->UserName : '-' }}</td>
                                 <td>
-                                    @if($user->profile)
-                                        @foreach($user->profile->profile_attaches as $attachment)
-                                            @if($attachment->profile_attach_description->tag_name === 'permit_attach' || $attachment->profile_attach_description->tag_name === 'company_registration_attach')
+                                    @if ($user->profile)
+                                        @foreach ($user->profile->profile_attaches as $attachment)
+                                            @if (
+                                                $attachment->profile_attach_description->tag_name === 'permit_attach' ||
+                                                    $attachment->profile_attach_description->tag_name === 'company_registration_attach')
                                                 <div class="mb-2">
-                                                    <a class="btn btn-link text-primary" href="{{ route('file', $attachment->FilePath) }}">
+                                                    <a class="btn btn-link text-primary"
+                                                        href="{{ route('file', $attachment->FilePath) }}">
                                                         <i class="fas fa-file-pdf text-danger mr-2"></i>
                                                         {{ $attachment->profile_attach_description->tag_name === 'permit_attach' ? 'Permit Attachment' : 'Company Registration Attachment' }}
                                                     </a>
@@ -649,8 +672,10 @@
                                 @if ($status == 'registered')
                                     <td>
                                         <div class="btn-group" role="group">
-                                            <button type="button" class="btn btn-success approveButton" value="{{$user->id}}">Approve</button>
-                                            <button type="button" class="btn btn-danger rejectButton" value="{{$user->id}}">Reject</button>
+                                            <button type="button" class="btn btn-success approveButton"
+                                                value="{{ $user->id }}">Approve</button>
+                                            <button type="button" class="btn btn-danger rejectButton"
+                                                value="{{ $user->id }}">Reject</button>
                                         </div>
                                     </td>
                                 @endif
@@ -820,9 +845,10 @@
             @endif
         </table>
         <!-- approve/reject Modal -->
-        <form action="{{route('approve_user')}}" method="POST">
+        <form action="{{ route('approve_user') }}" method="POST">
             @csrf
-            <div class="modal" id="approve_user_modal" tabindex="-1" role="dialog" aria-labelledby="approveUserLabel">
+            <div class="modal" id="approve_user_modal" tabindex="-1" role="dialog"
+                aria-labelledby="approveUserLabel">
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
@@ -843,7 +869,7 @@
             </div>
         </form>
 
-        <form action="{{route('reject_user')}}" method="POST">
+        <form action="{{ route('reject_user') }}" method="POST">
             @csrf
             <div class="modal" id="reject_user_modal" tabindex="-1" role="dialog" aria-labelledby="rejectUserLabel">
                 <div class="modal-dialog" role="document">
@@ -869,115 +895,121 @@
                 </div>
             </div>
         </form>
-@endsection
+    @endsection
 
-@section('scriptsAdmin')
-    <script>
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
-        $(document).ready(function() {
-            //approve reject modal control
-            $('.approveButton').click(function () {
-                let user_id = $(this).val();
-                $('#user_id').val(user_id);
-                $('#approve_user_modal').modal('show');
+    @section('scriptsAdmin')
+        <script>
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
             });
+            $(document).ready(function() {
+                //approve reject modal control
+                $('.approveButton').click(function() {
+                    let user_id = $(this).val();
+                    $('#user_id').val(user_id);
+                    $('#approve_user_modal').modal('show');
+                });
 
-            $('.rejectButton').click(function () {
-                let user_id = $(this).val();
-                $('#reject_user_id').val(user_id);
-                $('#reject_user_modal').modal('show');
-            });
+                $('.rejectButton').click(function() {
+                    let user_id = $(this).val();
+                    $('#reject_user_id').val(user_id);
+                    $('#reject_user_modal').modal('show');
+                });
 
-            $('#close_button_x, #close_button').click(function () {
-                $('#approve_user_modal').modal('hide');
-            });
+                $('#close_button_x, #close_button').click(function() {
+                    $('#approve_user_modal').modal('hide');
+                });
 
-            $('#reject_close_button_x, #reject_close_button').click(function () {
-                $('#reject_user_modal').modal('hide');
-            });
-            //end
+                $('#reject_close_button_x, #reject_close_button').click(function() {
+                    $('#reject_user_modal').modal('hide');
+                });
+                //end
 
-            var id = <?php echo $id; ?>;
-            console.log("ID check",id);
-            if(id == 2){
-                console.log('ID:',id);
-                var app = <?php echo json_encode($app_head_assign ?? ''); ?>;
-                console.log("App Head Assign",app);
-                // getAppHeadAssignData(app.data);
-                getAppHeadAssignData(app);
-            }
-            $('#admin').DataTable();
+                var id = <?php echo $id; ?>;
+                console.log("ID check", id);
+                if (id == 2) {
+                    console.log('ID:', id);
+                    var app = <?php echo json_encode($app_head_assign ?? ''); ?>;
+                    console.log("App Head Assign", app);
+                    // getAppHeadAssignData(app.data);
+                    getAppHeadAssignData(app);
+                }
+                $('#admin').DataTable();
 
-            //filing history excel report
-            $(document).on('click','#filingHistoryExcelReport', function(e){
-                e.preventDefault();
-                let data = null;
-                let startDate = $('#first_apply_start').val();
-                let endDate = $('#first_apply_end').val();
-                let status = $('#select_status').val();
+                //filing history excel report
+                $(document).on('click', '#filingHistoryExcelReport', function(e) {
+                    e.preventDefault();
+                    let data = null;
+                    let startDate = $('#first_apply_start').val();
+                    let endDate = $('#first_apply_end').val();
+                    let status = $('#select_status').val();
 
-                data = {
-                    'start_date': startDate,
-                    'end_date': endDate,
-                    'status': status,
-                };
+                    data = {
+                        'start_date': startDate,
+                        'end_date': endDate,
+                        'status': status,
+                    };
 
-                $.ajax({
-                    method: 'GET',
-                    url: route('filing_history_export'),
-                    data: data,
-                    xhrFields: {
-                        responseType: 'blob'
-                    },
-                    success: function (blob) {
-                        var url = URL.createObjectURL(blob);
-                        var a = document.createElement('a');
-                        a.href = url;
-                        a.download = 'filing-history-report.xlsx';
-                        a.style.display = 'none';
-                        document.body.appendChild(a);
-                        a.click();
-                        URL.revokeObjectURL(url);
-                        document.body.removeChild(a);
-                    },
+                    $.ajax({
+                        method: 'GET',
+                        url: route('filing_history_export'),
+                        data: data,
+                        xhrFields: {
+                            responseType: 'blob'
+                        },
+                        success: function(blob) {
+                            var url = URL.createObjectURL(blob);
+                            var a = document.createElement('a');
+                            a.href = url;
+                            a.download = 'filing-history-report.xlsx';
+                            a.style.display = 'none';
+                            document.body.appendChild(a);
+                            a.click();
+                            URL.revokeObjectURL(url);
+                            document.body.removeChild(a);
+                        },
+                    });
                 });
             });
-        });
 
-        document.addEventListener('DOMContentLoaded', function () {
-            const selectElement = document.getElementById('selectedAssign');
-            const noDataHTML = '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
+            document.addEventListener('DOMContentLoaded', function() {
+                const selectElement = document.getElementById('selectedAssign');
+                const noDataHTML =
+                    '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
 
-            selectElement.addEventListener('change', function () {
-                const selectedValue = selectElement.value;
-                // console.log("selected assign",selectedValue);
-                // let assignListTable = "";
-                $.ajax({
-                    type: "GET",
-                    url: route('relatedAssign'),
-                    data: { id: selectedValue },
-                    dataType: "json",
-                    success: function(response){
-                        // console.log('Ajax resp',response.app_head_assign);
-                        // console.log(response.app_head_assign.length);
-                        getAppHeadAssignData(response.app_head_assign);
-                }});
+                selectElement.addEventListener('change', function() {
+                    const selectedValue = selectElement.value;
+                    // console.log("selected assign",selectedValue);
+                    // let assignListTable = "";
+                    $.ajax({
+                        type: "GET",
+                        url: route('relatedAssign'),
+                        data: {
+                            id: selectedValue
+                        },
+                        dataType: "json",
+                        success: function(response) {
+                            // console.log('Ajax resp',response.app_head_assign);
+                            // console.log(response.app_head_assign.length);
+                            getAppHeadAssignData(response.app_head_assign);
+                        }
+                    });
+                });
             });
-        });
-        function getAppHeadAssignData(data){
-            const noDataHTML = '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No data available in table</td>';
-            let assignListTable = "";
-            // console.log("App Head Assign Data in function",data);
-            if (data.length !== 0) {
-                $("#selectedAssignData").html("");
-                var i = 1;
-                $.each(data, function (key, item) {
-                    assignListTable +=
-                    `<tr>
+
+            function getAppHeadAssignData(data) {
+                const noDataHTML =
+                    '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No data available in table</td>';
+                let assignListTable = "";
+                // console.log("App Head Assign Data in function",data);
+                if (data.length !== 0) {
+                    $("#selectedAssignData").html("");
+                    var i = 1;
+                    $.each(data, function(key, item) {
+                        assignListTable +=
+                            `<tr>
                         <td>${i++}</td>
                         <td>${item.ReferenceID}</td>
                         <td>${item.CompanyName}</td>
@@ -987,235 +1019,234 @@
                         <td><span class="badge bg-dark">${ item.name }</span></td>
                         <td>${ item.SectionName }</td>`;
 
-                    assignListTable +='';
-                    if(item.applicationType_id == 1){
-                        assignListTable += `<td>
+                        assignListTable += '';
+                        if (item.applicationType_id == 1) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetail/labour/${item.id}/2">Show</a>
                             </td>
                         `;
-                    }else if(item.applicationType_id == 2){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 2) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetail/labourIncrease/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 3){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 3) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailMachineForm6/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 4){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 4) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailMachineInvoice/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 5){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 5) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailRawForm6/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 6){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 6) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailRawInvoice/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 7){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 7) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/investorAmendment/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 8){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 8) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/companyAmendment/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 9){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 9) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailAnRawTax/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 10){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 10) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailRawTaxInvoice/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 11){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 11) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailInitialRawForm6/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 12){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 12) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailReExportMachine/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 13){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 13) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailReExportRaw/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 14){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 14) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/parentComAmendment/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 15){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 15) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailReturnMachine/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 16 || item.applicationType_id == 17){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 16 || item.applicationType_id == 17) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailReturnRaw/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 20 || item.applicationType_id == 52){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 20 || item.applicationType_id == 52) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailMachineAmend/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 21){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 21) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailRawAmend/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 22){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 22) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/formofInvestAmendment/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 23){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 23) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailDrawbackTI/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 24){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 24) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailInvoiceAmend/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 25){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 25) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailRepairAndReturn/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 26){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 26) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailFinishGood/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 27){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 27) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailExportDrawbackTI/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 28){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 28) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/saleRatioAmendment/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 29){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 29) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailIncreaseInvPeriod/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 30){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 30) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailChangeTypeofBusiness/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 31){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 31) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailChangeLocOfInv/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 32){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 32) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/constructionPeriodExtend/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 33){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 33) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailCommercialDate/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 34){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 34) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailForeignCapitalExtend/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 35){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 35) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailInvestmentCapitalChange/${item.id}/2">Show</a>
                             </td>`;
-                    }
-                    else if(item.applicationType_id == 36){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 36) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailConstructionPeriodRenew/${item.id}/2">Show</a>
                             </td>`;
 
-                    }else if(item.applicationType_id == 37){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 37) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailStopEnterprise/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 38){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 38) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailLoanApporval/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 39){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 39) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailReinvestProfit/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 40){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 40) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailLandLeaseContract/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 41){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 41) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailAmendProduct/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 42){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 42) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailChangeBusinessSystem/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 43){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 43) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailShareTransfer/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 45){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 45) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailAmendContract/${item.id}/2">Show</a>
                             </td>`;
-                    }else if(item.applicationType_id == 46){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 46) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailInvestmentPlanChange/${item.id}/2">Show</a>
                             </td>`;
 
-                    }else if(item.applicationType_id == 47){
-                        assignListTable += `<td>
+                        } else if (item.applicationType_id == 47) {
+                            assignListTable += `<td>
                                 <a class="btn btn-green"
                                     href="/appDetailForeignCurrencyTransfer/${item.id}/2">Show</a>
                             </td>`;
-                    }
-                    assignListTable += `</tr>`;
+                        }
+                        assignListTable += `</tr>`;
+                        $("#selectedAssignData").html(assignListTable);
+                    });
+                } else {
+                    // console.log("no data html check");
+                    assignListTable = noDataHTML;
                     $("#selectedAssignData").html(assignListTable);
-                });
-            } else {
-                // console.log("no data html check");
-                assignListTable = noDataHTML;
-                $("#selectedAssignData").html(assignListTable);
+                }
             }
-        }
-    </script>
-@endsection
+        </script>
+    @endsection

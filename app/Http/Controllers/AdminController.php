@@ -121,9 +121,12 @@ use App\Exports\AdminForeignLabourExport;
 use App\Exports\AdminProfileReport;
 use App\Exports\AdminResignReport;
 use App\Exports\ExistingForeignLabourExport;
+use App\Exports\ApproveExport;
 use App\Exports\FilingHistoryExport;
 use App\Exports\ForeignLabourExport;
+use App\Exports\NewCaseExport;
 use App\Exports\ProfileForeignLabourAdminExport;
+use App\Exports\RejectExport;
 use App\Mail\ApproveMail;
 use App\Mail\RejectMail;
 use App\Models\AppDetailAnnualRawBalance;
@@ -820,6 +823,92 @@ class AdminController extends Controller
             $status = 'registered';
             return view('admin.showApplication', compact('users', 'id', 'approved_users', 'registered_users', 'status'));
         }
+    }
+
+    public function new_case_excel(Request $request){
+        $sections = Section::all();
+        $admin_id = Auth::user()->id;
+        $section = collect(Auth::user()->sections);
+        $application_heads = [];
+        $heads = DB::table('application_heads')
+            ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+            ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+            ->join('sections', 'application_types.section_id', '=', 'sections.id')
+            ->join('status', 'application_heads.status_id', '=', 'status.id')
+            ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name')
+            ->where('application_heads.status_id', 1)
+            ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q){
+                return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+            });
+
+        // AD, DD, SO, DSO with section
+        if (! Auth::user()->sections->isEmpty()) {
+            $heads->whereIn('application_heads.section_id', $section->pluck('id')->all());
+        }
+        $application_heads = $heads->orderBy('created_at', 'desc')->get();
+        return Excel::download(new NewCaseExport($application_heads),'new-case-report.xlsx');
+    }
+    public function approve_excel()
+    {
+        $section = collect(Auth::user()->sections);
+        $heads = DB::table('application_heads')
+            ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+            ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+            ->join('sections', 'application_types.section_id', '=', 'sections.id')
+            ->join('status', 'application_heads.status_id', '=', 'status.id')
+            ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
+            ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
+            ->select(
+                'application_heads.*',
+                'profiles.CompanyName',
+                'sections.SectionName',
+                'status.name as status_name',
+                'a1.UserName as caseofficer',
+                'a2.UserName as caseAssignOfficer'
+            )
+            ->where('application_heads.status_id', '=', 9)
+            ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function ($q) {
+                return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+            });
+
+        if (!$section->isEmpty()) {
+            $heads->whereIn('application_heads.section_id', $section->pluck('id')->all());
+        }
+
+    
+        $application_heads = $heads->orderBy('application_heads.created_at', 'desc')->get();
+        return Excel::download(new ApproveExport($application_heads), 'approve-report.xlsx');
+    }
+
+    public function reject_excel()
+    {
+        // Fetch the data with the provided query
+        $heads = DB::table('application_heads')
+            ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+            ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+            ->join('sections', 'application_types.section_id', '=', 'sections.id')
+            ->join('status', 'application_heads.status_id', '=', 'status.id')
+            ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
+            ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
+            ->select(
+                'application_heads.*', 
+                'profiles.CompanyName', 
+                'sections.SectionName', 
+                'status.name', 
+                'a1.UserName as caseofficer', 
+                'a2.UserName as caseAssignOfficer'
+            )
+            ->where('application_heads.status_id', '=', 8)
+            ->when(auth()->user()->permitType_id != 1 && auth()->user()->permitType_id != 2, function($q) {
+                return $q->where('application_heads.permitType_id', auth()->user()->permitType_id);
+            });
+
+        // Filter by user's sections if applicable
+        if (!auth()->user()->sections->isEmpty()) {
+            $heads->whereIn('application_heads.section_id', auth()->user()->sections->pluck('id')->all());
+        }
+        $application_heads = $heads->orderBy('created_at', 'desc')->get();
+        return Excel::download(new RejectExport($application_heads), 'reject-report.xlsx');
     }
     public function appAssignQuery($id){
         $admin_id = Auth::user()->id;
