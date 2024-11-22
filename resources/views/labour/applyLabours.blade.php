@@ -137,8 +137,8 @@
                     </div>
                     <div class="mt-3">
                         <label class="required" for="local_labour">
-                            <span class="en">Current Appointed Labours List (Local) </span>
-                            <span class="mm">လက်ရှိခန့်ထားပြီးပြည်တွင်းဝန်ထမ်းစာရင်း </span>
+                            <span class="en">Current Appointed Labours List (Local As per profile ranks) </span>
+                            <span class="mm">လက်ရှိခန့်ထားပြီးပြည်တွင်းဝန်ထမ်းစာရင်း (Profile ပါရာထူးအတိုင်းသာ) </span>
                         </label>
                         <input class="mt-2 form-control" accept="application/pdf" id="local_labour" name="LocalLabour" type="file"/>
                         @if ($draft->CurrentAppointedLabourLocal)

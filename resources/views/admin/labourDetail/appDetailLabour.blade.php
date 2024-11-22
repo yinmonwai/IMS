@@ -407,7 +407,7 @@
                                             class="btn btn-outline-green">View</a>
                                     </div>
                                 @endif
-                                @if ($labourDetail->LastQuarterlyReportAttach)
+                                @if ($labourDetail->CompanyExtractAttach)
                                     <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
                                         <p><span class="en">Extract Form</span><span class="mm">Extract Form</span></p>
                                         <a href="{{ route('file', $labourDetail->CompanyExtractAttach) }}"
@@ -415,8 +415,11 @@
                                     </div>
                                 @endif
                             @endif
-                            {{-- <div class="pb-3 d-flex col align-items-start justify-content-between col-md-6">
-                                <p><span class="en">Permit/Endorsement/Decision(Including Previous Amendments of Permit/Endorsement)</span><span class="mm">ခွင့်ပြုမိန့်၊ အတည်ပြုမိန့် နှင့် ဆုံးဖြတ်ချက်စာရွက်စာတမ်း</span></p>
+                            <div class="pb-3 d-flex col align-items-start justify-content-between col-md-6">
+                                <p>
+                                    <span class="en">Permit/Endorsement/Decision(Including Previous Amendments of Permit/Endorsement)</span>
+                                    <span class="mm">ခွင့်ပြုမိန့်၊ အတည်ပြုမိန့် နှင့် ဆုံးဖြတ်ချက်စာရွက်စာတမ်း</span>
+                                </p>
                                 @if ($file)
                                     <a class="btn btn-outline-green" href="{{route('file', $file->FilePath) }}" target="_blank">
                                         View
@@ -424,7 +427,7 @@
                                 @else
                                     <span class="text-secondary">No Attachment</span>
                                 @endif
-                            </div> --}}
+                            </div>
                             <div class="pb-3 d-flex col align-items-start justify-content-between col-md-6">
                                 <p><span class="en">Delegate Attachment</span><span class="mm">ကိုယ်စားလှယ်လွှဲစာ</span></p>
                                 @if ($labourDetail)
