@@ -440,7 +440,7 @@
                                     <span class="text-secondary">No Attachment</span>
                                 @endif
                             </div>
-                            <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
+                            {{-- <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
                                 <p><span class="en">Current Appointed Labour Local Attachment</span><span class="mm">လက်ရှိခန့်ထားပြီးပြည်တွင်းဝန်ထမ်းစာရင်း</span></p>
                                 @if ($labourDetail)
                                     @if ($labourDetail->CurrentAppointedLabourLocal)
@@ -450,7 +450,7 @@
                                 @else
                                     <span class="text-secondary">No Attachment</span>
                                 @endif
-                            </div>
+                            </div> --}}
                         </div>
                         @foreach ($custom_remarks as $custom_remark)
                         <div class="d-flex">

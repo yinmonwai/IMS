@@ -135,7 +135,7 @@
                             <a href="{{route('file', $draft->CompanyExtractAttach)}}" class="mt-2 btn btn-outline-green">View</a>
                         @endif
                     </div>
-                    <div class="mt-3">
+                    {{-- <div class="mt-3">
                         <label class="required" for="local_labour">
                             <span class="en">Current Appointed Labours List (Local As per profile ranks) </span>
                             <span class="mm">လက်ရှိခန့်ထားပြီးပြည်တွင်းဝန်ထမ်းစာရင်း (Profile ပါရာထူးအတိုင်းသာ) </span>
@@ -144,7 +144,7 @@
                         @if ($draft->CurrentAppointedLabourLocal)
                             <a href="{{route('file', $draft->CurrentAppointedLabourLocal)}}" class="mt-2 btn btn-outline-green">View</a>
                         @endif
-                    </div>
+                    </div> --}}
                     <div class="mt-3">
                         <label for="delegate">
                             <span class="en">Delegate Attachment</span>
