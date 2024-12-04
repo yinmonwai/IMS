@@ -28,22 +28,26 @@
                                 </span>
                             @enderror
 
-                            <p>
-                                <label for="password" class="youpasswd"> Password </label>
-                                <input id="password" name="password" required="required"
-                                    class="form-control @error('password') is-invalid @enderror" type="password" />
-                            </p>
+                            <div>
+                                <label for="password" class="youpasswd">Password</label>
+                                <div style="display: flex; align-items: center;">
+                                    <!-- Password input field -->
+                                    <input id="password" name="password" required="required" class="form-control" type="password" style="padding-right: 40px;" />
+
+                                    <!-- Eye button to toggle password visibility -->
+                                    <button type="button" id="toggle-password" style="border: none; background: none; cursor: pointer; padding: 0 10px;">
+                                        <i id="eye-icon" class="fa fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
 
                             @error('password')
                                 <span class="invalid-feedback" role="alert">
                                     <strong>{{ $message }}</strong>
                                 </span>
                             @enderror
-                            {{-- <p class="keeplogin">
-                    <input type="checkbox" name="loginkeeping" id="loginkeeping" value="loginkeeping" />
-                    <label for="loginkeeping">Keep me logged in</label>
-                </p> --}}
-                            <Label>
+
+                            <Label style="margin-top: 20px;">
                                 <span><input class="m-2" type="checkbox" name="remember">Remember me</span>
                             </Label><br>
 
@@ -60,4 +64,22 @@
 
         <br>
     </div>
+    <script>
+        document.getElementById('toggle-password').addEventListener('click', function() {
+            var passwordField = document.getElementById('password');
+            var eyeIcon = document.getElementById('eye-icon');
+
+            // Toggle the input type between password and text
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+            }
+        });
+    </script>
+
 @endsection
