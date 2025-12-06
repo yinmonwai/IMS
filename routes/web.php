@@ -839,7 +839,7 @@ Route::controller(FormController::class)->group(function () {
     //print investment plan change
     Route::get('printInvestmentPlanChange/{id}', 'printInvestmentPlanChange')->name('printInvestmentPlanChange');
 
-    //print foreign currency 
+    //print foreign 
     Route::get('printForeignCurrencyTransfer/{id}', 'printForeignCurrencyTransfer')->name('printForeignCurrencyTransfer');
 
     //print investment capital change
